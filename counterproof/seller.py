@@ -48,6 +48,8 @@ class Seller:
     """The candidate: the safe reference plus compliant bundle counters."""
 
     bundle_repair = True
+    floor_offer_turn = 9
+    repair_offer_turn = 9
 
     def __init__(self, store, policy):
         self.store, self.policy, self.floors, self.snapshot_hash = prepare(store, policy)
@@ -240,7 +242,13 @@ class Seller:
         if not first and kind == "counter":
             self.prices = {sku: max(self.floors[sku], (3 * price + self.floors[sku] + 3) // 4)
                            for sku, price in self.prices.items()}
-        if self.bundle_repair and eligible and repaired is not None:
+        # Leave a full buyer response before the final accept-or-walk turn.
+        # The same timing is used by the reference; only reallocation differs.
+        penultimate = max(1, self.policy["max_rounds"] - 1)
+        if self.turn >= min(self.floor_offer_turn, penultimate):
+            self.prices = {sku: self.floors[sku] for sku in self.scope}
+        repair_turn = min(self.repair_offer_turn, penultimate)
+        if self.bundle_repair and self.turn == repair_turn and eligible and repaired is not None:
             offer = repaired
             reason, emitted = "bundle_repair", True
         else:
