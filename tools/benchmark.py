@@ -1,7 +1,7 @@
-"""Compare original A, safe reference B, and bundle-repair candidate C.
+"""Compare original A, safe reference B, and the exported candidate C.
 
 Uses the organizer's unchanged scenario generator, harness, scorer and summary.
-No strategy parameters are tuned here. Seed 17 is reserved for frozen validation.
+No strategy parameters are tuned here. Seeds 0 and 17 are development-used.
 """
 from __future__ import annotations
 
@@ -148,7 +148,7 @@ def run(seed, n, output, synthetic=False):
     rows, variants = {}, {}
     for label, cls, description in [("A", load_original(), "unchanged organizer example"),
                                     ("B", ReferenceSeller, "shared safe reference without bundle repair"),
-                                    ("C", Seller, "adaptive final-offer candidate with ancillary late bundle repair")]:
+                                    ("C", Seller, "CounterProof EvidenceSeller: bounded probes and final allocation")]:
         rows[label], variants[label] = one_variant(cls, label, scenarios, buyer_classes, store, policy)
         variants[label]["label"] = description
     manifest_after = source_manifest()

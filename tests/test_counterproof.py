@@ -1,4 +1,4 @@
-"""One focused, table-driven suite for material transaction invariants."""
+"""Original MVP engine regressions; selected strategy is tested separately."""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor" / "official"))
 sys.path.insert(0, str(ROOT))
 
-from seller import Seller, ReferenceSeller
+from counterproof.seller import Seller, ReferenceSeller
 from harness import run_negotiation
 
 

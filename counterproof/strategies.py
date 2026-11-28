@@ -2,8 +2,9 @@
 from copy import deepcopy
 from decimal import Decimal, ROUND_FLOOR
 import re
+import math
 
-from .policy import decimal, is_number
+from .policy import decimal, is_number, validate_items
 from .seller import Seller, ACCEPT_TEXT, offer_text
 
 
@@ -87,9 +88,26 @@ class EvidenceSeller(FollowupSeller):
         # small behavior signal, not arbitrary natural-language comprehension.
         cleaned = re.sub(r"\b(?:not|isn't|is\s+not)\s+(?:my\s+|a\s+)?(?:final|firm)\b", "", text, flags=re.I)
         cleaned = re.sub(r"\b(?:no|don't\s+need\s+an?|do\s+not\s+need\s+an?)\s+immediate\s+decision(?:\s+required)?\b", "", cleaned, flags=re.I)
+        cleaned = re.sub(r"\b(?:not|isn't|am\s+not)\s+ready\s+to\s+(?:buy|order|pay|purchase)(?:\s+(?:now|today|immediately))?\b", "", cleaned, flags=re.I)
+        deferred_purchase = bool(re.search(
+            r"\b(?:(?:not|isn't|am\s+not)\s+ready\s+to\s+(?:buy|order|pay|purchase)|"
+            r"not\s+(?:buying|ordering|paying|purchasing)|"
+            r"ready\s+to\s+(?:buy|order|pay|purchase)\s+(?:next\s+\w+|tomorrow|later))\b", text, re.I))
+        immediate_purchase = not deferred_purchase and bool(re.search(
+            r"\b(?:buy|purchase|order|pay|collect|pick\s+up)\b[^\n.!?;]{0,24}\b(?:now|today|immediately|right\s+away)\b", cleaned, re.I))
         return (super()._is_firm(cleaned) or bool(re.search(
             r"\b(?:immediate\s+decision|(?:only\s+)?one\s+(?:response|chance)|decide\s+now|"
-            r"cannot\s+wait|can't\s+wait|no\s+(?:more|further)\s+(?:rounds|negotiation))\b", cleaned, re.I)))
+            r"cannot\s+wait|can't\s+wait|no\s+(?:more|further)\s+(?:rounds|negotiation))\b", cleaned, re.I)) or immediate_purchase)
+
+    def _revised_scope_prices(self, message):
+        items = message.get("items")
+        if (self._scope_matches(items, self.scope)
+                and not validate_items(items, self.store, self.policy)):
+            # An explicit replacement offer is necessary for a changed scope,
+            # but ordinary concessions must not undercut its executable bid.
+            return {i["sku"]: max(self.prices[i["sku"]],
+                    min(self.store[i["sku"]]["price"], math.ceil(i["unit_price"]))) for i in items}
+        return self.prices
 
     def respond(self, message):
         self.quantity_signal = False

@@ -33,6 +33,10 @@ def message(items, turn=1, text="Please consider these prices."):
 
 
 class ProfitStrategyTests(unittest.TestCase):
+    def test_public_entrypoint_exports_the_selected_candidate(self):
+        from seller import Seller as ExportedSeller
+        self.assertIs(ExportedSeller, EvidenceSeller)
+
     def make(self, cls, rounds=10):
         policy = deepcopy(POLICY)
         policy["max_rounds"] = rounds

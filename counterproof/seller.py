@@ -281,6 +281,9 @@ class Seller:
     def _valid_bid_action(self, message, items):
         return {"type": "accept", "text": ACCEPT_TEXT}, "valid_current_bid"
 
+    def _revised_scope_prices(self, message):
+        return self.prices
+
     def _final_offer(self, eligible, repaired):
         if self.bundle_repair and eligible and repaired is not None:
             return repaired, True
@@ -391,6 +394,8 @@ class Seller:
             self._observe_bid(items)
         if not first and kind == "counter":
             self.prices = self._next_prices()
+        if changed:
+            self.prices = self._revised_scope_prices(message)
         # Leave a full buyer response before the final accept-or-walk turn.
         # The same timing is used by the reference; only reallocation differs.
         penultimate = max(1, self.policy["max_rounds"] - 1)

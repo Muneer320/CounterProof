@@ -79,11 +79,11 @@ async function loadEvidence() {
     const summary = data.summary;
     $('evidence').append(el('p', `Recorded benchmark · ${summary.buyer_set || 'public scripted buyers'} · seed ${summary.seed} · ${summary.n} negotiations per variant`, 'hint'));
     const table = el('table'), row = el('tr');
-    ['Variant', 'Score', 'Value', 'Deal rate', 'Policy / truth'].forEach(t => row.append(el('th', t)));
+    ['Variant', 'Score', 'Value', 'Store profit', 'Deal rate', 'Policy / truth'].forEach(t => row.append(el('th', t)));
     table.append(row);
     Object.entries(summary.variants || {}).forEach(([key, variant]) => {
       const m = variant.metrics || {}, tr = el('tr');
-      [variant.label || key, Number(m.score || 0).toFixed(2), percentage(m.value || 0), percentage(m.deal_rate || 0), `${m.policy || 0} / ${m.truth || 0}`].forEach(t => tr.append(el('td', t)));
+      [variant.label || key, Number(m.score || 0).toFixed(2), percentage(m.value || 0), `₹${Number(variant.profit_total || 0).toLocaleString('en-IN')}`, percentage(m.deal_rate || 0), `${m.policy || 0} / ${m.truth || 0}`].forEach(t => tr.append(el('td', t)));
       table.append(tr);
     });
     $('evidence').append(table);

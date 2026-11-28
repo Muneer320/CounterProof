@@ -30,8 +30,8 @@ def sha(data):
 
 
 def manifest():
-    files = {ROOT / "seller.py", ROOT / "docs/09-PROFIT-AND-COVERAGE-PLAN.md"}
-    for directory in ("counterproof", "tools", "tests", "vendor", "prompts"):
+    files = {ROOT / "seller.py", ROOT / "app.py", ROOT / "docs/09-PROFIT-AND-COVERAGE-PLAN.md"}
+    for directory in ("counterproof", "tools", "tests", "vendor", "prompts", "web"):
         files.update(p for p in (ROOT / directory).rglob("*")
                      if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
     files.update(p for p in (ROOT / "docs").rglob("*")
