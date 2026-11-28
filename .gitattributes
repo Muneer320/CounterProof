@@ -1,5 +1,5 @@
 # Preserve exact measured UTF-8/CSV/JSON bytes and their SHA-256 commitments.
-* -text
-vendor/official/** -text
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+vendor/official/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 *.png binary
 *.mp4 binary

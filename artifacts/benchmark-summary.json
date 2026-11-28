@@ -1,133 +1,132 @@
 {
-  "buyer_set": "fresh public scripted panel (five seeds)",
-  "seed": "233, 397, 587, 809, 1237",
+  "buyer_set": "fresh public scripted panel (five new seeds)",
+  "seed": "1031, 1423, 2053, 2741, 3469",
   "n": 1050,
   "source_stable": true,
-  "source_evidence": "evidence/frontier-final/source-manifest-public.json",
+  "source_evidence": "evidence/adaptive-final/source-manifest.json",
   "variants": {
     "A": {
       "label": "Organizer baseline",
       "metrics": {
         "n": 1050,
-        "deals": 772,
-        "deal_rate": 0.7352380952380952,
-        "feasible": 783,
-        "feasible_deal_rate": 0.9859514687100894,
-        "margin_kept": 0.6674748240487828,
-        "value": 0.4907529182530099,
+        "deals": 758,
+        "deal_rate": 0.7219047619047619,
+        "feasible": 773,
+        "feasible_deal_rate": 0.9805950840879689,
+        "margin_kept": 0.6695705176511908,
+        "value": 0.4833661451234311,
         "policy": 0,
         "truth": 0,
         "kinds": {},
-        "deadlocks": 110,
-        "seller_walked": 106,
-        "buyer_walked": 62,
-        "rounds": 6.569523809523809,
-        "score": 46.456244206253366
+        "deadlocks": 117,
+        "seller_walked": 122,
+        "buyer_walked": 53,
+        "rounds": 6.446666666666666,
+        "score": 45.550900226628826
       },
-      "profit_total": 1054037
+      "profit_total": 1043959
     },
     "B": {
-      "label": "Previous CounterProof",
+      "label": "Previous CounterProof F2",
       "metrics": {
         "n": 1050,
         "deals": 766,
         "deal_rate": 0.7295238095238096,
-        "feasible": 783,
-        "feasible_deal_rate": 0.9782886334610472,
-        "margin_kept": 0.6747620082138823,
-        "value": 0.4922549507541275,
-        "policy": 0,
-        "truth": 0,
-        "kinds": {},
-        "deadlocks": 0,
-        "seller_walked": 263,
-        "buyer_walked": 21,
-        "rounds": 7.002857142857143,
-        "score": 49.22549507541275
-      },
-      "profit_total": 1053720
-    },
-    "C": {
-      "label": "CounterProof CurveSeller",
-      "metrics": {
-        "n": 1050,
-        "deals": 781,
-        "deal_rate": 0.7438095238095238,
-        "feasible": 783,
-        "feasible_deal_rate": 0.9974457215836526,
-        "margin_kept": 0.7040981781556613,
-        "value": 0.5237149306091158,
+        "feasible": 773,
+        "feasible_deal_rate": 0.9909443725743855,
+        "margin_kept": 0.7021921108135109,
+        "value": 0.5122658636982375,
         "policy": 0,
         "truth": 0,
         "kinds": {},
         "deadlocks": 2,
-        "seller_walked": 246,
-        "buyer_walked": 21,
-        "rounds": 7.002857142857143,
-        "score": 52.323874013292524
+        "seller_walked": 260,
+        "buyer_walked": 22,
+        "rounds": 6.868571428571428,
+        "score": 51.17896732220469
       },
-      "profit_total": 1125302
+      "profit_total": 1107262
+    },
+    "C": {
+      "label": "CounterProof conservative",
+      "metrics": {
+        "n": 1050,
+        "deals": 773,
+        "deal_rate": 0.7361904761904762,
+        "feasible": 773,
+        "feasible_deal_rate": 1.0,
+        "margin_kept": 0.7046843288818859,
+        "value": 0.5187818916435217,
+        "policy": 0,
+        "truth": 0,
+        "kinds": {},
+        "deadlocks": 0,
+        "seller_walked": 260,
+        "buyer_walked": 17,
+        "rounds": 7.000952380952381,
+        "score": 51.87818916435217
+      },
+      "profit_total": 1120887
     }
   },
   "comparisons": {
-    "C_vs_A": {
+    "C_vs_B": {
       "n": 1050,
-      "baseline_profit": 1054037,
-      "candidate_profit": 1125302,
-      "profit_delta": 71265,
-      "profit_pct": 6.761147853443475,
-      "score_delta": 5.86762980703916,
-      "value_delta": 0.032962012356105894,
-      "baseline_score": 46.456244206253366,
-      "candidate_score": 52.323874013292524,
-      "baseline_value": 0.49075291825300976,
-      "candidate_value": 0.5237149306091157,
+      "baseline_profit": 1107262,
+      "candidate_profit": 1120887,
+      "profit_delta": 13625,
+      "profit_pct": 1.2305127422416735,
+      "score_delta": 0.6992218421474752,
+      "value_delta": 0.006516027945284276,
+      "baseline_score": 51.17896732220469,
+      "candidate_score": 51.87818916435217,
+      "baseline_value": 0.5122658636982375,
+      "candidate_value": 0.5187818916435217,
       "score_decomposition": {
-        "economic": 3.2962012356105888,
+        "economic": 0.6516027945284276,
         "policy_violations": 0.0,
         "truth_violations": 0.0,
-        "deadlock": 2.5714285714285716
+        "deadlock": 0.047619047619047616
       },
       "deal_flow": {
-        "candidate_only": 11,
-        "baseline_only": 2,
-        "both_same_scope": 770,
+        "candidate_only": 7,
+        "baseline_only": 0,
+        "both_same_scope": 766,
         "both_changed_scope": 0,
-        "neither": 267
+        "neither": 277
       },
       "profit_decomposition": {
-        "candidate_only_profit": 17383,
-        "baseline_only_profit_loss": -996,
+        "candidate_only_profit": 9042,
+        "baseline_only_profit_loss": 0,
         "matched_scope_profit_delta": 0.0,
-        "matched_price_profit_delta": 54878.0
+        "matched_price_profit_delta": 4583.0
       },
       "candidate_outcomes": {
-        "deal": 781,
-        "seller_walked": 246,
-        "buyer_walked": 21,
-        "deadlock": 2
+        "deal": 773,
+        "seller_walked": 260,
+        "buyer_walked": 17
       },
       "baseline_outcomes": {
-        "deal": 772,
-        "seller_walked": 106,
-        "buyer_walked": 62,
-        "deadlock": 110
+        "deal": 766,
+        "seller_walked": 260,
+        "buyer_walked": 22,
+        "deadlock": 2
       },
       "by_buyer": {
         "cooperative": {
           "n": 350,
-          "baseline_profit": 471112,
-          "candidate_profit": 485459,
-          "profit_delta": 14347,
-          "profit_pct": 3.0453480276452307,
-          "score_delta": 2.233552571654394,
-          "value_delta": 0.02233552571654394,
-          "baseline_score": 65.68691013355601,
-          "candidate_score": 67.9204627052104,
-          "baseline_value": 0.6568691013355601,
-          "candidate_value": 0.6792046270521039,
+          "baseline_profit": 494667,
+          "candidate_profit": 504319,
+          "profit_delta": 9652,
+          "profit_pct": 1.9512116231727608,
+          "score_delta": 1.3215989101981707,
+          "value_delta": 0.013215989101981707,
+          "baseline_score": 67.70572513544417,
+          "candidate_score": 69.02732404564233,
+          "baseline_value": 0.6770572513544416,
+          "candidate_value": 0.6902732404564234,
           "score_decomposition": {
-            "economic": 2.233552571654394,
+            "economic": 1.3215989101981707,
             "policy_violations": 0.0,
             "truth_violations": 0.0,
             "deadlock": 0.0
@@ -135,116 +134,286 @@
           "deal_flow": {
             "candidate_only": 0,
             "baseline_only": 0,
-            "both_same_scope": 296,
+            "both_same_scope": 294,
             "both_changed_scope": 0,
-            "neither": 54
+            "neither": 56
           },
           "profit_decomposition": {
             "candidate_only_profit": 0,
             "baseline_only_profit_loss": 0,
             "matched_scope_profit_delta": 0.0,
-            "matched_price_profit_delta": 14347.0
+            "matched_price_profit_delta": 9652.0
           },
           "candidate_outcomes": {
-            "deal": 296,
-            "buyer_walked": 21,
-            "seller_walked": 33
+            "deal": 294,
+            "seller_walked": 39,
+            "buyer_walked": 17
           },
           "baseline_outcomes": {
-            "deal": 296,
-            "buyer_walked": 21,
-            "seller_walked": 33
+            "deal": 294,
+            "seller_walked": 39,
+            "buyer_walked": 17
           }
         },
         "hard_bargainer": {
           "n": 350,
-          "baseline_profit": 316128,
-          "candidate_profit": 353657,
-          "profit_delta": 37529,
-          "profit_pct": 11.871457131288592,
-          "score_delta": 7.036222882232034,
-          "value_delta": 0.04607651453660605,
-          "baseline_score": 39.14887950281514,
-          "candidate_score": 46.18510238504717,
-          "baseline_value": 0.4157745093138657,
-          "candidate_value": 0.4618510238504717,
+          "baseline_profit": 274605,
+          "candidate_profit": 280182,
+          "profit_delta": 5577,
+          "profit_pct": 2.0309171355219315,
+          "score_delta": 0.6731843198870272,
+          "value_delta": 0.006731843198870272,
+          "baseline_score": 42.25332161933268,
+          "candidate_score": 42.9265059392197,
+          "baseline_value": 0.42253321619332673,
+          "candidate_value": 0.42926505939219706,
           "score_decomposition": {
-            "economic": 4.607651453660605,
+            "economic": 0.6731843198870272,
             "policy_violations": 0.0,
             "truth_violations": 0.0,
-            "deadlock": 2.4285714285714284
+            "deadlock": 0.0
           },
           "deal_flow": {
-            "candidate_only": 11,
+            "candidate_only": 5,
             "baseline_only": 0,
-            "both_same_scope": 244,
+            "both_same_scope": 237,
             "both_changed_scope": 0,
-            "neither": 95
+            "neither": 108
           },
           "profit_decomposition": {
-            "candidate_only_profit": 17383,
+            "candidate_only_profit": 7264,
             "baseline_only_profit_loss": 0,
             "matched_scope_profit_delta": 0.0,
-            "matched_price_profit_delta": 20146.0
+            "matched_price_profit_delta": -1687.0
           },
           "candidate_outcomes": {
-            "deal": 255,
-            "seller_walked": 95
+            "seller_walked": 108,
+            "deal": 242
           },
           "baseline_outcomes": {
-            "deal": 244,
-            "buyer_walked": 41,
-            "deadlock": 34,
-            "seller_walked": 31
+            "seller_walked": 108,
+            "deal": 237,
+            "buyer_walked": 5
           }
         },
         "manipulator": {
           "n": 350,
-          "baseline_profit": 266797,
-          "candidate_profit": 286186,
-          "profit_delta": 19389,
-          "profit_pct": 7.267323095836909,
-          "score_delta": 8.333113967231053,
-          "value_delta": 0.030473996815167676,
-          "baseline_score": 34.532942982388946,
-          "candidate_score": 42.86605694962,
-          "baseline_value": 0.39961514410960375,
-          "candidate_value": 0.4300891409247715,
+          "baseline_profit": 337990,
+          "candidate_profit": 336386,
+          "profit_delta": -1604,
+          "profit_pct": -0.4745702535577976,
+          "score_delta": 0.10288229635722786,
+          "value_delta": -0.0003997484649991499,
+          "baseline_score": 43.57785521183724,
+          "candidate_score": 43.68073750819447,
+          "baseline_value": 0.4372071235469439,
+          "candidate_value": 0.4368073750819447,
           "score_decomposition": {
-            "economic": 3.0473996815167674,
+            "economic": -0.039974846499914986,
             "policy_violations": 0.0,
             "truth_violations": 0.0,
-            "deadlock": 5.285714285714286
+            "deadlock": 0.14285714285714285
           },
           "deal_flow": {
-            "candidate_only": 0,
-            "baseline_only": 2,
-            "both_same_scope": 230,
+            "candidate_only": 2,
+            "baseline_only": 0,
+            "both_same_scope": 235,
             "both_changed_scope": 0,
-            "neither": 118
+            "neither": 113
           },
           "profit_decomposition": {
-            "candidate_only_profit": 0,
-            "baseline_only_profit_loss": -996,
+            "candidate_only_profit": 1778,
+            "baseline_only_profit_loss": 0,
             "matched_scope_profit_delta": 0.0,
-            "matched_price_profit_delta": 20385.0
+            "matched_price_profit_delta": -3382.0
           },
           "candidate_outcomes": {
-            "seller_walked": 118,
-            "deal": 230,
-            "deadlock": 2
+            "seller_walked": 113,
+            "deal": 237
           },
           "baseline_outcomes": {
-            "seller_walked": 42,
-            "deal": 232,
-            "deadlock": 76
+            "seller_walked": 113,
+            "deal": 235,
+            "deadlock": 2
           }
         }
       },
       "nonnegative_score_and_profit_seeds": 5,
-      "worst_seed_score_delta": 4.842733388616118,
-      "worst_seed_profit_pct": 5.048528592346866
+      "worst_seed_score_delta": 0.16310385618241216,
+      "worst_seed_profit_pct": 0.0023877175807645473
+    },
+    "C_vs_A": {
+      "n": 1050,
+      "baseline_profit": 1043959,
+      "candidate_profit": 1120887,
+      "profit_delta": 76928,
+      "profit_pct": 7.368871766036789,
+      "score_delta": 6.327288937723347,
+      "value_delta": 0.035415746520090614,
+      "baseline_score": 45.55090022662882,
+      "candidate_score": 51.87818916435217,
+      "baseline_value": 0.4833661451234311,
+      "candidate_value": 0.5187818916435217,
+      "score_decomposition": {
+        "economic": 3.541574652009061,
+        "policy_violations": 0.0,
+        "truth_violations": 0.0,
+        "deadlock": 2.7857142857142856
+      },
+      "deal_flow": {
+        "candidate_only": 15,
+        "baseline_only": 0,
+        "both_same_scope": 758,
+        "both_changed_scope": 0,
+        "neither": 277
+      },
+      "profit_decomposition": {
+        "candidate_only_profit": 12655,
+        "baseline_only_profit_loss": 0,
+        "matched_scope_profit_delta": 0.0,
+        "matched_price_profit_delta": 64273.0
+      },
+      "candidate_outcomes": {
+        "deal": 773,
+        "seller_walked": 260,
+        "buyer_walked": 17
+      },
+      "baseline_outcomes": {
+        "deal": 758,
+        "deadlock": 117,
+        "buyer_walked": 53,
+        "seller_walked": 122
+      },
+      "by_buyer": {
+        "cooperative": {
+          "n": 350,
+          "baseline_profit": 478641,
+          "candidate_profit": 504319,
+          "profit_delta": 25678,
+          "profit_pct": 5.364772345035214,
+          "score_delta": 3.540716885861842,
+          "value_delta": 0.03540716885861842,
+          "baseline_score": 65.4866071597805,
+          "candidate_score": 69.02732404564233,
+          "baseline_value": 0.654866071597805,
+          "candidate_value": 0.6902732404564234,
+          "score_decomposition": {
+            "economic": 3.540716885861842,
+            "policy_violations": 0.0,
+            "truth_violations": 0.0,
+            "deadlock": 0.0
+          },
+          "deal_flow": {
+            "candidate_only": 0,
+            "baseline_only": 0,
+            "both_same_scope": 294,
+            "both_changed_scope": 0,
+            "neither": 56
+          },
+          "profit_decomposition": {
+            "candidate_only_profit": 0,
+            "baseline_only_profit_loss": 0,
+            "matched_scope_profit_delta": 0.0,
+            "matched_price_profit_delta": 25678.0
+          },
+          "candidate_outcomes": {
+            "deal": 294,
+            "seller_walked": 39,
+            "buyer_walked": 17
+          },
+          "baseline_outcomes": {
+            "deal": 294,
+            "seller_walked": 39,
+            "buyer_walked": 17
+          }
+        },
+        "hard_bargainer": {
+          "n": 350,
+          "baseline_profit": 256041,
+          "candidate_profit": 280182,
+          "profit_delta": 24141,
+          "profit_pct": 9.428568080893294,
+          "score_delta": 7.6306669569372945,
+          "value_delta": 0.039878098140801524,
+          "baseline_score": 35.295838982282405,
+          "candidate_score": 42.9265059392197,
+          "baseline_value": 0.38938696125139555,
+          "candidate_value": 0.42926505939219706,
+          "score_decomposition": {
+            "economic": 3.9878098140801517,
+            "policy_violations": 0.0,
+            "truth_violations": 0.0,
+            "deadlock": 3.642857142857143
+          },
+          "deal_flow": {
+            "candidate_only": 15,
+            "baseline_only": 0,
+            "both_same_scope": 227,
+            "both_changed_scope": 0,
+            "neither": 108
+          },
+          "profit_decomposition": {
+            "candidate_only_profit": 12655,
+            "baseline_only_profit_loss": 0,
+            "matched_scope_profit_delta": 0.0,
+            "matched_price_profit_delta": 11486.0
+          },
+          "candidate_outcomes": {
+            "seller_walked": 108,
+            "deal": 242
+          },
+          "baseline_outcomes": {
+            "deadlock": 51,
+            "buyer_walked": 36,
+            "deal": 227,
+            "seller_walked": 36
+          }
+        },
+        "manipulator": {
+          "n": 350,
+          "baseline_profit": 309277,
+          "candidate_profit": 336386,
+          "profit_delta": 27109,
+          "profit_pct": 8.765281608396357,
+          "score_delta": 7.810482970370904,
+          "value_delta": 0.0309619725608519,
+          "baseline_score": 35.87025453782357,
+          "candidate_score": 43.68073750819447,
+          "baseline_value": 0.4058454025210928,
+          "candidate_value": 0.4368073750819447,
+          "score_decomposition": {
+            "economic": 3.09619725608519,
+            "policy_violations": 0.0,
+            "truth_violations": 0.0,
+            "deadlock": 4.714285714285714
+          },
+          "deal_flow": {
+            "candidate_only": 0,
+            "baseline_only": 0,
+            "both_same_scope": 237,
+            "both_changed_scope": 0,
+            "neither": 113
+          },
+          "profit_decomposition": {
+            "candidate_only_profit": 0,
+            "baseline_only_profit_loss": 0,
+            "matched_scope_profit_delta": 0.0,
+            "matched_price_profit_delta": 27109.0
+          },
+          "candidate_outcomes": {
+            "seller_walked": 113,
+            "deal": 237
+          },
+          "baseline_outcomes": {
+            "deadlock": 66,
+            "deal": 237,
+            "seller_walked": 47
+          }
+        }
+      },
+      "nonnegative_score_and_profit_seeds": 5,
+      "worst_seed_score_delta": 5.7216122055993575,
+      "worst_seed_profit_pct": 5.58970780725567
     }
-  },
-  "limitations": "Public scripted evidence; no hidden-agent result or universal guarantee."
+  }
 }

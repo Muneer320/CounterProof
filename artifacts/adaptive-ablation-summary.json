@@ -1,0 +1,428 @@
+{
+  "development_seeds": [
+    0,
+    17,
+    29,
+    43,
+    71,
+    101,
+    167
+  ],
+  "scenarios_per_variant": 1470,
+  "first_batch_source_stable": true,
+  "second_batch_source_stable": true,
+  "same_sources_between_batches": true,
+  "pooled": {
+    "M2": {
+      "profit": 1606249,
+      "score": 53.09237505955371,
+      "deals": 1105,
+      "deadlocks": 0,
+      "by_buyer_profit": {
+        "cooperative": 753033,
+        "hard_bargainer": 455073,
+        "manipulator": 398143
+      }
+    },
+    "M3": {
+      "profit": 1612280,
+      "score": 53.311654673171304,
+      "deals": 1105,
+      "deadlocks": 0,
+      "by_buyer_profit": {
+        "cooperative": 758497,
+        "hard_bargainer": 455530,
+        "manipulator": 398253
+      },
+      "profit_change_vs_M2": 6031,
+      "profit_pct_vs_M2": 0.3754710508769188,
+      "profit_pct_vs_organizer": 6.89959482011564
+    },
+    "M4": {
+      "profit": 1613051,
+      "score": 53.342429055974364,
+      "deals": 1105,
+      "deadlocks": 0,
+      "by_buyer_profit": {
+        "cooperative": 758701,
+        "hard_bargainer": 455987,
+        "manipulator": 398363
+      },
+      "profit_change_vs_M2": 6802,
+      "profit_pct_vs_M2": 0.423471080760196,
+      "profit_pct_vs_organizer": 6.950714717159778
+    }
+  },
+  "comparisons": {
+    "M3": {
+      "profit_delta": 6031,
+      "lost_sales": 0,
+      "new_sales": 0
+    },
+    "M4": {
+      "profit_delta": 6802,
+      "lost_sales": 0,
+      "new_sales": 0
+    }
+  },
+  "panels": [
+    {
+      "seed": 0,
+      "variant": "M2",
+      "profit": 218316,
+      "score": 54.52722647124254,
+      "outcomes": {
+        "deal": 162,
+        "seller_walked": 44,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 0,
+      "variant": "M3",
+      "profit": 219084,
+      "score": 54.73236831300522,
+      "outcomes": {
+        "deal": 162,
+        "seller_walked": 44,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 0,
+      "variant": "M4",
+      "profit": 219108,
+      "score": 54.74706845176656,
+      "outcomes": {
+        "deal": 162,
+        "seller_walked": 44,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 17,
+      "variant": "M2",
+      "profit": 219409,
+      "score": 54.090730864769455,
+      "outcomes": {
+        "deal": 161,
+        "seller_walked": 47,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 17,
+      "variant": "M3",
+      "profit": 220186,
+      "score": 54.32415882621323,
+      "outcomes": {
+        "deal": 161,
+        "seller_walked": 47,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 17,
+      "variant": "M4",
+      "profit": 220355,
+      "score": 54.36405094574693,
+      "outcomes": {
+        "deal": 161,
+        "seller_walked": 47,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 29,
+      "variant": "M2",
+      "profit": 241874,
+      "score": 53.728334431933746,
+      "outcomes": {
+        "deal": 159,
+        "seller_walked": 47,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 29,
+      "variant": "M3",
+      "profit": 242732,
+      "score": 53.925837221331186,
+      "outcomes": {
+        "deal": 159,
+        "seller_walked": 47,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 29,
+      "variant": "M4",
+      "profit": 242844,
+      "score": 53.96433575137858,
+      "outcomes": {
+        "deal": 159,
+        "seller_walked": 47,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "M2",
+      "profit": 236792,
+      "score": 52.81776179082735,
+      "outcomes": {
+        "buyer_walked": 2,
+        "seller_walked": 52,
+        "deal": 156
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "M3",
+      "profit": 237850,
+      "score": 53.04204671170826,
+      "outcomes": {
+        "buyer_walked": 2,
+        "seller_walked": 52,
+        "deal": 156
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "M4",
+      "profit": 238030,
+      "score": 53.070315206365606,
+      "outcomes": {
+        "buyer_walked": 2,
+        "seller_walked": 52,
+        "deal": 156
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 71,
+      "variant": "M2",
+      "profit": 215175,
+      "score": 53.49088159469502,
+      "outcomes": {
+        "deal": 160,
+        "seller_walked": 48,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 71,
+      "variant": "M3",
+      "profit": 216194,
+      "score": 53.74220385614983,
+      "outcomes": {
+        "deal": 160,
+        "seller_walked": 48,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 71,
+      "variant": "M4",
+      "profit": 216313,
+      "score": 53.77590410152171,
+      "outcomes": {
+        "deal": 160,
+        "seller_walked": 48,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 101,
+      "variant": "M2",
+      "profit": 219940,
+      "score": 49.66281535461958,
+      "outcomes": {
+        "deal": 147,
+        "seller_walked": 61,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 101,
+      "variant": "M3",
+      "profit": 220735,
+      "score": 49.91910518951933,
+      "outcomes": {
+        "deal": 147,
+        "seller_walked": 61,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 101,
+      "variant": "M4",
+      "profit": 220808,
+      "score": 49.95613444170322,
+      "outcomes": {
+        "deal": 147,
+        "seller_walked": 61,
+        "buyer_walked": 2
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 167,
+      "variant": "M2",
+      "profit": 254743,
+      "score": 53.328874908788315,
+      "outcomes": {
+        "deal": 160,
+        "seller_walked": 46,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 167,
+      "variant": "M3",
+      "profit": 255499,
+      "score": 53.49586259427206,
+      "outcomes": {
+        "deal": 160,
+        "seller_walked": 46,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    },
+    {
+      "seed": 167,
+      "variant": "M4",
+      "profit": 255593,
+      "score": 53.51919449333798,
+      "outcomes": {
+        "deal": 160,
+        "seller_walked": 46,
+        "buyer_walked": 4
+      },
+      "policy": 0,
+      "truth": 0,
+      "exceptions": 0,
+      "verification": {
+        "passed": 210
+      }
+    }
+  ],
+  "scope": "Development-used public seeds; selection evidence only, not a fresh holdout."
+}

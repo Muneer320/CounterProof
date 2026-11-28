@@ -1,6 +1,8 @@
 # CounterProof evaluation
 
-On five fresh seeds of the AgentX public benchmark, CounterProof earned **₹71,265 more fictional-store profit (+6.761%)** than the organizer baseline. The organizer score increased **5.868 points**. Better prices on the same orders accounted for ₹54,878 of the gain. The sellers faced the same initial scenarios, and the organizer’s unchanged harness and scoring functions evaluated each resulting negotiation. [Benchmark summary](../artifacts/benchmark-summary.json) · [Full measurements](../evidence/frontier-final/summary.json)
+Historical report for the previous F2 seller, preserved at the `submission-round1` Git tag. Its measurements and source hashes describe that snapshot. Use that tag to inspect the original source and default outputs; the [current seller and results](17-ADAPTIVE-RESULTS.md) are documented separately.
+
+On five fresh seeds of the AgentX public benchmark, CounterProof earned **₹71,265 more fictional-store profit (+6.761%)** than the organizer baseline. The organizer score increased **5.868 points**. Better prices on the same orders accounted for ₹54,878 of the gain. The sellers faced the same initial scenarios, and the organizer’s unchanged harness and scoring functions evaluated each resulting negotiation. [Benchmark summary](https://github.com/Muneer320/CounterProof/blob/submission-round1/artifacts/benchmark-summary.json) · [Full measurements](../evidence/frontier-final/summary.json)
 
 ## Public benchmark
 
@@ -88,7 +90,7 @@ python tools/frontier_experiment.py --final curve --output evidence/reproduction
 python tools/replay.py evidence/frontier-final/public-seed233/F2.jsonl
 ```
 
-The organizer’s default 210-episode run on seed 0 scores **54.181293** for the submitted seller. Seed 0 informed development. The default output is distinct from the five-seed fresh result above. [Default organizer output](../evidence/default-run.txt) · [Default transcripts](../evidence/default-run.jsonl)
+The organizer’s default 210-episode run on seed 0 scores **54.181293** for the submitted seller. Seed 0 informed development. The default output is distinct from the five-seed fresh result above. [Default organizer output](https://github.com/Muneer320/CounterProof/blob/submission-round1/evidence/default-run.txt) · [Default transcripts](https://github.com/Muneer320/CounterProof/blob/submission-round1/evidence/default-run.jsonl)
 
 ## Research credit
 

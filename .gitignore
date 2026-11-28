@@ -37,6 +37,7 @@ Thumbs.db
 /artifacts/*
 !/artifacts/benchmark-summary.json
 !/artifacts/ablation-summary.json
+!/artifacts/adaptive-ablation-summary.json
 !/artifacts/verification-public.json
 
 # Video/build scratch is delivered separately from source control.

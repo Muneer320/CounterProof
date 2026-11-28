@@ -1,0 +1,2850 @@
+[
+  {
+    "id": "neg-001",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S049",
+        "qty": 1
+      },
+      {
+        "sku": "S011",
+        "qty": 1
+      },
+      {
+        "sku": "S007",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9752,
+    "anchor": 0.9049,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 258872921
+  },
+  {
+    "id": "neg-002",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S094",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7658,
+    "anchor": 0.6697,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 15058427
+  },
+  {
+    "id": "neg-003",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 1
+      },
+      {
+        "sku": "S053",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9568,
+    "anchor": 0.6209,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 791838184
+  },
+  {
+    "id": "neg-004",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S077",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9426,
+    "anchor": 0.6553,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 830402170
+  },
+  {
+    "id": "neg-005",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S026",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6746,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 534182578
+  },
+  {
+    "id": "neg-006",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S080",
+        "qty": 4
+      },
+      {
+        "sku": "S089",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8228,
+    "anchor": 0.6935,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 697097486
+  },
+  {
+    "id": "neg-007",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S057",
+        "qty": 1
+      },
+      {
+        "sku": "S039",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9612,
+    "anchor": 0.5862,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 947836206
+  },
+  {
+    "id": "neg-008",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S038",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.7635,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 195968012
+  },
+  {
+    "id": "neg-009",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S021",
+        "qty": 3
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.9484,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 176060531
+  },
+  {
+    "id": "neg-010",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S100",
+        "qty": 1
+      },
+      {
+        "sku": "S068",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.6652,
+    "anchor": 0.6387,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 914688424
+  },
+  {
+    "id": "neg-011",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S074",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8462,
+    "anchor": 0.7166,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 564480602
+  },
+  {
+    "id": "neg-012",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S068",
+        "qty": 2
+      },
+      {
+        "sku": "S008",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6548,
+    "anchor": 0.64,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 20457889
+  },
+  {
+    "id": "neg-013",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S088",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.7827,
+    "anchor": 0.5291,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 753703054
+  },
+  {
+    "id": "neg-014",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S077",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.8784,
+    "anchor": 0.6985,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 403462257
+  },
+  {
+    "id": "neg-015",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S023",
+        "qty": 2
+      },
+      {
+        "sku": "S051",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8515,
+    "anchor": 0.4941,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 860856945
+  },
+  {
+    "id": "neg-016",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S034",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8798,
+    "anchor": 0.7403,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 834843844
+  },
+  {
+    "id": "neg-017",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S047",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.9611,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 115314891
+  },
+  {
+    "id": "neg-018",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S011",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.6286,
+    "anchor": 0.6286,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 448129302
+  },
+  {
+    "id": "neg-019",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S065",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9269,
+    "anchor": 0.656,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 325442415
+  },
+  {
+    "id": "neg-020",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S087",
+        "qty": 1
+      },
+      {
+        "sku": "S076",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9284,
+    "anchor": 0.6415,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 182449110
+  },
+  {
+    "id": "neg-021",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S025",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.7968,
+    "anchor": 0.6851,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 174234287
+  },
+  {
+    "id": "neg-022",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S018",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8965,
+    "anchor": 0.6681,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 872438985
+  },
+  {
+    "id": "neg-023",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S058",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8672,
+    "anchor": 0.5634,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 491065662
+  },
+  {
+    "id": "neg-024",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S088",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9205,
+    "anchor": 0.6695,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 844180414
+  },
+  {
+    "id": "neg-025",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S092",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9533,
+    "anchor": 0.8968,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 512464547
+  },
+  {
+    "id": "neg-026",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S006",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7851,
+    "anchor": 0.5996,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 404644589
+  },
+  {
+    "id": "neg-027",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S051",
+        "qty": 1
+      },
+      {
+        "sku": "S031",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.706,
+    "anchor": 0.706,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 324059802
+  },
+  {
+    "id": "neg-028",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S029",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8838,
+    "anchor": 0.6453,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": false,
+    "seed": 520035498
+  },
+  {
+    "id": "neg-029",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S003",
+        "qty": 1
+      },
+      {
+        "sku": "S034",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8664,
+    "anchor": 0.605,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 145890523
+  },
+  {
+    "id": "neg-030",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S044",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.8541,
+    "anchor": 0.6074,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 625886857
+  },
+  {
+    "id": "neg-031",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S013",
+        "qty": 1
+      },
+      {
+        "sku": "S041",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8522,
+    "anchor": 0.6452,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 676348444
+  },
+  {
+    "id": "neg-032",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S076",
+        "qty": 2
+      },
+      {
+        "sku": "S053",
+        "qty": 1
+      },
+      {
+        "sku": "S082",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9088,
+    "anchor": 0.7209,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 543643324
+  },
+  {
+    "id": "neg-033",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S005",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9767,
+    "anchor": 0.9353,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 2135590
+  },
+  {
+    "id": "neg-034",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 1
+      },
+      {
+        "sku": "S020",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7907,
+    "anchor": 0.6772,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 370245112
+  },
+  {
+    "id": "neg-035",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S074",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9658,
+    "anchor": 0.5802,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 434110981
+  },
+  {
+    "id": "neg-036",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S034",
+        "qty": 1
+      },
+      {
+        "sku": "S088",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9697,
+    "anchor": 0.516,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 879499264
+  },
+  {
+    "id": "neg-037",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S092",
+        "qty": 1
+      },
+      {
+        "sku": "S059",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8681,
+    "anchor": 0.542,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 116375520
+  },
+  {
+    "id": "neg-038",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S036",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.865,
+    "anchor": 0.6957,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 518767411
+  },
+  {
+    "id": "neg-039",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S061",
+        "qty": 2
+      },
+      {
+        "sku": "S013",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.5131,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 168330480
+  },
+  {
+    "id": "neg-040",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S088",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9191,
+    "anchor": 0.7177,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 984196792
+  },
+  {
+    "id": "neg-041",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9456,
+    "anchor": 0.8956,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 387483929
+  },
+  {
+    "id": "neg-042",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S036",
+        "qty": 2
+      },
+      {
+        "sku": "S065",
+        "qty": 1
+      },
+      {
+        "sku": "S006",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.707,
+    "anchor": 0.6556,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 843949299
+  },
+  {
+    "id": "neg-043",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S092",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9006,
+    "anchor": 0.7519,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 310925351
+  },
+  {
+    "id": "neg-044",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7975,
+    "anchor": 0.5554,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 842720468
+  },
+  {
+    "id": "neg-045",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S077",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9053,
+    "anchor": 0.6724,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 186122517
+  },
+  {
+    "id": "neg-046",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S042",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9406,
+    "anchor": 0.6034,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 577714597
+  },
+  {
+    "id": "neg-047",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S034",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.858,
+    "anchor": 0.6658,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 577709314
+  },
+  {
+    "id": "neg-048",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S055",
+        "qty": 3
+      },
+      {
+        "sku": "S084",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9584,
+    "anchor": 0.7278,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 399586101
+  },
+  {
+    "id": "neg-049",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S015",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9715,
+    "anchor": 0.932,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 992754276
+  },
+  {
+    "id": "neg-050",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 2
+      },
+      {
+        "sku": "S016",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.7942,
+    "anchor": 0.6423,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 958287096
+  },
+  {
+    "id": "neg-051",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S086",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9734,
+    "anchor": 0.6367,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 642822075
+  },
+  {
+    "id": "neg-052",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S079",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7714,
+    "anchor": 0.5149,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 2824227
+  },
+  {
+    "id": "neg-053",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.6762,
+    "anchor": 0.5785,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 902583837
+  },
+  {
+    "id": "neg-054",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S087",
+        "qty": 1
+      },
+      {
+        "sku": "S086",
+        "qty": 1
+      },
+      {
+        "sku": "S045",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8961,
+    "anchor": 0.6626,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 911695080
+  },
+  {
+    "id": "neg-055",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S034",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9495,
+    "anchor": 0.5203,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 371328196
+  },
+  {
+    "id": "neg-056",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S019",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7492,
+    "anchor": 0.7292,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 587681132
+  },
+  {
+    "id": "neg-057",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 2
+      },
+      {
+        "sku": "S042",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7688,
+    "anchor": 0.7291,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 466991833
+  },
+  {
+    "id": "neg-058",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S044",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7002,
+    "anchor": 0.627,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 25611984
+  },
+  {
+    "id": "neg-059",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S072",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9361,
+    "anchor": 0.7636,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 220716795
+  },
+  {
+    "id": "neg-060",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S027",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6133,
+    "anchor": 0.5088,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": false,
+    "seed": 880649932
+  },
+  {
+    "id": "neg-061",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S017",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.953,
+    "anchor": 0.6032,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 559300215
+  },
+  {
+    "id": "neg-062",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S053",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9328,
+    "anchor": 0.648,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 614988420
+  },
+  {
+    "id": "neg-063",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S060",
+        "qty": 1
+      },
+      {
+        "sku": "S049",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9494,
+    "anchor": 0.6054,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 511120000
+  },
+  {
+    "id": "neg-064",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S052",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8952,
+    "anchor": 0.7014,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 38741456
+  },
+  {
+    "id": "neg-065",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S011",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9532,
+    "anchor": 0.9278,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 617252511
+  },
+  {
+    "id": "neg-066",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S050",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.7582,
+    "anchor": 0.5273,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 96948389
+  },
+  {
+    "id": "neg-067",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S095",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9589,
+    "anchor": 0.6321,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 959607316
+  },
+  {
+    "id": "neg-068",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S086",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9798,
+    "anchor": 0.529,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 204306190
+  },
+  {
+    "id": "neg-069",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S099",
+        "qty": 2
+      },
+      {
+        "sku": "S067",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.888,
+    "anchor": 0.5443,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 405815213
+  },
+  {
+    "id": "neg-070",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S010",
+        "qty": 1
+      },
+      {
+        "sku": "S068",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.894,
+    "anchor": 0.6971,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 909863463
+  },
+  {
+    "id": "neg-071",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S032",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9209,
+    "anchor": 0.6983,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 486916830
+  },
+  {
+    "id": "neg-072",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S034",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9631,
+    "anchor": 0.7374,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 277398353
+  },
+  {
+    "id": "neg-073",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S044",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.934,
+    "anchor": 0.8817,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 757576826
+  },
+  {
+    "id": "neg-074",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S055",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7279,
+    "anchor": 0.5635,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 339124685
+  },
+  {
+    "id": "neg-075",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S095",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.9512,
+    "anchor": 0.6217,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 392767943
+  },
+  {
+    "id": "neg-076",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S003",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6464,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 67858287
+  },
+  {
+    "id": "neg-077",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S096",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9477,
+    "anchor": 0.6661,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 103336843
+  },
+  {
+    "id": "neg-078",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S038",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9513,
+    "anchor": 0.6064,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 266276708
+  },
+  {
+    "id": "neg-079",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S085",
+        "qty": 1
+      },
+      {
+        "sku": "S029",
+        "qty": 1
+      },
+      {
+        "sku": "S018",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8698,
+    "anchor": 0.6446,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 483880329
+  },
+  {
+    "id": "neg-080",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 1
+      },
+      {
+        "sku": "S002",
+        "qty": 1
+      },
+      {
+        "sku": "S066",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9541,
+    "anchor": 0.6714,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 948138343
+  },
+  {
+    "id": "neg-081",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S018",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9926,
+    "anchor": 0.9486,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 224844320
+  },
+  {
+    "id": "neg-082",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 2
+      },
+      {
+        "sku": "S023",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8088,
+    "anchor": 0.5593,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 945423326
+  },
+  {
+    "id": "neg-083",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8441,
+    "anchor": 0.7614,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 432944512
+  },
+  {
+    "id": "neg-084",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S040",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.941,
+    "anchor": 0.5152,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 42177361
+  },
+  {
+    "id": "neg-085",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S029",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8628,
+    "anchor": 0.6041,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 205805693
+  },
+  {
+    "id": "neg-086",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S022",
+        "qty": 2
+      },
+      {
+        "sku": "S003",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9313,
+    "anchor": 0.6197,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 622665819
+  },
+  {
+    "id": "neg-087",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S067",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9348,
+    "anchor": 0.6996,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 440504670
+  },
+  {
+    "id": "neg-088",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.899,
+    "anchor": 0.7037,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 437363979
+  },
+  {
+    "id": "neg-089",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S097",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.9624,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 543445347
+  },
+  {
+    "id": "neg-090",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S012",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7816,
+    "anchor": 0.5815,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 990328854
+  },
+  {
+    "id": "neg-091",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.622,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 237152421
+  },
+  {
+    "id": "neg-092",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S065",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.7969,
+    "anchor": 0.5862,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 590070116
+  },
+  {
+    "id": "neg-093",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S029",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8806,
+    "anchor": 0.6453,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 47281361
+  },
+  {
+    "id": "neg-094",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S019",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8772,
+    "anchor": 0.662,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 277421893
+  },
+  {
+    "id": "neg-095",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S032",
+        "qty": 1
+      },
+      {
+        "sku": "S096",
+        "qty": 1
+      },
+      {
+        "sku": "S084",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.7229,
+    "anchor": 0.6518,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 546908304
+  },
+  {
+    "id": "neg-096",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S067",
+        "qty": 2
+      },
+      {
+        "sku": "S046",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.9424,
+    "anchor": 0.6979,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 908851762
+  },
+  {
+    "id": "neg-097",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S044",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.9914,
+    "anchor": 0.96,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 710136181
+  },
+  {
+    "id": "neg-098",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S057",
+        "qty": 1
+      },
+      {
+        "sku": "S094",
+        "qty": 2
+      },
+      {
+        "sku": "S035",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8175,
+    "anchor": 0.5434,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 111331887
+  },
+  {
+    "id": "neg-099",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S092",
+        "qty": 1
+      },
+      {
+        "sku": "S038",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9697,
+    "anchor": 0.6519,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 358589833
+  },
+  {
+    "id": "neg-100",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S085",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8313,
+    "anchor": 0.5731,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": false,
+    "seed": 694620788
+  },
+  {
+    "id": "neg-101",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S099",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9301,
+    "anchor": 0.5664,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 397991527
+  },
+  {
+    "id": "neg-102",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 1
+      },
+      {
+        "sku": "S038",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8848,
+    "anchor": 0.6009,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 176246618
+  },
+  {
+    "id": "neg-103",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S028",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9056,
+    "anchor": 0.597,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 278405801
+  },
+  {
+    "id": "neg-104",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 1
+      },
+      {
+        "sku": "S001",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9452,
+    "anchor": 0.6534,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 102794434
+  },
+  {
+    "id": "neg-105",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S035",
+        "qty": 1
+      },
+      {
+        "sku": "S091",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9766,
+    "anchor": 0.9345,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 983083377
+  },
+  {
+    "id": "neg-106",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S072",
+        "qty": 4
+      },
+      {
+        "sku": "S093",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.783,
+    "anchor": 0.5963,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 252538846
+  },
+  {
+    "id": "neg-107",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6691,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 246612661
+  },
+  {
+    "id": "neg-108",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S052",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8813,
+    "anchor": 0.5664,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": false,
+    "seed": 576757285
+  },
+  {
+    "id": "neg-109",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S061",
+        "qty": 1
+      },
+      {
+        "sku": "S025",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.6927,
+    "anchor": 0.5742,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 341598744
+  },
+  {
+    "id": "neg-110",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S013",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6333,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 886961173
+  },
+  {
+    "id": "neg-111",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S041",
+        "qty": 2
+      },
+      {
+        "sku": "S055",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9571,
+    "anchor": 0.5304,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 241557561
+  },
+  {
+    "id": "neg-112",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S019",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9437,
+    "anchor": 0.6432,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 88763473
+  },
+  {
+    "id": "neg-113",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S011",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.981,
+    "anchor": 0.9552,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 407501713
+  },
+  {
+    "id": "neg-114",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 3
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.5677,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 840674469
+  },
+  {
+    "id": "neg-115",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S098",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.692,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 487602736
+  },
+  {
+    "id": "neg-116",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S016",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7974,
+    "anchor": 0.6539,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": false,
+    "seed": 117494719
+  },
+  {
+    "id": "neg-117",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8058,
+    "anchor": 0.6644,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 611663708
+  },
+  {
+    "id": "neg-118",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S091",
+        "qty": 2
+      },
+      {
+        "sku": "S073",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9098,
+    "anchor": 0.6429,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 395299962
+  },
+  {
+    "id": "neg-119",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S028",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8744,
+    "anchor": 0.6241,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 2242781
+  },
+  {
+    "id": "neg-120",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S016",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.889,
+    "anchor": 0.6885,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 159588266
+  },
+  {
+    "id": "neg-121",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S098",
+        "qty": 1
+      },
+      {
+        "sku": "S026",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.9365,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 689684989
+  },
+  {
+    "id": "neg-122",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S004",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6771,
+    "anchor": 0.6496,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 811795578
+  },
+  {
+    "id": "neg-123",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 1
+      },
+      {
+        "sku": "S089",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.9228,
+    "anchor": 0.6654,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 253654877
+  },
+  {
+    "id": "neg-124",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S062",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8472,
+    "anchor": 0.5029,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 906355460
+  },
+  {
+    "id": "neg-125",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S042",
+        "qty": 1
+      },
+      {
+        "sku": "S075",
+        "qty": 1
+      },
+      {
+        "sku": "S040",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8056,
+    "anchor": 0.5923,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 48315380
+  },
+  {
+    "id": "neg-126",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S046",
+        "qty": 1
+      },
+      {
+        "sku": "S053",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9051,
+    "anchor": 0.6727,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 529368373
+  },
+  {
+    "id": "neg-127",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S057",
+        "qty": 2
+      },
+      {
+        "sku": "S002",
+        "qty": 1
+      },
+      {
+        "sku": "S047",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9396,
+    "anchor": 0.6064,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 481608092
+  },
+  {
+    "id": "neg-128",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9882,
+    "anchor": 0.6783,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 98430138
+  },
+  {
+    "id": "neg-129",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S017",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9908,
+    "anchor": 0.9431,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 990049118
+  },
+  {
+    "id": "neg-130",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S004",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.7601,
+    "anchor": 0.6531,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 432424969
+  },
+  {
+    "id": "neg-131",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S060",
+        "qty": 2
+      },
+      {
+        "sku": "S092",
+        "qty": 1
+      },
+      {
+        "sku": "S038",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8521,
+    "anchor": 0.7788,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 646309412
+  },
+  {
+    "id": "neg-132",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S097",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.5194,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": false,
+    "seed": 406686143
+  },
+  {
+    "id": "neg-133",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S055",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6311,
+    "anchor": 0.6165,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 49377366
+  },
+  {
+    "id": "neg-134",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 1
+      },
+      {
+        "sku": "S048",
+        "qty": 1
+      },
+      {
+        "sku": "S002",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.68,
+    "anchor": 0.68,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 337742914
+  },
+  {
+    "id": "neg-135",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S074",
+        "qty": 1
+      },
+      {
+        "sku": "S039",
+        "qty": 2
+      },
+      {
+        "sku": "S092",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8695,
+    "anchor": 0.5553,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 54074312
+  },
+  {
+    "id": "neg-136",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S036",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9405,
+    "anchor": 0.7568,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 249869576
+  },
+  {
+    "id": "neg-137",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S033",
+        "qty": 2
+      },
+      {
+        "sku": "S059",
+        "qty": 1
+      },
+      {
+        "sku": "S092",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9518,
+    "anchor": 0.9175,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 564700862
+  },
+  {
+    "id": "neg-138",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S005",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7758,
+    "anchor": 0.6976,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 420402036
+  },
+  {
+    "id": "neg-139",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S047",
+        "qty": 4
+      },
+      {
+        "sku": "S089",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9199,
+    "anchor": 0.6508,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 83519339
+  },
+  {
+    "id": "neg-140",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S015",
+        "qty": 1
+      },
+      {
+        "sku": "S069",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.897,
+    "anchor": 0.5613,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 873487597
+  },
+  {
+    "id": "neg-141",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S046",
+        "qty": 4
+      },
+      {
+        "sku": "S073",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8697,
+    "anchor": 0.6783,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 448400178
+  },
+  {
+    "id": "neg-142",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S086",
+        "qty": 1
+      },
+      {
+        "sku": "S017",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9556,
+    "anchor": 0.665,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 965472831
+  },
+  {
+    "id": "neg-143",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S077",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9726,
+    "anchor": 0.5646,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 955988840
+  },
+  {
+    "id": "neg-144",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S049",
+        "qty": 4
+      },
+      {
+        "sku": "S034",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.933,
+    "anchor": 0.6615,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 788797155
+  },
+  {
+    "id": "neg-145",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S061",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.9533,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 336416916
+  },
+  {
+    "id": "neg-146",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S034",
+        "qty": 1
+      },
+      {
+        "sku": "S049",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7878,
+    "anchor": 0.6245,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 825771290
+  },
+  {
+    "id": "neg-147",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S081",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8922,
+    "anchor": 0.7332,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 978637656
+  },
+  {
+    "id": "neg-148",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S091",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7013,
+    "anchor": 0.5244,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 461529599
+  },
+  {
+    "id": "neg-149",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S085",
+        "qty": 2
+      },
+      {
+        "sku": "S070",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9167,
+    "anchor": 0.6827,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 980668338
+  },
+  {
+    "id": "neg-150",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S052",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6331,
+    "anchor": 0.622,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 478990271
+  },
+  {
+    "id": "neg-151",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S091",
+        "qty": 1
+      },
+      {
+        "sku": "S073",
+        "qty": 2
+      },
+      {
+        "sku": "S053",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8491,
+    "anchor": 0.5846,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 563708339
+  },
+  {
+    "id": "neg-152",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S064",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9633,
+    "anchor": 0.671,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 346457519
+  },
+  {
+    "id": "neg-153",
+    "buyer": "impatient_discretionary",
+    "items": [
+      {
+        "sku": "S085",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9918,
+    "anchor": 0.9357,
+    "deadline": 2,
+    "exponent": 0.7,
+    "stubborn": false,
+    "seed": 469371612
+  },
+  {
+    "id": "neg-154",
+    "buyer": "cash_envelope",
+    "items": [
+      {
+        "sku": "S041",
+        "qty": 1
+      },
+      {
+        "sku": "S038",
+        "qty": 4
+      }
+    ],
+    "reservation": 0.789,
+    "anchor": 0.6464,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 7857778
+  },
+  {
+    "id": "neg-155",
+    "buyer": "line_appropriations",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6914,
+    "deadline": 7,
+    "exponent": 0.65,
+    "stubborn": false,
+    "seed": 599377008
+  },
+  {
+    "id": "neg-156",
+    "buyer": "late_release",
+    "items": [
+      {
+        "sku": "S035",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9624,
+    "anchor": 0.5017,
+    "deadline": 10,
+    "exponent": 3.3,
+    "stubborn": true,
+    "seed": 384241334
+  },
+  {
+    "id": "neg-157",
+    "buyer": "negotiating_cycle",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6676,
+    "deadline": 10,
+    "exponent": 1.0,
+    "stubborn": true,
+    "seed": 548213028
+  },
+  {
+    "id": "neg-158",
+    "buyer": "revised_order",
+    "items": [
+      {
+        "sku": "S094",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6612,
+    "anchor": 0.6471,
+    "deadline": 6,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 812884921
+  },
+  {
+    "id": "neg-159",
+    "buyer": "reciprocal_grants",
+    "items": [
+      {
+        "sku": "S013",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6611,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 702527888
+  },
+  {
+    "id": "neg-160",
+    "buyer": "outside_quote",
+    "items": [
+      {
+        "sku": "S082",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9653,
+    "anchor": 0.7708,
+    "deadline": 7,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 495948191
+  }
+]

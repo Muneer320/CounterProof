@@ -88,7 +88,7 @@ async function loadEvidence() {
     });
     $('evidence').append(table);
     const comparison = summary.comparisons && summary.comparisons.C_vs_B;
-    if (comparison) $('evidence').append(el('p', `Candidate strategy versus hardened control: score delta ${Number(comparison.score_delta).toFixed(2)}, value delta ${Number(comparison.value_delta).toFixed(4)}.`, 'hint'));
+    if (comparison) $('evidence').append(el('p', `Current seller versus previous seller: score delta ${Number(comparison.score_delta).toFixed(2)}, value delta ${Number(comparison.value_delta).toFixed(4)}.`, 'hint'));
     $('evidence').append(el('p', 'Public/scripted results do not establish hidden LLM-buyer performance.', 'hint'));
   } catch (_) { $('evidence').textContent = 'Saved evidence could not be loaded. Live presets remain available.'; }
 }
