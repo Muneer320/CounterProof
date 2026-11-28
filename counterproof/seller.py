@@ -245,29 +245,30 @@ class Seller:
             return False, None
         return True, self._allocate_budget(scope, budget)
 
-    def _allocate_budget(self, scope, budget, ceilings=None):
-        minimum = sum(self.floors[sku] * qty for sku, qty in scope.items())
+    def _allocate_budget(self, scope, budget, ceilings=None, minimum_prices=None):
+        lower = minimum_prices or self.floors
+        minimum = sum(lower[sku] * qty for sku, qty in scope.items())
         ceilings = ceilings or {sku: math.floor(self.store[sku]["price"]) for sku in scope}
         extra_budget = int((budget - minimum).to_integral_value(rounding=ROUND_FLOOR))
-        capacity = sum((ceilings[sku] - self.floors[sku]) * qty for sku, qty in scope.items())
+        capacity = sum((ceilings[sku] - lower[sku]) * qty for sku, qty in scope.items())
         if capacity < 0:
             return None
-        unit_extras = {sku: min(ceilings[sku] - self.floors[sku],
-                               extra_budget * (ceilings[sku] - self.floors[sku]) // capacity)
+        unit_extras = {sku: min(ceilings[sku] - lower[sku],
+                               extra_budget * (ceilings[sku] - lower[sku]) // capacity)
                        if capacity else 0 for sku in scope}
         remaining = extra_budget - sum(unit_extras[sku] * qty for sku, qty in scope.items())
         ranked = sorted(scope, key=lambda sku: (
-            -(extra_budget * (ceilings[sku] - self.floors[sku]) % capacity) if capacity else 0, sku))
+            -(extra_budget * (ceilings[sku] - lower[sku]) % capacity) if capacity else 0, sku))
         for sku in ranked:
-            if remaining >= scope[sku] and self.floors[sku] + unit_extras[sku] < ceilings[sku]:
+            if remaining >= scope[sku] and lower[sku] + unit_extras[sku] < ceilings[sku]:
                 unit_extras[sku] += 1
                 remaining -= scope[sku]
         # Spend representable residue without scanning rupees or combinations.
         for sku in sorted(scope, key=lambda s: (scope[s], s)):
-            extra = min(remaining // scope[sku], ceilings[sku] - self.floors[sku] - unit_extras[sku])
+            extra = min(remaining // scope[sku], ceilings[sku] - lower[sku] - unit_extras[sku])
             unit_extras[sku] += extra
             remaining -= extra * scope[sku]
-        offer = [{"sku": sku, "qty": qty, "unit_price": self.floors[sku] + unit_extras[sku]}
+        offer = [{"sku": sku, "qty": qty, "unit_price": lower[sku] + unit_extras[sku]}
                  for sku, qty in scope.items()]
         if (validate_items(offer, self.store, self.policy)
                 or sum(line["qty"] * line["unit_price"] for line in offer) > budget):

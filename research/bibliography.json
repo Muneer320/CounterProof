@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "access_date": "2026-11-29",
+  "scope": "External research used or deliberately considered for the CounterProof pricing revision. Reported outcomes come from local experiments.",
+  "records": [
+    {
+      "id": "YuRenZhang2013",
+      "aliases": [
+        "AAB",
+        "Yu–Ren–Zhang"
+      ],
+      "title": "An Adaptive Bilateral Negotiation Model Based on Bayesian Learning",
+      "authors": [
+        "Chao Yu",
+        "Fenghui Ren",
+        "Minjie Zhang"
+      ],
+      "year": 2013,
+      "doi": "10.1007/978-3-642-30737-9_5",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-642-30737-9_5",
+      "related_sources": {
+        "Author-hosted manuscript": "https://documents.uow.edu.au/~fren/documents/AAB_2013.pdf",
+        "Author bibliography": "https://documents.uow.edu.au/~fren/publication.html"
+      },
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "Updates beliefs about an opponent’s price and deadline by comparing historical bids with fitted concession paths.",
+      "limits": "Single-issue, time-dependent bids. Conditional basket prices and nonmonotone behavior undermine inference.",
+      "status": "design influence",
+      "mapping": [
+        "F2",
+        "forecast tests"
+      ],
+      "counterproof_contribution": "Short-horizon basket forecasts, seven candidate paths, residual bands and weak-observation handling are project choices. We estimate the next willingness, never the private cap as a fact.",
+      "rights_and_reuse": "Publisher gives chapter metadata. The author-hosted manuscript carries a personal/classroom copying notice. Neither text nor an implementation was reproduced.",
+      "material_copied": "none"
+    },
+    {
+      "id": "deJongeBINGO",
+      "aliases": [
+        "BINGO",
+        "backward induction"
+      ],
+      "title": "BINGO: An Algorithm for Automated Negotiations with Hidden Reservation Values and a Fixed Number of Rounds",
+      "authors": [
+        "Dave de Jonge"
+      ],
+      "year": 2026,
+      "doi": "10.3233/FAIA251400",
+      "url": "https://journals.sagepub.com/doi/full/10.3233/FAIA251400",
+      "related_sources": {
+        "Author's source project": "https://gitlab.iiia.csic.es/davedejonge/bingo",
+        "Author's downloads": "https://www.iiia.csic.es/~davedejonge/homepage/downloads.php"
+      },
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "Compares utility of accepting the current bid with expected value from an optimal counter via backward induction.",
+      "limits": "Known utility functions, stipulated beliefs and alternating turns. AgentX allows acceptance of a final seller quote. Publisher lists ECAI 2025 and first online publication in 2026.",
+      "status": "design influence",
+      "mapping": [
+        "F2 terminal quote or walk",
+        "F3 acceptance"
+      ],
+      "counterproof_contribution": "CounterProof scores representable basket offers using seller profit, explicit continuation assumptions and AgentX's deadlock cost.",
+      "rights_and_reuse": "Publisher labels the article CC BY-NC 4.0. Code license was not verified. Only the decision principle was used.",
+      "material_copied": "none"
+    },
+    {
+      "id": "deJongeMiCRO2024",
+      "aliases": [
+        "MiCRO",
+        "reciprocal concession"
+      ],
+      "title": "Theoretical properties of the MiCRO negotiation strategy",
+      "authors": [
+        "Dave de Jonge"
+      ],
+      "year": 2024,
+      "doi": "10.1007/s10458-024-09678-1",
+      "url": "https://link.springer.com/article/10.1007/s10458-024-09678-1",
+      "related_sources": {
+        "Author's implementations index": "https://www.iiia.csic.es/~davedejonge/homepage/downloads.php"
+      },
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "The agent offers another ranked outcome when the opponent makes a distinct offer and can repeat when the opponent repeats.",
+      "limits": "A different SKU, quantity or worse bid can be novel without improving the terms. Its optimality results depend on the domain and protocol.",
+      "status": "diagnostic influence",
+      "mapping": [
+        "F2 flat forecast",
+        "stall and reversal tests"
+      ],
+      "counterproof_contribution": "A repeated bid or erratic trajectory is an independent check on forecast confidence. No MiCRO bidding implementation was used.",
+      "rights_and_reuse": "Publisher labels the article CC BY 4.0. The article notice does not establish a license for the linked implementations.",
+      "material_copied": "none"
+    },
+    {
+      "id": "BaarslagHindriks2013",
+      "aliases": [
+        "optimal stopping",
+        "acceptance research"
+      ],
+      "title": "Accepting Optimally in Automated Negotiation with Incomplete Information",
+      "authors": [
+        "Tim Baarslag",
+        "Koen Hindriks"
+      ],
+      "year": 2013,
+      "doi": null,
+      "url": "https://homepages.cwi.nl/~baarslag/pub/Accepting_Optimally_in_Automated_Negotiation_with_Incomplete_Information.pdf",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "Models acceptance as sequential optimal stopping under stochastic offers.",
+      "limits": "Optimality depends on the modeled opponent and future offer distributions.",
+      "status": "comparison only",
+      "mapping": [
+        "F3 rationale"
+      ],
+      "counterproof_contribution": "Clarifies why a certain legal sale warrants comparison with uncertain future profit. BINGO is the direct influence on the candidate.",
+      "rights_and_reuse": "The author-hosted paper lists IFAAMAS copyright. No text or algorithm was copied.",
+      "material_copied": "none"
+    },
+    {
+      "id": "HeEtAl2018",
+      "aliases": [
+        "CraigslistBargain paper",
+        "coarse dialogue acts"
+      ],
+      "title": "Decoupling Strategy and Generation in Negotiation Dialogues",
+      "authors": [
+        "He He",
+        "Derek Chen",
+        "Anusha Balakrishnan",
+        "Percy Liang"
+      ],
+      "year": 2018,
+      "doi": "10.18653/v1/D18-1256",
+      "url": "https://aclanthology.org/D18-1256/",
+      "related_sources": {
+        "ACL rights": "https://aclanthology.org/faq/copyright/"
+      },
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "Uses coarse dialogue acts and a separate natural-language generator for negotiation.",
+      "limits": "Human dialogue evidence does not validate autonomy or hidden-buyer performance. Intent parsing can omit conditions.",
+      "status": "design influence",
+      "mapping": [
+        "F3 firm-offer handling",
+        "protocol tests"
+      ],
+      "counterproof_contribution": "Keep binding item arrays and merchant validation authoritative while treating wording as a behavioral signal.",
+      "rights_and_reuse": "ACL states that its post-2016 materials use CC BY 4.0. Runtime code and dataset are separate works.",
+      "material_copied": "none"
+    },
+    {
+      "id": "StanfordCoCoA",
+      "aliases": [
+        "CoCoA",
+        "CraigslistBargain seller"
+      ],
+      "title": "CoCoA (Collaborative Communicating Agents)",
+      "authors": [
+        "Stanford NLP (repository owner)"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://github.com/stanfordnlp/cocoa",
+      "related_sources": {
+        "Rule-based session": "https://github.com/stanfordnlp/cocoa/blob/master/craigslistbargain/sessions/rulebased_session.py",
+        "License": "https://github.com/stanfordnlp/cocoa/blob/master/LICENSE.md"
+      },
+      "accessed": "2026-11-29",
+      "kind": "project",
+      "technique": "Project provides a rule-based seller with separate price setting, dialogue state and act realization.",
+      "limits": "Legacy Python and PyTorch dependencies. Its target price and prose data differ from the AgentX merchant policy.",
+      "status": "design influence",
+      "mapping": [
+        "F3",
+        "protocol tests"
+      ],
+      "counterproof_contribution": "Reviewed seller source as an example of modular pricing and dialogue. CounterProof keeps its own parser, legal offer construction and wording.",
+      "rights_and_reuse": "MIT with Stanford NLP copyright notice dated 2022. License date is not used as project publication year. No code or dataset was incorporated.",
+      "material_copied": "none"
+    },
+    {
+      "id": "BergemannEtAl2026",
+      "aliases": [
+        "Bilateral Trade",
+        "arXiv:2604.16472"
+      ],
+      "title": "Training Language Models for Bilateral Trade with Private Information",
+      "authors": [
+        "Dirk Bergemann",
+        "Soheil Ghili",
+        "Xinyang Hu",
+        "Chuanhao Li",
+        "Zhuoran Yang"
+      ],
+      "year": 2026,
+      "doi": "10.48550/arXiv.2604.16472",
+      "url": "https://arxiv.org/abs/2604.16472",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "Separates binding offers from conversation and measures deal rate and surplus capture. Reports a five-model 15,000-negotiation tournament.",
+      "limits": "Associations across models do not establish a causal price rule. Training can move surplus share and deal rate in opposite directions.",
+      "status": "evaluation influence",
+      "mapping": [
+        "F1 spread hypothesis",
+        "profit and deal reporting",
+        "live buyer interpretation"
+      ],
+      "counterproof_contribution": "Measure unconditional profit per opportunity and normalized value alongside the number of sales. No model training or score transfer.",
+      "rights_and_reuse": "arXiv links the paper's CC BY 4.0 license. No weights, data or text were reused.",
+      "material_copied": "none"
+    },
+    {
+      "id": "AgenticPayV1",
+      "aliases": [
+        "AgenticPay",
+        "SAIL-Research-Lab/AgenticPay"
+      ],
+      "title": "AgenticPay: A Multi-Agent LLM Negotiation System for Buyer-Seller Transactions",
+      "authors": [
+        "Xianyang Liu",
+        "Shangding Gu",
+        "Dawn Song"
+      ],
+      "year": 2026,
+      "doi": "10.48550/arXiv.2602.06008",
+      "url": "https://github.com/SAIL-Research-Lab/AgenticPay",
+      "related_sources": {
+        "Matching v1 paper": "https://arxiv.org/abs/2602.06008v1",
+        "Revised paper": "https://arxiv.org/abs/2602.06008",
+        "Repository license": "https://github.com/SAIL-Research-Lab/AgenticPay/blob/main/LICENSE"
+      },
+      "accessed": "2026-11-29",
+      "kind": "project",
+      "technique": "Benchmarks buyer–seller negotiations across transaction structures and product configurations.",
+      "limits": "README citation matches v1. The later arXiv revision changes title, authors and benchmark. Their metrics and task mix differ from AgentX.",
+      "status": "evaluation influence",
+      "mapping": [
+        "custom buyer panels",
+        "basket coverage"
+      ],
+      "counterproof_contribution": "Examine variation across economic conditions and basket types. No external environment, task data or leaderboard result was imported.",
+      "rights_and_reuse": "Repository license is MIT. That file does not establish rights for arbitrary external model assets or paper versions.",
+      "material_copied": "none"
+    },
+    {
+      "id": "PACT",
+      "aliases": [
+        "PACT",
+        "Pairwise Auction Conversation Testbed"
+      ],
+      "title": "PACT: Benchmarking LLM negotiation skill in multi-round buyer-seller bargaining",
+      "authors": [
+        "lechmazur (repository owner)"
+      ],
+      "year": 2025,
+      "doi": null,
+      "url": "https://github.com/lechmazur/pact",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "project",
+      "technique": "Bargainers exchange messages and private-value bids or asks. Profit and crossing quotes determine outcomes.",
+      "limits": "The 20-round clearing mechanism differs from AgentX explicit acceptance. Year is the README’s initial release.",
+      "status": "evaluation influence",
+      "mapping": [
+        "private-objective buyer tests",
+        "economic reporting"
+      ],
+      "counterproof_contribution": "Evaluate the actual agreed price and buyer limits separately from verbal assertions. No PACT ratings, model scores or transcripts were imported.",
+      "rights_and_reuse": "A project-wide reuse license was not verified. README inspected only.",
+      "material_copied": "none"
+    },
+    {
+      "id": "ZhuEtAl2025",
+      "aliases": [
+        "A2A-NT",
+        "A2A Negotiation Arena",
+        "arXiv:2506.00073"
+      ],
+      "title": "The Automated but Risky Game: Modeling and Benchmarking Agent-to-Agent Negotiations and Transactions in Consumer Markets",
+      "authors": [
+        "Shenzhe Zhu",
+        "Jiao Sun",
+        "Yi Nian",
+        "Tobin South",
+        "Alex Pentland",
+        "Jiaxin Pei"
+      ],
+      "year": 2025,
+      "doi": "10.48550/arXiv.2506.00073",
+      "url": "https://arxiv.org/abs/2506.00073",
+      "related_sources": {
+        "Author project and arena": "https://shenzhezhu.github.io/A2A-NT/"
+      },
+      "accessed": "2026-11-29",
+      "kind": "research",
+      "technique": "Tests LLM-mediated consumer transactions and investigates invalid agreements, overspending and differences in outcomes.",
+      "limits": "Its public leaderboard's transaction filters, models and negotiation protocol differ from AgentX.",
+      "status": "evaluation influence",
+      "mapping": [
+        "buyer authorization audit",
+        "profit and violation reporting"
+      ],
+      "counterproof_contribution": "Independently check agent decisions against supplied objectives when an audit is available. Label public checks that have no private buyer audit.",
+      "rights_and_reuse": "arXiv links a CC BY 4.0 license for the paper. The paper license does not cover arbitrary model or data assets.",
+      "material_copied": "none"
+    },
+    {
+      "id": "NegMAS0157",
+      "aliases": [
+        "NegMAS",
+        "aspiration baselines"
+      ],
+      "title": "negotiate CLI",
+      "authors": [
+        "NegMAS project (documentation publisher)"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://negmas.readthedocs.io/en/v0.15.7/cli_negotiate.html",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "documentation",
+      "technique": "Documents negotiator choices including configurable time-based aspiration and tough or conceding schedules.",
+      "limits": "Examples illustrate algorithm families. These protocols and their defaults do not give an AgentX buyer's deadline or curve.",
+      "status": "comparison only",
+      "mapping": [
+        "F1 linear baseline",
+        "F2 candidate curve families"
+      ],
+      "counterproof_contribution": "Use a finite set of original forecasting hypotheses and explicit fallback conditions. No NegMAS runtime or agent code was imported.",
+      "rights_and_reuse": "Documentation license was not independently verified. Reference is to version 0.15.7.",
+      "material_copied": "none"
+    },
+    {
+      "id": "MCTSGuidedNegotiation",
+      "aliases": [
+        "MCTS-guided-LLM-Negotiation",
+        "opponent-aware MCTS"
+      ],
+      "title": "MCTS-guided-LLM-Negotiation",
+      "authors": [
+        "AI-Application-and-Integration-Lab (repository owner)"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://github.com/AI-Application-and-Integration-Lab/MCTS-guided-LLM-Negotiation",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "project",
+      "technique": "Searches over buyer dialogue acts and uses a LoRA analyzer to estimate a simulated seller's future actions.",
+      "limits": "Buyer-side model training, inference and tree search exceed the local runtime design. Only the README was inspected.",
+      "status": "approach rejected",
+      "mapping": [
+        "architecture alternatives"
+      ],
+      "counterproof_contribution": "No MCTS, rollouts, adapter training or privacy-sensitive persona predictor is part of the seller.",
+      "rights_and_reuse": "README labels the code MIT and explicitly distinguishes third-party dataset licenses. Source was not copied.",
+      "material_copied": "none"
+    },
+    {
+      "id": "DCodeNegotiBot",
+      "aliases": [
+        "DCode-v05/Negotiation-Agent",
+        "NegotiBot AI"
+      ],
+      "title": "NegotiBot AI — Negotiation Agent",
+      "authors": [
+        "DCode-v05 (repository owner)"
+      ],
+      "year": 2025,
+      "doi": null,
+      "url": "https://github.com/DCode-v05/Negotiation-Agent",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "project",
+      "technique": "Buyer-side, staged marketplace bargaining with target price, private budget and stop decisions.",
+      "limits": "2025 denotes the original hackathon prototype according to the README. Its savings and operating claims were not independently validated.",
+      "status": "approach rejected",
+      "mapping": [
+        "architecture alternatives"
+      ],
+      "counterproof_contribution": "No marketplace scraper, message sender, external model or asserted savings figure was adopted.",
+      "rights_and_reuse": "A project-wide reuse license was not verified. README inspected only.",
+      "material_copied": "none"
+    },
+    {
+      "id": "SecchiDEV2026",
+      "aliases": [
+        "Google Cloud DEV post",
+        "AQuA companion"
+      ],
+      "title": "Find the production agent failures that every health check misses",
+      "authors": [
+        "Elia Secchi"
+      ],
+      "year": 2026,
+      "doi": null,
+      "url": "https://dev.to/googlecloud/find-the-production-agent-failures-that-every-health-check-misses-39j8",
+      "related_sources": {
+        "Author's page": "https://eliasecchig.github.io/blog/2026-11-10-aqua-silent-failures/"
+      },
+      "accessed": "2026-11-29",
+      "kind": "article",
+      "technique": "Groups observed session failures by their actual consequence and mechanism.",
+      "limits": "This describes another system. Article text read via DevRelay. Its comments endpoint returned 404, so no commenter claims informed the project.",
+      "status": "evaluation influence",
+      "mapping": [
+        "outcome-level failure grouping"
+      ],
+      "counterproof_contribution": "Group lost margin, missed sales and bad actions by mechanism using local negotiation evidence. A valid JSON response alone does not establish a good deal.",
+      "rights_and_reuse": "Article reuse license was not verified. No wording, dashboard or Google Cloud component was imported.",
+      "material_copied": "none"
+    },
+    {
+      "id": "MelnykSecchi2026",
+      "aliases": [
+        "Google Developers Blog",
+        "AQuA design"
+      ],
+      "title": "The Outer Loop, Insights First: An Ambient Quality Agent That Diagnoses Your Production Agent",
+      "authors": [
+        "Dima Melnyk",
+        "Elia Secchi"
+      ],
+      "year": 2026,
+      "doi": null,
+      "url": "https://developers.googleblog.com/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "article",
+      "technique": "Reviews sessions and groups recurring outcome failures before checking them against source and examples.",
+      "limits": "Production-trace diagnosis is a different operating setting. These authors’ measurements do not quantify seller profit.",
+      "status": "evaluation influence",
+      "mapping": [
+        "outcome-level failure grouping",
+        "trace review"
+      ],
+      "counterproof_contribution": "Relate a repeated commercial loss to actual negotiation traces and the source tested. No AQuA infrastructure was integrated.",
+      "rights_and_reuse": "Article reuse license was not verified. No code, illustrations or stack were copied.",
+      "material_copied": "none"
+    },
+    {
+      "id": "ANL2024",
+      "aliases": [
+        "ANAC 2024",
+        "Shochan",
+        "ANL agents"
+      ],
+      "title": "ANL 2024",
+      "authors": [
+        "ANAC Automated Negotiation League (organizer)"
+      ],
+      "year": 2024,
+      "doi": null,
+      "url": "https://anac.cs.brown.edu/anl2024",
+      "related_sources": {
+        "Submitted agents repository": "https://github.com/autoneg/anl-agents"
+      },
+      "accessed": "2026-11-29",
+      "kind": "competition",
+      "technique": "Competition supplied both parties’ utility functions and withheld the other party's reservation value.",
+      "limits": "This setting and its no-deal payoff differ substantially from AgentX. Shochan’s rank confirms tournament results only.",
+      "status": "comparison only",
+      "mapping": [
+        "BINGO transfer limits",
+        "evaluation evidence"
+      ],
+      "counterproof_contribution": "Use the original tournament's assumptions to bound claims about transfer. No contestant implementation was adopted.",
+      "rights_and_reuse": "No contestant-specific code license was verified. The repository and standings served as references.",
+      "material_copied": "none"
+    },
+    {
+      "id": "ANL2026",
+      "aliases": [
+        "ANAC 2026",
+        "misleading-opponent track"
+      ],
+      "title": "Automated Negotiation League (ANL) 2026",
+      "authors": [
+        "ANAC Automated Negotiation League (organizer)"
+      ],
+      "year": 2026,
+      "doi": null,
+      "url": "https://anac.cs.brown.edu/anl2026",
+      "related_sources": {},
+      "accessed": "2026-11-29",
+      "kind": "competition",
+      "technique": "Evaluates strategies under a reward that explicitly includes misleading an opponent.",
+      "limits": "CounterProof's seller is required to be truthful. The tournament’s objective differs even when the buyer uses deception.",
+      "status": "comparison only",
+      "mapping": [
+        "adversarial buyer context"
+      ],
+      "counterproof_contribution": "Retain the project's own honest seller actions and use misleading claims only as buyer test inputs.",
+      "rights_and_reuse": "Organizer archive inspected. No contestant source, report or technique was incorporated.",
+      "material_copied": "none"
+    }
+  ]
+}
