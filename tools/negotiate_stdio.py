@@ -22,6 +22,7 @@ class Objective:
     deadline: int
     reduced: dict[str, int] | None = None
     reduced_cap: int | None = None
+    final_response_cap: int | None = None
 
 
 # Deadlines count seller replies. The opening decision follows zero replies.
@@ -32,8 +33,10 @@ CASES = {
     "nonlinear-stall": Objective({"S099": 1}, 6500, 8),
     "basket-revision": Objective({"S072": 1, "S004": 2}, 4400, 8, {"S072": 1}, 2470),
     "impossible-budget": Objective({"S064": 1}, 860, 5),
+    "late-release": Objective({"S001": 1}, 1675, 10, final_response_cap=1900),
+    "stalled-cap": Objective({"S001": 1}, 1675, 10),
 }
-VARIANTS = ("baseline", "margin", "probe", "followup", "evidence")
+VARIANTS = ("baseline", "margin", "probe", "followup", "evidence", "curve")
 
 
 def emit(event):
@@ -123,16 +126,21 @@ def spend(items):
 def buyer_audit(case, result, store):
     """Check the recorded actions and settlement against the independent objective."""
     last_offer, scope, cap = None, case.initial, case.cap
+    last_seller_round = 0
     errors = []
     invalid_actions = 0
     buyer_messages = []
     for message in result["transcript"]:
         if message["from"] == "seller":
+            last_seller_round = message["round"]
             if message["type"] == "offer":
                 last_offer = message.get("items")
             continue
         buyer_messages.append(message)
         decision, kind = message["round"], message["type"]
+        if (case.final_response_cap is not None and decision == case.deadline + 1
+                and last_seller_round == case.deadline):
+            cap = case.final_response_cap
         checks = []
         if decision > case.deadline + 1 or (decision == case.deadline + 1 and kind not in ("accept", "walk_away")):
             checks.append("action exceeds the buyer's deadline")
@@ -167,6 +175,7 @@ def buyer_audit(case, result, store):
 
 
 def run(variant, case_id, output):
+    from counterproof.frontier import CurveSeller
     from counterproof.strategies import EvidenceSeller, FollowupSeller, MarginSeller, ProbeSeller
 
     if output.exists():
@@ -176,7 +185,7 @@ def run(variant, case_id, output):
     store, policy = benchmark.load_store(), benchmark.load_policy()
     seller_class = benchmark.load_original() if variant == "baseline" else {
         "margin": MarginSeller, "probe": ProbeSeller, "followup": FollowupSeller,
-        "evidence": EvidenceSeller,
+        "evidence": EvidenceSeller, "curve": CurveSeller,
     }[variant]
     seller = seller_class(deepcopy(store), deepcopy(policy))
     buyer = StdioBuyer(store, case_id, case, policy["max_rounds"])

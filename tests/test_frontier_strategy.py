@@ -135,6 +135,29 @@ class FrontierContracts(unittest.TestCase):
                         action = self.respond(seller, current)
                     self.assertEqual(action["type"], "walk_away")
 
+    def test_pending_text_scope_change_blocks_old_basket_forecast_until_complete_confirmation(self):
+        for cls in (CurveSeller, ProfitSeller):
+            with self.subTest(cls=cls.__name__, pending_at_final=True):
+                seller = self.make(cls)
+                for turn in range(1, 10):
+                    self.respond(seller, msg([line(price=200 + 70 * (turn - 1))], turn))
+                action = self.respond(seller, {"type": "message", "round": 10,
+                                               "text": "Actually remove A from the order."})
+                self.assertEqual(action["type"], "walk_away")
+                self.assertIsNone(seller.receipts[-1]["accepted_items"])
+            with self.subTest(cls=cls.__name__, partial_confirmation=True):
+                seller = self.make(cls)
+                for turn in range(1, 8):
+                    self.respond(seller, msg([line(price=200 + 70 * (turn - 1))], turn))
+                self.respond(seller, {"type": "message", "round": 8,
+                                      "text": "Actually remove A from the order."})
+                # An added unrequested line prevents a complete comparable
+                # confirmation. Numeric evidence alone cannot clear ambiguity.
+                self.respond(seller, msg([line(price=790), line("B", price=1)], 9))
+                action = self.respond(seller, msg([line(price=850), line("B", price=1)], 10))
+                self.assertEqual(action["type"], "walk_away")
+                self.assertIsNone(seller.receipts[-1]["accepted_items"])
+
     def test_revised_scope_resets_totals_and_never_accepts_changed_basket_implicitly(self):
         for cls in CLASSES:
             seller = self.make(cls)
@@ -172,6 +195,19 @@ class FrontierContracts(unittest.TestCase):
                 self.assertEqual(seller.turn, 0)
                 self.assertFalse(seller.finished)
                 self.assertEqual(self.respond(seller, msg([line(price=950)], text="My final offer."))["type"], "accept")
+
+    def test_completed_episode_ignores_scope_messages_before_any_state_mutation(self):
+        for cls in (CurveSeller, ProfitSeller):
+            for incoming in ({"type": "message", "text": "Actually remove A from the order.", "round": 2},
+                             {"type": "message", "text": "Actually remove A.", "items": "invalid", "round": 2},
+                             msg([line(price=950)], 2)):
+                with self.subTest(cls=cls.__name__, incoming=incoming):
+                    seller = self.make(cls)
+                    self.assertEqual(self.respond(seller, msg([line(price=950)], text="My final offer."))["type"], "accept")
+                    frozen = deepcopy(seller.__dict__)
+                    self.assertEqual(seller.respond(deepcopy(incoming))["type"], "walk_away")
+                    self.assertEqual(seller.__dict__, frozen,
+                                     "Completed episodes cannot change pending scope or any other state")
 
 
 class ForecastContracts(unittest.TestCase):

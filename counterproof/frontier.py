@@ -42,7 +42,7 @@ class CurveSeller(TerminalFrontierSeller):
         self.selected_final_offer = None
         self.pending_scope_change = False
 
-    def respond(self, message):
+    def _decide(self, message):
         if isinstance(message, dict) and self.scope:
             if (message.get("type") == "message" and isinstance(message.get("text"), str)
                     and CHANGE_CUE.search(message["text"])):
@@ -50,7 +50,7 @@ class CurveSeller(TerminalFrontierSeller):
             elif (message.get("type") in ("request", "counter")
                   and self._proposed_scope(message.get("items")) is not None):
                 self.pending_scope_change = False
-        return super().respond(message)
+        return super()._decide(message)
 
     def _observe_bid(self, items):
         signature = tuple(sorted(self.scope.items())) if self.scope else None

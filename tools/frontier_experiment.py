@@ -310,7 +310,9 @@ def main():
     args = parser.parse_args()
     directory = args.output or ROOT / "evidence" / ("frontier-final" if args.final else "frontier-development")
     result = run(directory, args.final)
-    print(json.dumps({"output": str(directory), "public_pooled": result["public_pooled"],
+    concise = {name: {key: value[key] for key in ("profit_delta", "profit_pct", "score_delta", "value_delta")}
+               for name, value in result["public_pooled"].items()}
+    print(json.dumps({"output": str(directory), "public_pooled": concise,
                       "integrity_passed": {label: gate["passed"] for label, gate in result["integrity_gates"].items()},
                       "public_gate": result.get("public_gate")}, indent=2))
 

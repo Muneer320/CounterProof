@@ -1,0 +1,3198 @@
+[
+  {
+    "id": "frontier-0001",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S074",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8192,
+    "anchor": 0.5364,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 91663128
+  },
+  {
+    "id": "frontier-0002",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S029",
+        "qty": 2
+      },
+      {
+        "sku": "S032",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9378,
+    "anchor": 0.5187,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 731153470
+  },
+  {
+    "id": "frontier-0003",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S024",
+        "qty": 3
+      },
+      {
+        "sku": "S021",
+        "qty": 1
+      },
+      {
+        "sku": "S001",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9518,
+    "anchor": 0.6241,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 843117401
+  },
+  {
+    "id": "frontier-0004",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S030",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9148,
+    "anchor": 0.8806,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 845791882
+  },
+  {
+    "id": "frontier-0005",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S092",
+        "qty": 3
+      },
+      {
+        "sku": "S026",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8726,
+    "anchor": 0.5614,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 17089656
+  },
+  {
+    "id": "frontier-0006",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S047",
+        "qty": 2
+      },
+      {
+        "sku": "S093",
+        "qty": 3
+      },
+      {
+        "sku": "S039",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8966,
+    "anchor": 0.5414,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 878317076
+  },
+  {
+    "id": "frontier-0007",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8328,
+    "anchor": 0.4563,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 119430122
+  },
+  {
+    "id": "frontier-0008",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S079",
+        "qty": 2
+      },
+      {
+        "sku": "S078",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9742,
+    "anchor": 0.914,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 956581574
+  },
+  {
+    "id": "frontier-0009",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S053",
+        "qty": 2
+      },
+      {
+        "sku": "S046",
+        "qty": 2
+      },
+      {
+        "sku": "S057",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9761,
+    "anchor": 0.5763,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 89400886
+  },
+  {
+    "id": "frontier-0010",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.938,
+    "anchor": 0.5186,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 723384258
+  },
+  {
+    "id": "frontier-0011",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S075",
+        "qty": 3
+      },
+      {
+        "sku": "S078",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8064,
+    "anchor": 0.5431,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 7115634
+  },
+  {
+    "id": "frontier-0012",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 1
+      },
+      {
+        "sku": "S055",
+        "qty": 1
+      },
+      {
+        "sku": "S021",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9967,
+    "anchor": 0.957,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 884452873
+  },
+  {
+    "id": "frontier-0013",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8778,
+    "anchor": 0.4742,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 776331215
+  },
+  {
+    "id": "frontier-0014",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S033",
+        "qty": 3
+      },
+      {
+        "sku": "S007",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8519,
+    "anchor": 0.5192,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 823388843
+  },
+  {
+    "id": "frontier-0015",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S050",
+        "qty": 2
+      },
+      {
+        "sku": "S040",
+        "qty": 2
+      },
+      {
+        "sku": "S042",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9059,
+    "anchor": 0.5547,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 304440535
+  },
+  {
+    "id": "frontier-0016",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S005",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9961,
+    "anchor": 0.9611,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 800130436
+  },
+  {
+    "id": "frontier-0017",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S015",
+        "qty": 1
+      },
+      {
+        "sku": "S007",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9231,
+    "anchor": 0.4671,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 227348445
+  },
+  {
+    "id": "frontier-0018",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S037",
+        "qty": 2
+      },
+      {
+        "sku": "S007",
+        "qty": 3
+      },
+      {
+        "sku": "S058",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7485,
+    "anchor": 0.5829,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 324918042
+  },
+  {
+    "id": "frontier-0019",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9596,
+    "anchor": 0.4965,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 644679145
+  },
+  {
+    "id": "frontier-0020",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S005",
+        "qty": 1
+      },
+      {
+        "sku": "S004",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9725,
+    "anchor": 0.9386,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 327102777
+  },
+  {
+    "id": "frontier-0021",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S004",
+        "qty": 3
+      },
+      {
+        "sku": "S007",
+        "qty": 3
+      },
+      {
+        "sku": "S001",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9245,
+    "anchor": 0.5053,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 299970654
+  },
+  {
+    "id": "frontier-0022",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S090",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8479,
+    "anchor": 0.4537,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 487906534
+  },
+  {
+    "id": "frontier-0023",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S053",
+        "qty": 1
+      },
+      {
+        "sku": "S079",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9197,
+    "anchor": 0.6286,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 277306921
+  },
+  {
+    "id": "frontier-0024",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S051",
+        "qty": 2
+      },
+      {
+        "sku": "S076",
+        "qty": 3
+      },
+      {
+        "sku": "S015",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9325,
+    "anchor": 0.8883,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 707012679
+  },
+  {
+    "id": "frontier-0025",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S067",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6125,
+    "anchor": 0.4611,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 471056021
+  },
+  {
+    "id": "frontier-0026",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S028",
+        "qty": 2
+      },
+      {
+        "sku": "S096",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.7474,
+    "anchor": 0.5344,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 560850149
+  },
+  {
+    "id": "frontier-0027",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S037",
+        "qty": 3
+      },
+      {
+        "sku": "S025",
+        "qty": 1
+      },
+      {
+        "sku": "S083",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.841,
+    "anchor": 0.6274,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 875721594
+  },
+  {
+    "id": "frontier-0028",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S016",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8731,
+    "anchor": 0.8134,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 598795918
+  },
+  {
+    "id": "frontier-0029",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S046",
+        "qty": 3
+      },
+      {
+        "sku": "S012",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9027,
+    "anchor": 0.6031,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 106603476
+  },
+  {
+    "id": "frontier-0030",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S024",
+        "qty": 2
+      },
+      {
+        "sku": "S047",
+        "qty": 1
+      },
+      {
+        "sku": "S001",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9426,
+    "anchor": 0.5733,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 802463372
+  },
+  {
+    "id": "frontier-0031",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S017",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.97,
+    "anchor": 0.6065,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 534690438
+  },
+  {
+    "id": "frontier-0032",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S024",
+        "qty": 3
+      },
+      {
+        "sku": "S093",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9826,
+    "anchor": 0.9542,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 423695347
+  },
+  {
+    "id": "frontier-0033",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S066",
+        "qty": 2
+      },
+      {
+        "sku": "S037",
+        "qty": 3
+      },
+      {
+        "sku": "S029",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.7975,
+    "anchor": 0.4905,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 334647796
+  },
+  {
+    "id": "frontier-0034",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S080",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9311,
+    "anchor": 0.5068,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 288932878
+  },
+  {
+    "id": "frontier-0035",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 2
+      },
+      {
+        "sku": "S043",
+        "qty": 3
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6348,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 969998899
+  },
+  {
+    "id": "frontier-0036",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S079",
+        "qty": 1
+      },
+      {
+        "sku": "S093",
+        "qty": 1
+      },
+      {
+        "sku": "S041",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9752,
+    "anchor": 0.922,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 607266029
+  },
+  {
+    "id": "frontier-0037",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S019",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9175,
+    "anchor": 0.5411,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 32406078
+  },
+  {
+    "id": "frontier-0038",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S053",
+        "qty": 1
+      },
+      {
+        "sku": "S094",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.6145,
+    "anchor": 0.4777,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 145242172
+  },
+  {
+    "id": "frontier-0039",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S025",
+        "qty": 1
+      },
+      {
+        "sku": "S013",
+        "qty": 3
+      },
+      {
+        "sku": "S068",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9314,
+    "anchor": 0.5179,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 329742489
+  },
+  {
+    "id": "frontier-0040",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S098",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.9474,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 554520417
+  },
+  {
+    "id": "frontier-0041",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 2
+      },
+      {
+        "sku": "S001",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8615,
+    "anchor": 0.5789,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 908091782
+  },
+  {
+    "id": "frontier-0042",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S040",
+        "qty": 1
+      },
+      {
+        "sku": "S013",
+        "qty": 3
+      },
+      {
+        "sku": "S002",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9493,
+    "anchor": 0.4737,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 229657400
+  },
+  {
+    "id": "frontier-0043",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S049",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9414,
+    "anchor": 0.518,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 684954647
+  },
+  {
+    "id": "frontier-0044",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S019",
+        "qty": 3
+      },
+      {
+        "sku": "S066",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9764,
+    "anchor": 0.9165,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 108479563
+  },
+  {
+    "id": "frontier-0045",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S059",
+        "qty": 1
+      },
+      {
+        "sku": "S065",
+        "qty": 1
+      },
+      {
+        "sku": "S036",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.6573,
+    "anchor": 0.5704,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 134708795
+  },
+  {
+    "id": "frontier-0046",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S038",
+        "qty": 1
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.6327,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 668242273
+  },
+  {
+    "id": "frontier-0047",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S004",
+        "qty": 1
+      },
+      {
+        "sku": "S049",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7871,
+    "anchor": 0.5016,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 142563344
+  },
+  {
+    "id": "frontier-0048",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S054",
+        "qty": 3
+      },
+      {
+        "sku": "S029",
+        "qty": 1
+      },
+      {
+        "sku": "S007",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9888,
+    "anchor": 0.9111,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 581990853
+  },
+  {
+    "id": "frontier-0049",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S030",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9376,
+    "anchor": 0.6012,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 480817933
+  },
+  {
+    "id": "frontier-0050",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S098",
+        "qty": 2
+      },
+      {
+        "sku": "S094",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8476,
+    "anchor": 0.6167,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 296625559
+  },
+  {
+    "id": "frontier-0051",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 3
+      },
+      {
+        "sku": "S049",
+        "qty": 2
+      },
+      {
+        "sku": "S021",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9417,
+    "anchor": 0.5405,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 280965893
+  },
+  {
+    "id": "frontier-0052",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S017",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9696,
+    "anchor": 0.906,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 758732297
+  },
+  {
+    "id": "frontier-0053",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S070",
+        "qty": 3
+      },
+      {
+        "sku": "S045",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.787,
+    "anchor": 0.5901,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 794317495
+  },
+  {
+    "id": "frontier-0054",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 2
+      },
+      {
+        "sku": "S068",
+        "qty": 1
+      },
+      {
+        "sku": "S076",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9503,
+    "anchor": 0.5104,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 584137764
+  },
+  {
+    "id": "frontier-0055",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S019",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8818,
+    "anchor": 0.5202,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 196699003
+  },
+  {
+    "id": "frontier-0056",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 3
+      },
+      {
+        "sku": "S088",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9476,
+    "anchor": 0.9215,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 24659691
+  },
+  {
+    "id": "frontier-0057",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S096",
+        "qty": 1
+      },
+      {
+        "sku": "S067",
+        "qty": 1
+      },
+      {
+        "sku": "S097",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9632,
+    "anchor": 0.6398,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 439699803
+  },
+  {
+    "id": "frontier-0058",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S001",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.688,
+    "anchor": 0.5232,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 123131404
+  },
+  {
+    "id": "frontier-0059",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S062",
+        "qty": 3
+      },
+      {
+        "sku": "S026",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8831,
+    "anchor": 0.5393,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 175333019
+  },
+  {
+    "id": "frontier-0060",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S095",
+        "qty": 3
+      },
+      {
+        "sku": "S001",
+        "qty": 2
+      },
+      {
+        "sku": "S026",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9703,
+    "anchor": 0.8958,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 308208800
+  },
+  {
+    "id": "frontier-0061",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8023,
+    "anchor": 0.4728,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 400786244
+  },
+  {
+    "id": "frontier-0062",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S004",
+        "qty": 3
+      },
+      {
+        "sku": "S048",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8149,
+    "anchor": 0.5824,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 362497525
+  },
+  {
+    "id": "frontier-0063",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S061",
+        "qty": 1
+      },
+      {
+        "sku": "S040",
+        "qty": 2
+      },
+      {
+        "sku": "S011",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8904,
+    "anchor": 0.632,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 229553549
+  },
+  {
+    "id": "frontier-0064",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S084",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9325,
+    "anchor": 0.8821,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 284305935
+  },
+  {
+    "id": "frontier-0065",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S047",
+        "qty": 3
+      },
+      {
+        "sku": "S044",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8613,
+    "anchor": 0.6382,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 489240906
+  },
+  {
+    "id": "frontier-0066",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 2
+      },
+      {
+        "sku": "S075",
+        "qty": 3
+      },
+      {
+        "sku": "S013",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8623,
+    "anchor": 0.6226,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 490944060
+  },
+  {
+    "id": "frontier-0067",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S016",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9294,
+    "anchor": 0.4638,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 677722191
+  },
+  {
+    "id": "frontier-0068",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S073",
+        "qty": 1
+      },
+      {
+        "sku": "S065",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9551,
+    "anchor": 0.882,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 624407421
+  },
+  {
+    "id": "frontier-0069",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S003",
+        "qty": 2
+      },
+      {
+        "sku": "S075",
+        "qty": 1
+      },
+      {
+        "sku": "S087",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8602,
+    "anchor": 0.4933,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 893880711
+  },
+  {
+    "id": "frontier-0070",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S046",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9522,
+    "anchor": 0.4889,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 265733136
+  },
+  {
+    "id": "frontier-0071",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S010",
+        "qty": 3
+      },
+      {
+        "sku": "S045",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8858,
+    "anchor": 0.5999,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 460720762
+  },
+  {
+    "id": "frontier-0072",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S043",
+        "qty": 3
+      },
+      {
+        "sku": "S087",
+        "qty": 3
+      },
+      {
+        "sku": "S080",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9714,
+    "anchor": 0.9478,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 271325360
+  },
+  {
+    "id": "frontier-0073",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S067",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8285,
+    "anchor": 0.6138,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 546358409
+  },
+  {
+    "id": "frontier-0074",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S099",
+        "qty": 2
+      },
+      {
+        "sku": "S021",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8776,
+    "anchor": 0.4995,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 869257045
+  },
+  {
+    "id": "frontier-0075",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S026",
+        "qty": 3
+      },
+      {
+        "sku": "S027",
+        "qty": 1
+      },
+      {
+        "sku": "S087",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7988,
+    "anchor": 0.5977,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 304095793
+  },
+  {
+    "id": "frontier-0076",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9807,
+    "anchor": 0.9364,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 892726960
+  },
+  {
+    "id": "frontier-0077",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 1
+      },
+      {
+        "sku": "S094",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.831,
+    "anchor": 0.6137,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 728567855
+  },
+  {
+    "id": "frontier-0078",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S002",
+        "qty": 1
+      },
+      {
+        "sku": "S066",
+        "qty": 3
+      },
+      {
+        "sku": "S039",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.969,
+    "anchor": 0.581,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 861165520
+  },
+  {
+    "id": "frontier-0079",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S074",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.894,
+    "anchor": 0.6001,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 699469474
+  },
+  {
+    "id": "frontier-0080",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 3
+      },
+      {
+        "sku": "S003",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9529,
+    "anchor": 0.8882,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 90590312
+  },
+  {
+    "id": "frontier-0081",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S033",
+        "qty": 2
+      },
+      {
+        "sku": "S061",
+        "qty": 3
+      },
+      {
+        "sku": "S055",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9432,
+    "anchor": 0.6103,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 819608457
+  },
+  {
+    "id": "frontier-0082",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S004",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8721,
+    "anchor": 0.6018,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 177841292
+  },
+  {
+    "id": "frontier-0083",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S062",
+        "qty": 3
+      },
+      {
+        "sku": "S076",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.747,
+    "anchor": 0.5956,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 340045529
+  },
+  {
+    "id": "frontier-0084",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S020",
+        "qty": 3
+      },
+      {
+        "sku": "S009",
+        "qty": 2
+      },
+      {
+        "sku": "S078",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9362,
+    "anchor": 0.892,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 745693659
+  },
+  {
+    "id": "frontier-0085",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S072",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9536,
+    "anchor": 0.6307,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 777146658
+  },
+  {
+    "id": "frontier-0086",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S031",
+        "qty": 1
+      },
+      {
+        "sku": "S043",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8856,
+    "anchor": 0.5908,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 5711029
+  },
+  {
+    "id": "frontier-0087",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 2
+      },
+      {
+        "sku": "S026",
+        "qty": 2
+      },
+      {
+        "sku": "S040",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9043,
+    "anchor": 0.6155,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 784389534
+  },
+  {
+    "id": "frontier-0088",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S085",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9219,
+    "anchor": 0.8805,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 758813304
+  },
+  {
+    "id": "frontier-0089",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S077",
+        "qty": 3
+      },
+      {
+        "sku": "S076",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9178,
+    "anchor": 0.5058,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 581725068
+  },
+  {
+    "id": "frontier-0090",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S039",
+        "qty": 2
+      },
+      {
+        "sku": "S086",
+        "qty": 2
+      },
+      {
+        "sku": "S053",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.989,
+    "anchor": 0.4598,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 461857204
+  },
+  {
+    "id": "frontier-0091",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S027",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.7987,
+    "anchor": 0.5803,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 16106843
+  },
+  {
+    "id": "frontier-0092",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 1
+      },
+      {
+        "sku": "S027",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9239,
+    "anchor": 0.8504,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 159568544
+  },
+  {
+    "id": "frontier-0093",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S057",
+        "qty": 1
+      },
+      {
+        "sku": "S037",
+        "qty": 3
+      },
+      {
+        "sku": "S050",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9639,
+    "anchor": 0.5632,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 894559113
+  },
+  {
+    "id": "frontier-0094",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 2
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.568,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 568213990
+  },
+  {
+    "id": "frontier-0095",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 3
+      },
+      {
+        "sku": "S081",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9332,
+    "anchor": 0.4515,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 973980861
+  },
+  {
+    "id": "frontier-0096",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S060",
+        "qty": 3
+      },
+      {
+        "sku": "S080",
+        "qty": 1
+      },
+      {
+        "sku": "S016",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.972,
+    "anchor": 0.9308,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 826473027
+  },
+  {
+    "id": "frontier-0097",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9247,
+    "anchor": 0.5438,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 925422618
+  },
+  {
+    "id": "frontier-0098",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S033",
+        "qty": 3
+      },
+      {
+        "sku": "S018",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6654,
+    "anchor": 0.5956,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 138419841
+  },
+  {
+    "id": "frontier-0099",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S091",
+        "qty": 2
+      },
+      {
+        "sku": "S072",
+        "qty": 1
+      },
+      {
+        "sku": "S017",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9585,
+    "anchor": 0.6213,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 485898132
+  },
+  {
+    "id": "frontier-0100",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S066",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.956,
+    "anchor": 0.9238,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 162042972
+  },
+  {
+    "id": "frontier-0101",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S020",
+        "qty": 1
+      },
+      {
+        "sku": "S004",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.914,
+    "anchor": 0.5188,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 885275605
+  },
+  {
+    "id": "frontier-0102",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S049",
+        "qty": 3
+      },
+      {
+        "sku": "S086",
+        "qty": 2
+      },
+      {
+        "sku": "S012",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9364,
+    "anchor": 0.5732,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 332087304
+  },
+  {
+    "id": "frontier-0103",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S075",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8392,
+    "anchor": 0.5684,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 166534604
+  },
+  {
+    "id": "frontier-0104",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S062",
+        "qty": 1
+      },
+      {
+        "sku": "S058",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9734,
+    "anchor": 0.9204,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 135991288
+  },
+  {
+    "id": "frontier-0105",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S047",
+        "qty": 2
+      },
+      {
+        "sku": "S073",
+        "qty": 2
+      },
+      {
+        "sku": "S030",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.6887,
+    "anchor": 0.4955,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 465940566
+  },
+  {
+    "id": "frontier-0106",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S024",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9584,
+    "anchor": 0.6353,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 639715950
+  },
+  {
+    "id": "frontier-0107",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S059",
+        "qty": 1
+      },
+      {
+        "sku": "S021",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8256,
+    "anchor": 0.4545,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 51667504
+  },
+  {
+    "id": "frontier-0108",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S053",
+        "qty": 2
+      },
+      {
+        "sku": "S020",
+        "qty": 2
+      },
+      {
+        "sku": "S095",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9442,
+    "anchor": 0.9074,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 715474434
+  },
+  {
+    "id": "frontier-0109",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S020",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8387,
+    "anchor": 0.5397,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 965653149
+  },
+  {
+    "id": "frontier-0110",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S017",
+        "qty": 2
+      },
+      {
+        "sku": "S057",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.928,
+    "anchor": 0.5155,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 535817515
+  },
+  {
+    "id": "frontier-0111",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S036",
+        "qty": 2
+      },
+      {
+        "sku": "S037",
+        "qty": 2
+      },
+      {
+        "sku": "S078",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6518,
+    "anchor": 0.5671,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 984514895
+  },
+  {
+    "id": "frontier-0112",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S090",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9597,
+    "anchor": 0.9005,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 584246807
+  },
+  {
+    "id": "frontier-0113",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S076",
+        "qty": 2
+      },
+      {
+        "sku": "S004",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8678,
+    "anchor": 0.4751,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 513632172
+  },
+  {
+    "id": "frontier-0114",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 1
+      },
+      {
+        "sku": "S086",
+        "qty": 1
+      },
+      {
+        "sku": "S047",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9831,
+    "anchor": 0.594,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 243537281
+  },
+  {
+    "id": "frontier-0115",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S043",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.943,
+    "anchor": 0.4677,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 408137689
+  },
+  {
+    "id": "frontier-0116",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S097",
+        "qty": 2
+      },
+      {
+        "sku": "S022",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9797,
+    "anchor": 0.9182,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 737456022
+  },
+  {
+    "id": "frontier-0117",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S027",
+        "qty": 3
+      },
+      {
+        "sku": "S082",
+        "qty": 2
+      },
+      {
+        "sku": "S076",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.917,
+    "anchor": 0.4644,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 94869600
+  },
+  {
+    "id": "frontier-0118",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S057",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.969,
+    "anchor": 0.5635,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 725379544
+  },
+  {
+    "id": "frontier-0119",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 2
+      },
+      {
+        "sku": "S009",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8959,
+    "anchor": 0.5708,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 380037032
+  },
+  {
+    "id": "frontier-0120",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S086",
+        "qty": 3
+      },
+      {
+        "sku": "S008",
+        "qty": 2
+      },
+      {
+        "sku": "S060",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9598,
+    "anchor": 0.9356,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 387308772
+  },
+  {
+    "id": "frontier-0121",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S008",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9213,
+    "anchor": 0.6323,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 81556823
+  },
+  {
+    "id": "frontier-0122",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S001",
+        "qty": 2
+      },
+      {
+        "sku": "S051",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.6104,
+    "anchor": 0.5076,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 263910907
+  },
+  {
+    "id": "frontier-0123",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S025",
+        "qty": 2
+      },
+      {
+        "sku": "S076",
+        "qty": 3
+      },
+      {
+        "sku": "S053",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9644,
+    "anchor": 0.4617,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 807386256
+  },
+  {
+    "id": "frontier-0124",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S100",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8857,
+    "anchor": 0.8642,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 719182469
+  },
+  {
+    "id": "frontier-0125",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S013",
+        "qty": 2
+      },
+      {
+        "sku": "S044",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8257,
+    "anchor": 0.5732,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 280543577
+  },
+  {
+    "id": "frontier-0126",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S059",
+        "qty": 3
+      },
+      {
+        "sku": "S001",
+        "qty": 2
+      },
+      {
+        "sku": "S058",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.7341,
+    "anchor": 0.622,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 142031258
+  },
+  {
+    "id": "frontier-0127",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S014",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9793,
+    "anchor": 0.5415,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 255099531
+  },
+  {
+    "id": "frontier-0128",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S001",
+        "qty": 1
+      },
+      {
+        "sku": "S093",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9052,
+    "anchor": 0.8579,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 464893880
+  },
+  {
+    "id": "frontier-0129",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S083",
+        "qty": 1
+      },
+      {
+        "sku": "S039",
+        "qty": 3
+      },
+      {
+        "sku": "S058",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.841,
+    "anchor": 0.5711,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 740072716
+  },
+  {
+    "id": "frontier-0130",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S080",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8813,
+    "anchor": 0.5552,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 939582026
+  },
+  {
+    "id": "frontier-0131",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S017",
+        "qty": 3
+      },
+      {
+        "sku": "S076",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9612,
+    "anchor": 0.4545,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 607491522
+  },
+  {
+    "id": "frontier-0132",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S098",
+        "qty": 2
+      },
+      {
+        "sku": "S063",
+        "qty": 1
+      },
+      {
+        "sku": "S015",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.973,
+    "anchor": 0.9193,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 888255315
+  },
+  {
+    "id": "frontier-0133",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S099",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8898,
+    "anchor": 0.5104,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 784225866
+  },
+  {
+    "id": "frontier-0134",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S070",
+        "qty": 3
+      },
+      {
+        "sku": "S083",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9681,
+    "anchor": 0.5473,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 867414065
+  },
+  {
+    "id": "frontier-0135",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S071",
+        "qty": 3
+      },
+      {
+        "sku": "S054",
+        "qty": 1
+      },
+      {
+        "sku": "S076",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9503,
+    "anchor": 0.5195,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 296315698
+  },
+  {
+    "id": "frontier-0136",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S001",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8947,
+    "anchor": 0.8636,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 580656090
+  },
+  {
+    "id": "frontier-0137",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S099",
+        "qty": 2
+      },
+      {
+        "sku": "S025",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.925,
+    "anchor": 0.6321,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 603528048
+  },
+  {
+    "id": "frontier-0138",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S070",
+        "qty": 3
+      },
+      {
+        "sku": "S056",
+        "qty": 2
+      },
+      {
+        "sku": "S024",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8427,
+    "anchor": 0.5319,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 442659674
+  },
+  {
+    "id": "frontier-0139",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S009",
+        "qty": 3
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.5858,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 235929802
+  },
+  {
+    "id": "frontier-0140",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 1
+      },
+      {
+        "sku": "S071",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9233,
+    "anchor": 0.886,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 214819220
+  },
+  {
+    "id": "frontier-0141",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S098",
+        "qty": 1
+      },
+      {
+        "sku": "S077",
+        "qty": 1
+      },
+      {
+        "sku": "S007",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8947,
+    "anchor": 0.5198,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 364605729
+  },
+  {
+    "id": "frontier-0142",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S012",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.825,
+    "anchor": 0.5319,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 644591129
+  },
+  {
+    "id": "frontier-0143",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S078",
+        "qty": 1
+      },
+      {
+        "sku": "S037",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8261,
+    "anchor": 0.4954,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 960076181
+  },
+  {
+    "id": "frontier-0144",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S040",
+        "qty": 2
+      },
+      {
+        "sku": "S079",
+        "qty": 2
+      },
+      {
+        "sku": "S014",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9854,
+    "anchor": 0.9307,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 92692316
+  },
+  {
+    "id": "frontier-0145",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S090",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9264,
+    "anchor": 0.5248,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 665063594
+  },
+  {
+    "id": "frontier-0146",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S052",
+        "qty": 1
+      },
+      {
+        "sku": "S044",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9506,
+    "anchor": 0.5143,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 556543281
+  },
+  {
+    "id": "frontier-0147",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S043",
+        "qty": 1
+      },
+      {
+        "sku": "S036",
+        "qty": 1
+      },
+      {
+        "sku": "S034",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8143,
+    "anchor": 0.5998,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 618696926
+  },
+  {
+    "id": "frontier-0148",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S100",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.94,
+    "anchor": 0.8931,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 566415083
+  },
+  {
+    "id": "frontier-0149",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S021",
+        "qty": 3
+      },
+      {
+        "sku": "S022",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8702,
+    "anchor": 0.5345,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 333798221
+  },
+  {
+    "id": "frontier-0150",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S068",
+        "qty": 1
+      },
+      {
+        "sku": "S022",
+        "qty": 2
+      },
+      {
+        "sku": "S054",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8409,
+    "anchor": 0.5184,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 123765134
+  },
+  {
+    "id": "frontier-0151",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S069",
+        "qty": 2
+      }
+    ],
+    "reservation": 1.0,
+    "anchor": 0.569,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 241990110
+  },
+  {
+    "id": "frontier-0152",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S077",
+        "qty": 2
+      },
+      {
+        "sku": "S068",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.9014,
+    "anchor": 0.8443,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 173244079
+  },
+  {
+    "id": "frontier-0153",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S084",
+        "qty": 2
+      },
+      {
+        "sku": "S038",
+        "qty": 1
+      },
+      {
+        "sku": "S065",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9096,
+    "anchor": 0.6021,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 211628887
+  },
+  {
+    "id": "frontier-0154",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S059",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.9591,
+    "anchor": 0.6031,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 791360550
+  },
+  {
+    "id": "frontier-0155",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S055",
+        "qty": 3
+      },
+      {
+        "sku": "S026",
+        "qty": 1
+      }
+    ],
+    "reservation": 0.8113,
+    "anchor": 0.4959,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 496117227
+  },
+  {
+    "id": "frontier-0156",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S093",
+        "qty": 3
+      },
+      {
+        "sku": "S092",
+        "qty": 3
+      },
+      {
+        "sku": "S066",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.922,
+    "anchor": 0.8576,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 518261618
+  },
+  {
+    "id": "frontier-0157",
+    "buyer": "frontier_rising_flat",
+    "items": [
+      {
+        "sku": "S082",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.8901,
+    "anchor": 0.633,
+    "deadline": 9,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 39365573
+  },
+  {
+    "id": "frontier-0158",
+    "buyer": "frontier_reversal",
+    "items": [
+      {
+        "sku": "S021",
+        "qty": 1
+      },
+      {
+        "sku": "S027",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.9413,
+    "anchor": 0.5667,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 847481041
+  },
+  {
+    "id": "frontier-0159",
+    "buyer": "frontier_quote_responsive",
+    "items": [
+      {
+        "sku": "S065",
+        "qty": 3
+      },
+      {
+        "sku": "S042",
+        "qty": 1
+      },
+      {
+        "sku": "S057",
+        "qty": 3
+      }
+    ],
+    "reservation": 0.8871,
+    "anchor": 0.4776,
+    "deadline": 8,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 187803303
+  },
+  {
+    "id": "frontier-0160",
+    "buyer": "frontier_deadline",
+    "items": [
+      {
+        "sku": "S080",
+        "qty": 2
+      }
+    ],
+    "reservation": 0.6778,
+    "anchor": 0.6609,
+    "deadline": 2,
+    "exponent": 1.0,
+    "stubborn": false,
+    "seed": 47602979
+  }
+]

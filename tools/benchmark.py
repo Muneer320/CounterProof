@@ -148,7 +148,7 @@ def run(seed, n, output, synthetic=False):
     rows, variants = {}, {}
     for label, cls, description in [("A", load_original(), "unchanged organizer example"),
                                     ("B", ReferenceSeller, "shared safe reference without bundle repair"),
-                                    ("C", Seller, "CounterProof EvidenceSeller: bounded probes and final allocation")]:
+                                    ("C", Seller, "CounterProof CurveSeller: observable bids and risk-aware terminal pricing")]:
         rows[label], variants[label] = one_variant(cls, label, scenarios, buyer_classes, store, policy)
         variants[label]["label"] = description
     manifest_after = source_manifest()
