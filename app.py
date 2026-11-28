@@ -125,11 +125,17 @@ def run_demo(preset="normal", text=""):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "CounterProofLocal/1"
+    server_version = "CounterProof/1"
+    server_mode = "local"
 
     def _valid_host(self):
         port = self.server.server_port
         return self.headers.get("Host", "") in (f"127.0.0.1:{port}", f"localhost:{port}")
+
+    def _valid_origin(self):
+        origin = self.headers.get("Origin")
+        port = self.server.server_port
+        return not origin or origin in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")
 
     def _send(self, payload, code=200, content_type="application/json; charset=utf-8"):
         data = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
@@ -147,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._valid_host():
             return self._send({"error": "Local host required"}, 403)
         if self.path == "/api/health":
-            return self._send({"status": "ok", "mode": "local", "backend": "deterministic", "paid_services": False})
+            return self._send({"status": "ok", "mode": self.server_mode, "backend": "deterministic", "paid_services": False})
         if self.path == "/api/evidence":
             summary = ROOT / "artifacts" / "benchmark-summary.json"
             if not summary.exists():
@@ -167,9 +173,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._valid_host():
             return self._send({"error": "Local host required"}, 403)
-        origin = self.headers.get("Origin")
-        allowed = {f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}"}
-        if origin and origin not in allowed:
+        if not self._valid_origin():
             return self._send({"error": "Cross-origin requests are not permitted"}, 403)
         if self.path != "/api/run":
             return self._send({"error": "Not found"}, 404)
@@ -182,7 +186,9 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length))
             if not isinstance(body, dict) or set(body) - {"preset", "text"}:
                 raise ValueError("Expected only preset and optional text")
-            return self._send(run_demo(body.get("preset", "normal"), body.get("text", "")))
+            result = run_demo(body.get("preset", "normal"), body.get("text", ""))
+            result["backend"] = f"deterministic {self.server_mode}"
+            return self._send(result)
         except (ValueError, TypeError, json.JSONDecodeError) as exc:
             return self._send({"error": str(exc)}, 400)
         except Exception as exc:

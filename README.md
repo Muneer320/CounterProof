@@ -6,6 +6,8 @@ I built CounterProof for **AgentX Challenge 2: Selling to Machines**. My seller 
 
 ## Run
 
+I host the same interactive demo at **[counterproof.muneer320.tech](https://counterproof.muneer320.tech)** on Vercel Hobby. Pushes to `main` deploy automatically; I keep the Python seller and local run available without hosting.
+
 ```sh
 python app.py --port 8765
 ```

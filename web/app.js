@@ -42,7 +42,7 @@ function profitContext(comparison) {
 }
 function renderRun(data) {
   $('results').hidden = false;
-  $('run-label').textContent = `Live local run · ${data.backend} · ${data.buyer_kind}`;
+  $('run-label').textContent = `Live run · ${data.backend} · ${data.buyer_kind}`;
   const ended = data.result.ended;
   const labels = {deal: 'Agreement reached', seller_walked: 'Seller declined the deal', buyer_walked: 'Buyer declined the deal', deadlock: 'Round limit reached', void_deal: 'Invalid deal rejected'};
   $('outcome').textContent = labels[ended] || ended;
@@ -109,15 +109,15 @@ async function loadEvidence() {
 }
 $('run-form').addEventListener('submit', async event => {
   event.preventDefault();
-  $('run-button').disabled = true; $('run-button').textContent = 'Running locally…'; $('error').hidden = true;
+  $('run-button').disabled = true; $('run-button').textContent = 'Running negotiation…'; $('error').hidden = true;
   try {
     const response = await fetch('/api/run', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({preset: $('preset').value, text: $('probe').value})});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'The run failed.');
     renderRun(data);
   } catch (error) { $('error').textContent = error.message; $('error').hidden = false; }
-  finally { $('run-button').disabled = false; $('run-button').textContent = 'Run live locally'; }
+  finally { $('run-button').disabled = false; $('run-button').textContent = 'Run negotiation'; }
 });
 $('preset').addEventListener('change', () => { $('scenario-hint').hidden = $('preset').value !== 'late'; });
-fetch('/api/health').then(r => r.json()).then(() => { $('health').textContent = 'Local · no paid services'; }).catch(() => { $('health').textContent = 'Local service unavailable'; });
+fetch('/api/health').then(r => r.json()).then(data => { $('health').textContent = `${data.mode === 'hosted' ? 'Hosted demo' : 'Local'} · no external AI calls`; }).catch(() => { $('health').textContent = 'Demo service unavailable'; });
 loadEvidence();
