@@ -192,3 +192,46 @@ Evaluates strategies under a reward that explicitly includes misleading an oppon
 **Comparison only.** Retain the project's own honest seller actions and use misleading claims only as buyer test inputs. Applies to adversarial buyer context.
 
 Organizer archive inspected. No contestant source, report or technique was incorporated. [Primary source](https://anac.cs.brown.edu/anl2026)
+
+## AgentXOrderSaathi2026
+
+**OrderSaathi for AgentX**
+
+yash9723 (repository owner). 2026. Commit `052a0a0a3281b7b46233f2ade05d7a81867b0a74`, accessed 2026-11-29.
+
+Deterministic numerical seller. Concedes to the legal floor by turn six under the ten-turn limit. A final floor quote depends on three rising same-basket observations, recency and the slower recent increase.
+
+The pinned console report gives default score 48.7, 153 deals and zero deadlocks. Raw default transcripts are absent from the pinned tree. Its README reports lower-than-baseline scores on both 900-case public pools. A rejected last-turn quote can still deadlock. Its basket remains fixed after the opening.
+
+**Considered for independent testing.** Conservative recent growth is a candidate signal for a penultimate quote. The early floor schedule and fixed basket would sacrifice flexibility. A final-turn quote would leave unresolved rejection risk.
+
+No project-wide reuse license was identified at the pinned revision. No code, assets or data were copied. [Pinned repository](https://github.com/yash9723/ordersaathi-agentx/tree/052a0a0a3281b7b46233f2ade05d7a81867b0a74) · [README](https://github.com/yash9723/ordersaathi-agentx/blob/052a0a0a3281b7b46233f2ade05d7a81867b0a74/README.md) · [Seller](https://github.com/yash9723/ordersaathi-agentx/blob/052a0a0a3281b7b46233f2ade05d7a81867b0a74/seller.py#L27-L99) · [Default report](https://github.com/yash9723/ordersaathi-agentx/blob/052a0a0a3281b7b46233f2ade05d7a81867b0a74/public-benchmark.txt)
+
+## AgentXRotom2026
+
+**Team Rotom: AgentX PS2, Selling to Machines**
+
+avig14 (repository owner). 2026. Commit `2a72583c67a0e3fe7acf4fc34aa59a67da92e45a`, accessed 2026-11-29.
+
+Deterministic seller with early acceptance of legal bids close to its planned ask. The final branch can offer the floor based on earlier bid evidence or the absence of a priced bid. Buyer wording influences fixed response phrases.
+
+We rescored the 210 archived default rows using the unchanged organizer scorer. They give score 51.828482, profit INR 210,245, 162 deals and one deadlock. The held-out report records further deadlocks. The optional API-based buyer rig reports mixed results from 81 paired cases on its own threshold variants; it cannot establish hidden-buyer performance.
+
+**Considered for independent testing.** An early decision rule can compare the upside of another counter with an executable bid. Archive arithmetic and live-buyer provenance are separate checks. Rotom's exact threshold, unconditional acceptance of revised baskets, terminal offers and exception fallback offers are excluded from the candidate.
+
+No project-wide reuse license was identified at the pinned revision. We analyzed archived data independently and copied no code, assets or data into CounterProof. [Pinned repository](https://github.com/avig14/rotom-agentx-ps2/tree/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a) · [README](https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/README.md) · [Seller](https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/seller.py#L659-L710) · [Default transcripts](https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/results/default_run.jsonl) · [Held-out report](https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/results/bench_heldout.txt) · [Live-buyer report](https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/docs/FINAL_REPORT.md)
+
+## AgentXAbhishekSeller2026
+
+**AgentX Seller: Selling to Machines**
+
+MSAbhishek22 (repository owner). 2026. Commit `c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244`, accessed 2026-11-29.
+
+Deterministic policy-gated seller with per-line concessions. It can issue a new explicit quote on its sellable basket at the buyer's legal prices when extraneous lines prevent acceptance of the complete raw bid. Its last-round floor quote uses a bid-total threshold.
+
+The archived default console reports score 50.1, normalized economic value 0.501 versus baseline 0.510 and zero deadlocks. Those are reported outcomes. The source can make an offer on the last seller turn, so a buyer can still reject and leave the episode unresolved. Its public run does not use Rezolve.
+
+**Considered for independent testing.** An explicit pre-cutoff quote can carry forward supported prices for the authorized basket after unrelated lines are rejected. The last-turn threshold is excluded. Any repair still requires a fresh quote and explicit buyer confirmation.
+
+No project-wide reuse license was identified at the pinned revision. No code, assets or data were copied. [Pinned repository](https://github.com/MSAbhishek22/agentx-seller/tree/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244) · [README](https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/README.md) · [Seller](https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/seller/seller.py#L127-L194) · [Default console output](https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/devset-outputs/our_evaluate_stdout.txt) · [Public-development report](https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/devset-outputs/RESULTS.md)
+

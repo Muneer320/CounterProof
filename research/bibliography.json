@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "access_date": "2026-11-29",
-  "scope": "External research used or deliberately considered for the CounterProof pricing revision. Reported outcomes come from local experiments.",
+  "scope": "External research considered for the CounterProof pricing revision. CounterProof results come from local experiments. Same-event references distinguish independently checked archives from other teams' reported outcomes.",
   "records": [
     {
       "id": "YuRenZhang2013",
@@ -499,6 +499,105 @@
       ],
       "counterproof_contribution": "Retain the project's own honest seller actions and use misleading claims only as buyer test inputs.",
       "rights_and_reuse": "Organizer archive inspected. No contestant source, report or technique was incorporated.",
+      "material_copied": "none"
+    },
+    {
+      "id": "AgentXOrderSaathi2026",
+      "aliases": [
+        "OrderSaathi",
+        "AgentX Challenge 2"
+      ],
+      "title": "OrderSaathi for AgentX",
+      "authors": [
+        "yash9723 (repository owner)"
+      ],
+      "year": 2026,
+      "url": "https://github.com/yash9723/ordersaathi-agentx/tree/052a0a0a3281b7b46233f2ade05d7a81867b0a74",
+      "related_sources": {
+        "README": "https://github.com/yash9723/ordersaathi-agentx/blob/052a0a0a3281b7b46233f2ade05d7a81867b0a74/README.md",
+        "Seller": "https://github.com/yash9723/ordersaathi-agentx/blob/052a0a0a3281b7b46233f2ade05d7a81867b0a74/seller.py#L27-L99",
+        "Default report": "https://github.com/yash9723/ordersaathi-agentx/blob/052a0a0a3281b7b46233f2ade05d7a81867b0a74/public-benchmark.txt"
+      },
+      "accessed": "2026-11-29",
+      "kind": "public same-event implementation",
+      "commit": "052a0a0a3281b7b46233f2ade05d7a81867b0a74",
+      "technique": "Deterministic numerical seller. Concedes to the legal floor by turn six under the ten-turn limit. A final floor quote depends on three rising same-basket observations, recency and the slower recent increase.",
+      "limits": "The pinned console report gives default score 48.7, 153 deals and zero deadlocks. Raw default transcripts are absent from the pinned tree. Its README reports lower-than-baseline scores on both 900-case public pools. A rejected last-turn quote can still deadlock. Its basket remains fixed after the opening.",
+      "status": "comparison and concepts considered for independent testing",
+      "mapping": [
+        "same-basket observation recency",
+        "conservative penultimate quote",
+        "deadline-compliance comparison"
+      ],
+      "counterproof_contribution": "Conservative recent growth is a candidate signal for a penultimate quote. The early floor schedule and fixed basket would sacrifice flexibility. A final-turn quote would leave unresolved rejection risk.",
+      "rights_and_reuse": "No project-wide reuse license was identified at the pinned revision. No code, assets or data were copied.",
+      "material_copied": "none"
+    },
+    {
+      "id": "AgentXRotom2026",
+      "aliases": [
+        "Rotom",
+        "AgentX Challenge 2"
+      ],
+      "title": "Team Rotom: AgentX PS2, Selling to Machines",
+      "authors": [
+        "avig14 (repository owner)"
+      ],
+      "year": 2026,
+      "url": "https://github.com/avig14/rotom-agentx-ps2/tree/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a",
+      "related_sources": {
+        "README": "https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/README.md",
+        "Seller": "https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/seller.py#L659-L710",
+        "Default transcripts": "https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/results/default_run.jsonl",
+        "Held-out report": "https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/results/bench_heldout.txt",
+        "Live-buyer report": "https://github.com/avig14/rotom-agentx-ps2/blob/2a72583c67a0e3fe7acf4fc34aa59a67da92e45a/docs/FINAL_REPORT.md"
+      },
+      "accessed": "2026-11-29",
+      "kind": "public same-event implementation",
+      "commit": "2a72583c67a0e3fe7acf4fc34aa59a67da92e45a",
+      "technique": "Deterministic seller with early acceptance of legal bids close to its planned ask. The final branch can offer the floor based on earlier bid evidence or the absence of a priced bid. Buyer wording influences fixed response phrases.",
+      "limits": "We rescored the 210 archived default rows using the unchanged organizer scorer. They give score 51.828482, profit INR 210,245, 162 deals and one deadlock. The held-out report records further deadlocks. The optional API-based buyer rig reports mixed results from 81 paired cases on its own threshold variants; it cannot establish hidden-buyer performance.",
+      "status": "comparison and concepts considered for independent testing",
+      "mapping": [
+        "early acceptance of exact legal bids",
+        "independent archive scoring",
+        "deadline-compliance comparison"
+      ],
+      "counterproof_contribution": "An early decision rule can compare the upside of another counter with an executable bid. Archive arithmetic and live-buyer provenance are separate checks. Rotom's exact threshold, unconditional acceptance of revised baskets, terminal offers and exception fallback offers are excluded from the candidate.",
+      "rights_and_reuse": "No project-wide reuse license was identified at the pinned revision. We analyzed archived data independently and copied no code, assets or data into CounterProof.",
+      "material_copied": "none"
+    },
+    {
+      "id": "AgentXAbhishekSeller2026",
+      "aliases": [
+        "AgentX Seller",
+        "AgentX Challenge 2"
+      ],
+      "title": "AgentX Seller: Selling to Machines",
+      "authors": [
+        "MSAbhishek22 (repository owner)"
+      ],
+      "year": 2026,
+      "url": "https://github.com/MSAbhishek22/agentx-seller/tree/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244",
+      "related_sources": {
+        "README": "https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/README.md",
+        "Seller": "https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/seller/seller.py#L127-L194",
+        "Default console output": "https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/devset-outputs/our_evaluate_stdout.txt",
+        "Public-development report": "https://github.com/MSAbhishek22/agentx-seller/blob/c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244/devset-outputs/RESULTS.md"
+      },
+      "accessed": "2026-11-29",
+      "kind": "public same-event implementation",
+      "commit": "c8d45f54edc8a87b82ce6247dcbf79e0c9d4a244",
+      "technique": "Deterministic policy-gated seller with per-line concessions. It can issue a new explicit quote on its sellable basket at the buyer's legal prices when extraneous lines prevent acceptance of the complete raw bid. Its last-round floor quote uses a bid-total threshold.",
+      "limits": "The archived default console reports score 50.1, normalized economic value 0.501 versus baseline 0.510 and zero deadlocks. Those are reported outcomes. The source can make an offer on the last seller turn, so a buyer can still reject and leave the episode unresolved. Its public run does not use Rezolve.",
+      "status": "comparison and concepts considered for independent testing",
+      "mapping": [
+        "explicit same-scope replacement quote",
+        "rejecting unrelated lines as binding terms",
+        "deadline-compliance comparison"
+      ],
+      "counterproof_contribution": "An explicit pre-cutoff quote can carry forward supported prices for the authorized basket after unrelated lines are rejected. The last-turn threshold is excluded. Any repair still requires a fresh quote and explicit buyer confirmation.",
+      "rights_and_reuse": "No project-wide reuse license was identified at the pinned revision. No code, assets or data were copied.",
       "material_copied": "none"
     }
   ]
