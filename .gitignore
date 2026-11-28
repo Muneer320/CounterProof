@@ -1,0 +1,43 @@
+# Local environments, credentials, editor/agent state and caches.
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.local.*
+participant-status*
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/
+/.agents/
+/.codex/
+/AGENTS.md
+/.pytest_cache/
+/.ruff_cache/
+
+# Internal plans, working notes and agent instructions remain local.
+/prompts/
+/research/AGENTX-RULES-CHECK.md
+/docs/*
+!/docs/08-ARCHITECTURE-NOTE.md
+!/docs/14-FRONTIER-RESULTS.md
+!/docs/15-SUBMISSION-ABSTRACT.md
+
+# Only evaluator-facing measurements are versioned. Full original manifests
+# remain local; clearly filtered public projections accompany shipped code.
+/evidence/*
+!/evidence/frontier-final/
+!/evidence/default-run.jsonl
+!/evidence/default-run.txt
+/evidence/frontier-final/source-manifest.json
+
+/artifacts/*
+!/artifacts/benchmark-summary.json
+!/artifacts/ablation-summary.json
+!/artifacts/verification-public.json
+
+# Video/build scratch is delivered separately from source control.
+/video-work/
+/submission/*.mp4
+*.zip

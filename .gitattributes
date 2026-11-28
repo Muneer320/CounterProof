@@ -1,0 +1,5 @@
+# Preserve exact measured UTF-8/CSV/JSON bytes and their SHA-256 commitments.
+* -text
+vendor/official/** -text
+*.png binary
+*.mp4 binary

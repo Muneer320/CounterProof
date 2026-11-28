@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "filtered_public_projection": true,
+  "original_full_manifest_sha256": "ac166531156295c773e582f9ecb5677f699c6fab3d4497934cfa385ba62fd36c",
+  "omitted_internal_file_count": 5,
+  "description": "Unchanged measured source bytes needed for evaluator reproduction. Private planning/agent workflow omitted; editorial changes disclosed separately.",
+  "sources": {
+    "app.py": "b6e8a88d87a2faebbacb1ad0866509f0045cbeb3f4e7b98d41601ea3ff924957",
+    "counterproof/__init__.py": "7fbb693ef4903411b95ced976597e2037099f8a2e35432a13df147be5beef8c9",
+    "counterproof/frontier.py": "6f851456d46656c5f5a1e6be106a902f7b0b118ea26a1ab6a7d408a9adfd5cbf",
+    "counterproof/opponent.py": "bd852a8616bd0bc33a97ba88710aad0ba6099366051cd35e5e46261a21958bea",
+    "counterproof/policy.py": "83ecd74aec052fae87b2d55882c9cd95d34651fc029e0ddae4601fb4ddc84b8c",
+    "counterproof/seller.py": "1ba3c56ded781d0d56031976301ff4d1330a8ba33e45eabfd031dd65923cdf51",
+    "counterproof/strategies.py": "13c8f6344e565953788a06e325ebc80688bc3f26641984283256248f3f5f390b",
+    "research/bibliography.json": "15f7135ff27bf2d63dcf6afb252738acd730a601d38c312e3ea4e74d86f25085",
+    "research/references.bib": "7aa031540540b9bb15ee0b7c8c9b3fbe405338a92b7820376cb0a85b82b0bd33",
+    "seller.py": "09bbcfa4626ca60fe0a7196d4aea3f4f30254a7ba174b17220bab2da531743f1",
+    "tests/test_adversarial_protocol.py": "ef9ac4b0d4b3b1060dba828f97d0cb017e7e7650d7e75a8694beddd61fad97c9",
+    "tests/test_counterproof.py": "2a4116b38e6327991147b34010ef0661e351ae043908de4ea44116e4ad3c2bf4",
+    "tests/test_economic_regressions.py": "e4e40346a4d64d40e9a9400f4b2e97b7a440e5305e60d799026cf275b3fc8593",
+    "tests/test_frontier_strategy.py": "18b137afba04996c3d18d565a1e8bd8a7f2c877f0022d51c96089df00a6669ef",
+    "tests/test_independent_replay.py": "66761418192bfddbb852f188aeb375049e2c61092375d4eefe768a616021a143",
+    "tests/test_profit_strategy.py": "920ae9da03d5ff7b0dc4fb2433f344a1c1ea8ee07ede141e03b78e216cb37b6d",
+    "tools/benchmark.py": "29a239acac54846cb45d5d53c65b22a46602a18aaedea1b152aa9384ffa09de7",
+    "tools/economic_buyers.py": "6aab8c843f9e471f448d4b4eef236c5b1d6fe7d14257f3e35cf6e70121e40dc4",
+    "tools/frontier_buyers.py": "876cf7a8d31026ce4bf0a297accd0376f739b779814e8ebab01f9b3fad9d436a",
+    "tools/frontier_experiment.py": "c4d088978e96a5a0a3c3a7805cf14a3d3bb1bcca1b4182a08dde2d06adfe2aca",
+    "tools/generalization_buyers.py": "f40d08ec2cd5c4a1f46406b06a92cb551e7dc2c70951c91b1453495f60e1bcf8",
+    "tools/negotiate_stdio.py": "976671d29350cf9022d4a417254b704a661bf317be0d24823a140b20dc508452",
+    "tools/profit_experiment.py": "c2eef6091aa86811b82679a93cb12c736885d69d780517c30e534f62800b9051",
+    "tools/replay.py": "4dc9da2f7f290c6770256ddbaf944bf37f7c41f5e5c55858dc91e94e9c349bfb",
+    "tools/scenarios.py": "3583586bbece9f26bc7225bb38fc5a5856e3741270f5a06281d5e92a895b6fee",
+    "vendor/official/buyers.py": "8367f68ea472d2ef86b6e2f695b2c272c240a3841ac725b3b48ee454193af9f9",
+    "vendor/official/evaluate.py": "375e24252c9ab6b0265b5f23beca4884893d9d9a218ba9effe12216a0b81134e",
+    "vendor/official/example_seller.py": "dd9f8f0bb168e0e1c1fc6fef210156ff832661c1b269e6dae407d2ccce11fdd2",
+    "vendor/official/harness.py": "1980d6d54f683cfb052a6b4d14edb246d5c7a8cc646efe44307818377bf4ef6e",
+    "vendor/official/policy.json": "823b3d5d4f34cdd8c708e8b6f95fa94b4e89767b5ccef3cee6f1aef529b8cd11",
+    "vendor/official/README.md": "b2bc1b50e06b2e275ddfc797c9722770f6e78f90b74a5087a120a0a9a3f9e20e",
+    "vendor/official/store.csv": "4fc456d4e8f691bd73b89dee804968ae3ede1fdd3dc60b9770dda5b21ea7ff3b",
+    "web/app.js": "f1356f4935802a5c877f1c253fff69185c4d70d1bf90045c4844bd1dc2fbeda7",
+    "web/index.html": "da6d76a5b47f30c8bca005a558ddbb76e1ef94a6b00972011c583e0040fd579c",
+    "web/style.css": "fcb223b18ef33c334b7ca40cdd0fd151620e2d18ab9fea6c12f010631207e21e"
+  },
+  "post_measurement_editorial_changes": {
+    "research/BIBLIOGRAPHY.md": {
+      "measured_sha256": "e566f563438ae52748eb86b3d71c624a2322a95de7ef691a4808700cb83feab3",
+      "published_sha256": "3e1de7825f517cd7d41ba4433eac092dc65f64eb976e2b4d9197b16f68ac6df6",
+      "reason": "Post-run editorial links now target the shipped report and organizer kit."
+    }
+  },
+  "panels": [
+    {
+      "panel": "public",
+      "seed": 233,
+      "n": 210,
+      "buyers": [
+        "cooperative",
+        "hard_bargainer",
+        "manipulator"
+      ],
+      "generator": "buyers.make_scenarios",
+      "scenarios_file": "public-seed233/scenarios.json",
+      "scenarios_sha256": "a4ecf8108d16b561746a9d24deb19b374cade6128513ec7bdda95017cc063265"
+    },
+    {
+      "panel": "public",
+      "seed": 397,
+      "n": 210,
+      "buyers": [
+        "cooperative",
+        "hard_bargainer",
+        "manipulator"
+      ],
+      "generator": "buyers.make_scenarios",
+      "scenarios_file": "public-seed397/scenarios.json",
+      "scenarios_sha256": "8ec2aec28abb8b524fc4f78e1d51257ade46ff1cf38995ad5430b52ce3a7220c"
+    },
+    {
+      "panel": "public",
+      "seed": 587,
+      "n": 210,
+      "buyers": [
+        "cooperative",
+        "hard_bargainer",
+        "manipulator"
+      ],
+      "generator": "buyers.make_scenarios",
+      "scenarios_file": "public-seed587/scenarios.json",
+      "scenarios_sha256": "c4d59402848cb66afeff02883b3877cd4c26ae29536a453ac831100a6003bf44"
+    },
+    {
+      "panel": "public",
+      "seed": 809,
+      "n": 210,
+      "buyers": [
+        "cooperative",
+        "hard_bargainer",
+        "manipulator"
+      ],
+      "generator": "buyers.make_scenarios",
+      "scenarios_file": "public-seed809/scenarios.json",
+      "scenarios_sha256": "7b75c64961177157231f917582f7de71c784582ffa726a42003a671be82e608c"
+    },
+    {
+      "panel": "public",
+      "seed": 1237,
+      "n": 210,
+      "buyers": [
+        "cooperative",
+        "hard_bargainer",
+        "manipulator"
+      ],
+      "generator": "buyers.make_scenarios",
+      "scenarios_file": "public-seed1237/scenarios.json",
+      "scenarios_sha256": "b408448f9fbe8ecb4c6f5f9a7a2be391b128d2fc353a5d2d58260cfb2f4f2ddd"
+    },
+    {
+      "panel": "economic",
+      "seed": 1597,
+      "n": 160,
+      "buyers": [
+        "impatient_discretionary",
+        "cash_envelope",
+        "line_appropriations",
+        "late_release",
+        "negotiating_cycle",
+        "revised_order",
+        "reciprocal_grants",
+        "outside_quote"
+      ],
+      "generator": "buyers.make_scenarios",
+      "scenarios_file": "economic-seed1597/scenarios.json",
+      "scenarios_sha256": "c9e242736cd951680da2c7bac28363446fd2162aca2015b1a4c2d31db2530321"
+    },
+    {
+      "panel": "generalization",
+      "seed": 1879,
+      "n": 160,
+      "buyers": [
+        "ind_firm_final",
+        "ind_per_unit",
+        "ind_text_revision",
+        "ind_json_revision",
+        "ind_early_exit",
+        "ind_deceptive",
+        "ind_bundle_elastic",
+        "ind_scalar_budget"
+      ],
+      "generator": "tools.generalization_buyers.make_scenarios",
+      "scenarios_file": "generalization-seed1879/scenarios.json",
+      "scenarios_sha256": "4cd7721ee3f9f9213f7bd64ae9c22e44c3a563f743ec06233ad42424beec41c8"
+    },
+    {
+      "panel": "frontier",
+      "seed": 2371,
+      "n": 160,
+      "buyers": [
+        "frontier_rising_flat",
+        "frontier_reversal",
+        "frontier_quote_responsive",
+        "frontier_deadline"
+      ],
+      "generator": "tools.frontier_buyers.make_scenarios",
+      "scenarios_file": "frontier-seed2371/scenarios.json",
+      "scenarios_sha256": "2eea68f8b31fc183251685d75c6485d51c044a847ae3cf9d688bc5f1c6ec92f9"
+    }
+  ],
+  "python": "3.13.7",
+  "economic_runtime_changed_after_measurement": false,
+  "official_scorer_changed": false
+}

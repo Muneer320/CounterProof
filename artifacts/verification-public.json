@@ -1,0 +1,15 @@
+{
+  "suite_methods_passed": 71,
+  "catalogue_distinct_inputs": 759,
+  "catalogue_products": 100,
+  "catalogue_candidate_executions": 2277,
+  "coverage_counts_overlap": true,
+  "selected_final_traces_passed": 1530,
+  "live_buyer_budget_audits_passed": 12,
+  "live_nonbaseline_traces_passed": 8,
+  "public_gate_passed": true,
+  "observed_selected_policy_truth_and_crashes": 0,
+  "actual_default_cli_score": 54.18129301708221,
+  "all_five_local_api_presets_passed": true,
+  "assurance": "Observed finite local evidence, not hidden-buyer generalization, authenticity or optimality."
+}
