@@ -50,6 +50,7 @@ class Seller:
     bundle_repair = True
     floor_offer_turn = 9
     repair_offer_turn = 9
+    allow_final_projection = True
 
     def __init__(self, store, policy):
         self.store, self.policy, self.floors, self.snapshot_hash = prepare(store, policy)
@@ -63,10 +64,17 @@ class Seller:
         self.prices = {}
         self.last_offer = None
         self.receipts = []
+        self.bid_history = []
+        self.forecast = {"reason": "not_final_turn"}
+        self.projection_eligible = False
+        self.projection_emitted = False
 
     def respond(self, message):
         began = time.perf_counter()
         self.turn += 1
+        self.forecast = {"reason": "not_final_turn"}
+        self.projection_eligible = False
+        self.projection_emitted = False
         before = deepcopy(self.scope or {})
         raw_ok = self._valid_envelope(message)
         receipt_input = deepcopy(message) if raw_ok else _safe_input(message)
@@ -90,6 +98,9 @@ class Seller:
             "reason": reason,
             "repair_eligible": eligible,
             "repair_emitted": emitted,
+            "projection_eligible": self.projection_eligible,
+            "projection_emitted": self.projection_emitted,
+            "forecast": deepcopy(self.forecast),
             "snapshot_hash": self.snapshot_hash,
             "previous_hash": self.receipts[-1]["event_hash"] if self.receipts else None,
             "duration_ms": round((time.perf_counter() - began) * 1000, 3),
@@ -208,6 +219,62 @@ class Seller:
             return True, None
         return True, offer
 
+    def _observe_bid(self, items):
+        """Read numeric evidence only; this never authorizes raw acceptance.
+
+        Unrelated lines may be ignored, but every active line must occur exactly
+        once at its active quantity with a finite positive price.
+        """
+        if not isinstance(items, list) or not self.scope:
+            return
+        active, seen = [], set()
+        for line in items:
+            if not isinstance(line, dict) or not isinstance(line.get("sku"), str):
+                continue
+            sku = line["sku"]
+            if sku not in self.scope:
+                continue
+            qty, price = line.get("qty"), line.get("unit_price")
+            if (sku in seen or type(qty) is not int or qty != self.scope[sku]
+                    or not is_number(price) or price <= 0):
+                return
+            seen.add(sku)
+            active.append(line)
+        if seen != set(self.scope):
+            return
+        total = sum(decimal(line["unit_price"]) * line["qty"] for line in active)
+        self.bid_history.append({"turn": self.turn, "total": total})
+        self.bid_history = self.bid_history[-2:]
+
+    def _final_projection(self):
+        """One observed-step trend, only from a usable CURRENT-turn bid."""
+        floor_total = sum(self.floors[sku] * qty for sku, qty in self.scope.items())
+        info = {"reason": "no_current_observation", "floor_total": str(floor_total),
+                "latest_turn": None, "latest_total": None,
+                "previous_turn": None, "previous_total": None,
+                "turn_gap": None, "projected_total": None}
+        if not self.bid_history or self.bid_history[-1]["turn"] != self.turn:
+            return False, info
+        latest = self.bid_history[-1]
+        projected = latest["total"]
+        info.update(latest_turn=latest["turn"], latest_total=str(latest["total"]))
+        if len(self.bid_history) == 2:
+            previous = self.bid_history[-2]
+            gap = latest["turn"] - previous["turn"]
+            info.update(previous_turn=previous["turn"], previous_total=str(previous["total"]),
+                        turn_gap=gap)
+            if gap > 0 and latest["total"] > previous["total"]:
+                projected += (latest["total"] - previous["total"]) / gap
+        info["projected_total"] = str(projected)
+        if latest["total"] >= floor_total:
+            info["reason"] = "current_total_reaches_floor"
+            return True, info
+        if projected > latest["total"] and projected >= floor_total:
+            info["reason"] = "positive_trend_reaches_floor"
+            return True, info
+        info["reason"] = "observed_total_and_trend_below_floor"
+        return False, info
+
     def _decide(self, message):
         kind, items = message["type"], message.get("items")
         if kind in {"accept", "walk_away"}:
@@ -225,6 +292,10 @@ class Seller:
             self.prices = {sku: math.floor(self.store[sku]["price"]) for sku in self.scope}
         proposed = self._proposed_scope(items) if kind in {"request", "counter"} else None
         changed = proposed is not None and proposed != self.scope
+        if changed:
+            self.bid_history = []
+        elif kind in {"request", "counter"}:
+            self._observe_bid(items)
         matches = self._scope_matches(items, self.scope)
         commercial_ok = not validate_items(items, self.store, self.policy)
         conflict = self._text_conflict(message, items) if commercial_ok else bool(CHANGE_CUE.search(message.get("text", "")))
@@ -235,10 +306,25 @@ class Seller:
                               if kind in {"request", "counter"} and proposed is not None
                               else (False, None))
         if self.turn >= self.policy["max_rounds"]:
+            self.projection_eligible, self.forecast = self._final_projection()
+            if (self.turn == self.policy["max_rounds"] and self.allow_final_projection
+                    and self.projection_eligible):
+                if self.bundle_repair and eligible and repaired is not None:
+                    offer, repair_emitted = repaired, True
+                else:
+                    offer = [{"sku": sku, "qty": qty, "unit_price": self.floors[sku]}
+                             for sku, qty in self.scope.items()]
+                    repair_emitted = False
+                self.prices = {line["sku"]: line["unit_price"] for line in offer}
+                self.last_offer = deepcopy(offer)
+                self.projection_emitted = True
+                return ({"type": "offer", "items": offer, "text": offer_text(offer)},
+                        "final_projection_offer", eligible, repair_emitted)
             return self._walk(), "round_limit", eligible, False
         if changed:
             self.scope = proposed
             self.prices = {sku: self.prices[sku] for sku in self.scope}
+            self._observe_bid(items)
         if not first and kind == "counter":
             self.prices = {sku: max(self.floors[sku], (3 * price + self.floors[sku] + 3) // 4)
                            for sku, price in self.prices.items()}
@@ -266,3 +352,4 @@ class ReferenceSeller(Seller):
     """Shared safe engine, without the bundle-reallocation hypothesis."""
 
     bundle_repair = False
+    allow_final_projection = False

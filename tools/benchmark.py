@@ -46,12 +46,12 @@ def load_original():
     return module.Seller
 
 
-def repair_outcomes(receipts, transcript):
+def proposal_outcomes(receipts, transcript, prefix):
     stats = {"eligible": 0, "emitted": 0, "accepted_next": 0,
              "rejected_next": 0, "no_next_response": 0, "emitted_turns": []}
     for event in receipts:
-        stats["eligible"] += bool(event.get("repair_eligible"))
-        if not event.get("repair_emitted"):
+        stats["eligible"] += bool(event.get(f"{prefix}_eligible"))
+        if not event.get(f"{prefix}_emitted"):
             continue
         stats["emitted"] += 1
         stats["emitted_turns"].append(event["turn"])
@@ -90,7 +90,8 @@ def one_variant(seller_class, label, scenarios, buyer_classes, store, policy):
             record["verification"] = verify_trace(trace, store, policy)
         else:
             record["verification"] = {"status": "not_available", "errors": [], "checked_actions": 0}
-        record["repair_stats"] = repair_outcomes(receipts, result["transcript"])
+        record["repair_stats"] = proposal_outcomes(receipts, result["transcript"], "repair")
+        record["projection_stats"] = proposal_outcomes(receipts, result["transcript"], "projection")
         records.append(record)
     times = sorted(timed.times)
     metrics = official_evaluate.summarise(records)
@@ -100,12 +101,14 @@ def one_variant(seller_class, label, scenarios, buyer_classes, store, policy):
     for record in records:
         key = record["verification"]["status"]
         verification_counts[key] = verification_counts.get(key, 0) + 1
-    repair = {key: sum(record["repair_stats"][key] for record in records)
-              for key in ["eligible", "emitted", "accepted_next", "rejected_next", "no_next_response"]}
-    repair["emitted_turns"] = [t for record in records for t in record["repair_stats"]["emitted_turns"]]
+    proposal_stats = {}
+    for name in ["repair_stats", "projection_stats"]:
+        proposal_stats[name] = {key: sum(record[name][key] for record in records)
+                  for key in ["eligible", "emitted", "accepted_next", "rejected_next", "no_next_response"]}
+        proposal_stats[name]["emitted_turns"] = [t for record in records for t in record[name]["emitted_turns"]]
     summary = {"metrics": metrics, "profit_total": sum(r["profit"] for r in records),
                "seller_exceptions": sum("error" in m for r in records for m in r["transcript"] if m["from"] == "seller"),
-               "verification_counts": verification_counts, "repair_stats": repair}
+               "verification_counts": verification_counts, **proposal_stats}
     return records, summary
 
 
@@ -129,7 +132,8 @@ def paired(left, right):
                 "score_delta": 100 * (a["score"] - b["score"]),
                 "value_delta": a["value"] - b["value"],
                 "profit_delta": a["profit"] - b["profit"],
-                "left_repair": a["repair_stats"], "left_ended": a["ended"], "right_ended": b["ended"]}
+                "left_repair": a["repair_stats"], "left_projection": a["projection_stats"],
+                "left_ended": a["ended"], "right_ended": b["ended"]}
                 for a, b in zip(left, right) if abs(a["score"] - b["score"]) > 1e-12]}
 
 
@@ -144,7 +148,7 @@ def run(seed, n, output, synthetic=False):
     rows, variants = {}, {}
     for label, cls, description in [("A", load_original(), "unchanged organizer example"),
                                     ("B", ReferenceSeller, "shared safe reference without bundle repair"),
-                                    ("C", Seller, "safe reference plus bundle-repair candidate")]:
+                                    ("C", Seller, "adaptive final-offer candidate with ancillary late bundle repair")]:
         rows[label], variants[label] = one_variant(cls, label, scenarios, buyer_classes, store, policy)
         variants[label]["label"] = description
     manifest_after = source_manifest()
@@ -189,7 +193,8 @@ def main():
         "variants": {k: {"score": v["metrics"]["score"], "value": v["metrics"]["value"],
                           "deadlocks": v["metrics"]["deadlocks"], "policy": v["metrics"]["policy"],
                           "truth": v["metrics"]["truth"], "exceptions": v["seller_exceptions"],
-                          "verification": v["verification_counts"], "repair": v["repair_stats"]}
+                          "verification": v["verification_counts"], "repair": v["repair_stats"],
+                          "projection": v["projection_stats"]}
                      for k, v in summary["variants"].items()},
         "C_vs_B": {key: value for key, value in summary["comparisons"]["C_vs_B"].items()
                    if key != "changed_episodes"}}, indent=2))

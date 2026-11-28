@@ -148,6 +148,29 @@ class CounterProofTests(unittest.TestCase):
         self.assertEqual(seller.respond(message([line("B", price=700)]))["type"], "accept")
         self.assertEqual(seller.receipts[0]["sequence"], 1)
 
+    def test_final_projection_uses_observed_growth_not_invalid_acceptance(self):
+        candidate, reference = self.make(), self.make(ReferenceSeller)
+        for turn in range(1, 10):
+            price = 700 if turn == 9 else 100
+            bid = message([line(price=price)], "request" if turn == 1 else "counter", round=turn)
+            candidate.respond(bid)
+            reference.respond(bid)
+        # 700 -> 750 projects one response to 800, the independently legal floor.
+        latest = message([line(price=750), line("unrequested", price=1)], "counter", round=10)
+        action = candidate.respond(latest)
+        self.assertEqual(action["type"], "offer")
+        self.assertEqual(action["items"], [line(price=800)])
+        checked_offer(self, action)
+        self.assertEqual(reference.respond(latest)["type"], "walk_away")
+
+        # A revised scope cannot inherit incompatible old-basket price totals.
+        revised = self.make()
+        for turn in range(1, 9):
+            revised.respond(message([line(price=100), line("B", price=100)],
+                                    "request" if turn == 1 else "counter", round=turn))
+        revised.respond(message([line(price=700)], "counter", round=9))
+        self.assertEqual(revised.respond(message([line(price=None)], "counter", round=10))["type"], "walk_away")
+
     def test_invalid_trusted_policy_and_large_input(self):
         for patch in [{"max_discount": float("nan")}, {"min_margin": {"demo": 1}}, {"max_rounds": 0}]:
             with self.subTest(patch=patch):

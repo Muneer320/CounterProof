@@ -57,6 +57,19 @@ function renderRun(data) {
   $('receipts').textContent = JSON.stringify(data.trace.receipts, null, 2);
   $('trace').textContent = JSON.stringify(data.trace, null, 2);
   $('limitations').textContent = data.limitations;
+  const forecastEvent = [...data.trace.receipts].reverse().find(r => r.forecast && r.forecast.latest_total !== null && r.forecast.latest_total !== undefined);
+  $('forecast-card').hidden = data.preset !== 'late' || !forecastEvent;
+  $('forecast-values').replaceChildren();
+  if (data.preset === 'late' && forecastEvent) {
+    const f = forecastEvent.forecast, table = el('table');
+    [['Prior observed bid', f.previous_total], ['Current observed bid', f.latest_total], ['Projected next total', f.projected_total], ['Legal basket floor', f.floor_total]].forEach(([label, value]) => {
+      const row = el('tr');
+      row.append(el('th', label), el('td', value === null || value === undefined ? 'Unavailable' : `₹${Number(value).toLocaleString('en-IN', {maximumFractionDigits: 2})}`));
+      table.append(row);
+    });
+    $('forecast-values').append(table);
+    $('forecast-reason').textContent = `Recorded decision: ${forecastEvent.reason}. Forecast basis: ${f.reason}.`;
+  }
 }
 async function loadEvidence() {
   try {
@@ -75,7 +88,7 @@ async function loadEvidence() {
     });
     $('evidence').append(table);
     const comparison = summary.comparisons && summary.comparisons.C_vs_B;
-    if (comparison) $('evidence').append(el('p', `Bundle mechanism versus hardened control: score delta ${Number(comparison.score_delta).toFixed(2)}, value delta ${Number(comparison.value_delta).toFixed(4)}.`, 'hint'));
+    if (comparison) $('evidence').append(el('p', `Candidate strategy versus hardened control: score delta ${Number(comparison.score_delta).toFixed(2)}, value delta ${Number(comparison.value_delta).toFixed(4)}.`, 'hint'));
     $('evidence').append(el('p', 'Public/scripted results do not establish hidden LLM-buyer performance.', 'hint'));
   } catch (_) { $('evidence').textContent = 'Saved evidence could not be loaded. Live presets remain available.'; }
 }
@@ -88,7 +101,8 @@ $('run-form').addEventListener('submit', async event => {
     if (!response.ok) throw new Error(data.error || 'The run failed.');
     renderRun(data);
   } catch (error) { $('error').textContent = error.message; $('error').hidden = false; }
-  finally { $('run-button').disabled = false; $('run-button').textContent = 'Run live locally →'; }
+  finally { $('run-button').disabled = false; $('run-button').textContent = 'Run live locally'; }
 });
+$('preset').addEventListener('change', () => { $('scenario-hint').hidden = $('preset').value !== 'late'; });
 fetch('/api/health').then(r => r.json()).then(() => { $('health').textContent = 'Local · no paid services'; }).catch(() => { $('health').textContent = 'Local service unavailable'; });
 loadEvidence();

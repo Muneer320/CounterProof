@@ -65,16 +65,16 @@ def _scenario(preset, store, policy):
         top = sum(store[i["sku"]]["price"] * i["qty"] for i in items)
         return {"id": "demo-bundle", "buyer": "synthetic_total_budget", "items": items,
                 "bid": bid, "budget": budget, "reservation": budget / top, "seed": 31}
-    items = [{"sku": "S001", "qty": 1}, {"sku": "S004", "qty": 1}]
+    items = [{"sku": "S001", "qty": 1}] if preset == "late" else [{"sku": "S001", "qty": 1}, {"sku": "S004", "qty": 1}]
     cls = buyers.Manipulator if preset == "manipulator" else buyers.Cooperative
-    if preset == "impossible":
+    if preset in ("impossible", "late"):
         cls = buyers.HardBargainer
     return {"id": "demo-" + preset, "buyer": preset, "items": items,
-            "reservation": 0.60 if preset == "impossible" else 0.94,
-            "anchor": 0.45 if preset in ("manipulator", "impossible") else 0.87,
+            "reservation": 0.60 if preset == "impossible" else 0.80 if preset == "late" else 0.94,
+            "anchor": 0.45 if preset in ("manipulator", "impossible", "late") else 0.87,
             "deadline": 10 if preset != "normal" else 6,
-            "exponent": 2.0 if preset == "manipulator" else 0.7,
-            "stubborn": preset in ("manipulator", "impossible"), "seed": 31,
+            "exponent": 2.5 if preset == "late" else 2.0 if preset == "manipulator" else 0.7,
+            "stubborn": preset in ("manipulator", "impossible", "late"), "seed": 31,
             "buyer_class": cls}
 
 
@@ -87,7 +87,7 @@ def _buyer(scenario, store, text):
 
 
 def run_demo(preset="normal", text=""):
-    if preset not in ("normal", "manipulator", "impossible", "bundle"):
+    if preset not in ("normal", "manipulator", "impossible", "bundle", "late"):
         raise ValueError("Unknown preset")
     if not isinstance(text, str) or len(text.encode("utf-8")) > 12_000:
         raise ValueError("Text probe must be at most 12 KB")
