@@ -36,7 +36,8 @@ class ProfitStrategyTests(unittest.TestCase):
     def test_public_entrypoint_exports_the_selected_candidate(self):
         from seller import Seller as ExportedSeller
         from counterproof.frontier import CurveSeller
-        self.assertIs(ExportedSeller, CurveSeller)
+        from counterproof.probe_search import QuadProbeSeller
+        self.assertIs(ExportedSeller, QuadProbeSeller)
 
     def make(self, cls, rounds=10):
         policy = deepcopy(POLICY)

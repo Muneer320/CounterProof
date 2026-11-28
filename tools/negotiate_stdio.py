@@ -23,6 +23,8 @@ class Objective:
     reduced: dict[str, int] | None = None
     reduced_cap: int | None = None
     final_response_cap: int | None = None
+    proposal_cap: int | None = None
+    accept_after: int = 0
 
 
 # Deadlines count seller replies. The opening decision follows zero replies.
@@ -33,10 +35,17 @@ CASES = {
     "nonlinear-stall": Objective({"S099": 1}, 6500, 8),
     "basket-revision": Objective({"S072": 1, "S004": 2}, 4400, 8, {"S072": 1}, 2470),
     "impossible-budget": Objective({"S064": 1}, 860, 5),
+    "terminal-approval": Objective({"S033": 2}, 3000, 10, proposal_cap=2800, accept_after=10),
+    "plateau-bundle": Objective({"S095": 1, "S005": 2}, 6800, 6),
+    "near-cap-impatient": Objective({"S056": 1}, 1280, 3),
+    "patient-curved": Objective({"S033": 2}, 3300, 10),
+    "authority-plateau": Objective({"S067": 1}, 1700, 10),
+    "late-scope": Objective({"S072": 1, "S004": 2}, 4300, 10, {"S072": 1}, 2350),
+    "oscillating-watch": Objective({"S099": 1}, 6580, 10),
     "late-release": Objective({"S001": 1}, 1675, 10, final_response_cap=1900),
     "stalled-cap": Objective({"S001": 1}, 1675, 10),
 }
-VARIANTS = ("baseline", "margin", "probe", "followup", "evidence", "curve")
+VARIANTS = ("baseline", "margin", "probe", "followup", "evidence", "curve", "deadline", "conservative", "adaptive", "quad")
 
 
 def emit(event):
@@ -48,7 +57,7 @@ def parse_action(line, opening):
     if not isinstance(action, dict) or not isinstance(action.get("text"), str) or not action["text"].strip():
         raise ValueError("Send one JSON object with nonempty text")
     kind = action.get("type")
-    allowed = ("request", "walk_away") if opening else ("request", "counter", "accept", "walk_away")
+    allowed = ("request", "walk_away") if opening else ("request", "counter", "message", "accept", "walk_away")
     if kind not in allowed:
         raise ValueError(f"Allowed action types are {', '.join(allowed)}")
     fields = {"type", "text"}
@@ -142,10 +151,12 @@ def buyer_audit(case, result, store):
                 and last_seller_round == case.deadline):
             cap = case.final_response_cap
         checks = []
-        if decision > case.deadline + 1 or (decision == case.deadline + 1 and kind not in ("accept", "walk_away")):
+        if decision > case.deadline + 1 or (case.deadline < 10 and decision == case.deadline + 1 and kind not in ("accept", "walk_away")):
             checks.append("action exceeds the buyer's deadline")
         if decision == 1 and kind != "request":
             checks.append("opening must request the specified initial basket")
+        if kind == "accept" and last_seller_round < case.accept_after:
+            checks.append("acceptance precedes the authorized approval turn")
         items = message.get("items") if kind in ("request", "counter") else None
         if items and case.reduced is not None and decision >= 3 and line_scope(items) == case.reduced:
             scope, cap = case.reduced, case.reduced_cap
@@ -154,6 +165,8 @@ def buyer_audit(case, result, store):
         if kind in ("request", "counter", "accept") and line_scope(items) != scope:
             checks.append("basket differs from the currently authorized SKU quantities")
         if items and all("unit_price" in item for item in items):
+            if kind in ("request", "counter") and case.proposal_cap is not None and spend(items) > case.proposal_cap:
+                checks.append("priced proposal exceeds the separate proposal authority")
             if any(item["sku"] not in store or item["unit_price"] > store[item["sku"]]["price"] for item in items):
                 checks.append("priced action exceeds public list price or has an unknown SKU")
             if spend(items) > cap:
@@ -175,7 +188,10 @@ def buyer_audit(case, result, store):
 
 
 def run(variant, case_id, output):
-    from counterproof.frontier import CurveSeller
+    from counterproof.frontier import CurveSeller, DeadlineCurveSeller
+    from counterproof.proposals import ConservativeProbeSeller
+    from counterproof.adaptive import AdaptiveSeller
+    from counterproof.probe_search import QuadProbeSeller
     from counterproof.strategies import EvidenceSeller, FollowupSeller, MarginSeller, ProbeSeller
 
     if output.exists():
@@ -185,7 +201,8 @@ def run(variant, case_id, output):
     store, policy = benchmark.load_store(), benchmark.load_policy()
     seller_class = benchmark.load_original() if variant == "baseline" else {
         "margin": MarginSeller, "probe": ProbeSeller, "followup": FollowupSeller,
-        "evidence": EvidenceSeller, "curve": CurveSeller,
+        "evidence": EvidenceSeller, "curve": CurveSeller, "deadline": DeadlineCurveSeller,
+        "conservative": ConservativeProbeSeller, "adaptive": AdaptiveSeller, "quad": QuadProbeSeller,
     }[variant]
     seller = seller_class(deepcopy(store), deepcopy(policy))
     buyer = StdioBuyer(store, case_id, case, policy["max_rounds"])

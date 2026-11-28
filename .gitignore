@@ -23,11 +23,13 @@ Thumbs.db
 !/docs/08-ARCHITECTURE-NOTE.md
 !/docs/14-FRONTIER-RESULTS.md
 !/docs/15-SUBMISSION-ABSTRACT.md
+!/docs/17-ADAPTIVE-RESULTS.md
 
 # Only evaluator-facing measurements are versioned. Full original manifests
 # remain local; clearly filtered public projections accompany shipped code.
 /evidence/*
 !/evidence/frontier-final/
+!/evidence/adaptive-final/
 !/evidence/default-run.jsonl
 !/evidence/default-run.txt
 /evidence/frontier-final/source-manifest.json

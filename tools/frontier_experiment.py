@@ -157,7 +157,8 @@ def pair_report(candidate, baseline, store):
     return report
 
 
-def run_panel(name, seed, classes, scenarios, sellers, store, policy, directory, frontier_audit):
+def run_panel(name, seed, classes, scenarios, sellers, store, policy, directory, frontier_audit,
+              *, reference_label="D4"):
     rows, variants = {}, {}
     for label, seller_cls in sellers.items():
         rows[label], variants[label] = benchmark.one_variant(
@@ -188,7 +189,7 @@ def run_panel(name, seed, classes, scenarios, sellers, store, policy, directory,
         variants[label].update(buyer_audit_counts=dict(statuses), invalid_buyer_actions=invalid,
                                by_buyer=by_family, **decision_counts(rows[label]))
     pairs = [(label, "A") for label in sellers if label != "A"]
-    pairs.extend((label, "D4") for label in sellers if label not in {"A", "D4"})
+    pairs.extend((label, reference_label) for label in sellers if label not in {"A", reference_label})
     comparisons = {f"{left}_vs_{right}": pair_report(rows[left], rows[right], store) for left, right in pairs}
     result = {"panel": name, "seed": seed, "n": len(scenarios), "variants": variants, "comparisons": comparisons}
     write_json(directory / "summary.json", result)

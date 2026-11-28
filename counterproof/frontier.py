@@ -127,6 +127,36 @@ class CurveSeller(TerminalFrontierSeller):
         return deepcopy(self.selected_final_offer), False
 
 
+class DeadlineCurveSeller(CurveSeller):
+    """Reserve the last seller turn for exact-current acceptance or walking.
+
+    The existing forecast may price an ordinary counter one turn earlier.
+    Rejection therefore still leaves a seller turn for a terminal action.
+    """
+    allow_final_projection = False
+
+    def _final_projection(self):
+        if self.turn >= self.policy["max_rounds"]:
+            return False, {"reason": "deadline_accept_or_walk"}
+        return super()._final_projection()
+
+    def _decide(self, message):
+        action, reason, eligible, repaired = super()._decide(message)
+        if (self.policy["max_rounds"] > 1
+                and self.turn == self.policy["max_rounds"] - 1
+                and action["type"] == "offer"
+                and reason in {"reference_counter", "scope_unchanged_counter"}):
+            self.projection_eligible, self.forecast = self._final_projection()
+            if self.projection_eligible:
+                offer, _ = self._final_offer(eligible, None)
+                self.prices = {line["sku"]: line["unit_price"] for line in offer}
+                self.last_offer = deepcopy(offer)
+                self.projection_emitted = True
+                return ({"type": "offer", "items": offer, "text": offer_text(offer)},
+                        "penultimate_projection_offer", eligible, False)
+        return action, reason, eligible, repaired
+
+
 class ProfitSeller(CurveSeller):
     """F3: compare certain current profit with uncertain counter/continuation."""
     def _valid_bid_action(self, message, items):
