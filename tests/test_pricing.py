@@ -158,5 +158,73 @@ class PlateauContracts(unittest.TestCase):
                 self.assertNotEqual(seller.receipts[-1]["reason"], "repeated_total_bundle_quote")
 
 
+class ProgressContracts(unittest.TestCase):
+    make = fixtures.SellerContracts.make
+    commercial = fixtures.SellerContracts.commercial
+    respond = fixtures.SellerContracts.respond
+
+    def test_only_consecutive_acceleration_defers_a_concession(self):
+        for bids, expected in (((100, 150, 250, 400), 1), ((100, 200, 300, 400), 0)):
+            seller = self.make()
+            for turn, price in enumerate(bids, 1):
+                self.respond(seller, fixtures.msg([fixtures.line(price=price)], turn))
+            self.assertEqual(seller.deferred_concessions, expected)
+            self.assertEqual(seller.prices["A"], 913 if expected else 885)
+
+    def test_stall_and_urgency_catch_up_to_the_original_concession_path(self):
+        for price, text in ((400, "Please reconsider."), (550, "I need an immediate decision.")):
+            seller = self.make()
+            for turn, bid in enumerate((100, 150, 250, 400), 1):
+                self.respond(seller, fixtures.msg([fixtures.line(price=bid)], turn))
+            self.respond(seller, fixtures.msg([fixtures.line(price=price)], 5, text))
+            self.assertEqual(seller.prices["A"], 864)
+            self.assertEqual(seller.deferred_concessions, 0)
+            self.assertEqual(seller.receipts[-1]["reason"], "deferred_concession_catchup")
+            seller.start("new-order")
+            self.assertEqual(seller.deferred_concessions, 0)
+
+    def test_revised_basket_discards_the_previous_concession_bank(self):
+        seller = self.make()
+        for turn, price in enumerate((100, 150, 250, 400), 1):
+            self.respond(seller, fixtures.msg([fixtures.line(price=price), fixtures.line("B", price=price)], turn))
+        self.assertEqual(seller.deferred_concessions, 1)
+        self.respond(seller, fixtures.msg([fixtures.line(price=500)], 5))
+        self.assertEqual(seller.scope, {"A": 1})
+        self.assertEqual(seller.deferred_concessions, 0)
+
+    def test_final_counter_is_explicit_capped_and_skipped_for_a_stated_limit(self):
+        belief = {"reason": "synthetic_band", "latest_turn": 10, "latest_total": 850,
+                  "predictions": [{"total": 1000, "uncertainty": 5, "weight": 1.0}]}
+        for text, prior, expected in (("Please reconsider.", 950, "offer"),
+                                      ("My firm final offer.", 950, "accept"),
+                                      ("My budget limit is 850.", 950, "accept"),
+                                      ("That is all I can pay.", 950, "accept"),
+                                      ("I cannot afford more.", 950, "accept"),
+                                      ("This is the best I can do.", 950, "accept"),
+                                      ("I will not increase this amount.", 950, "accept"),
+                                      ("Please reconsider.", 825, "accept")):
+            seller = self.make()
+            self.respond(seller, fixtures.msg([fixtures.line(price=100)]))
+            seller.turn = 9
+            seller.probes = 2
+            seller.prices = {"A": prior}
+            seller.last_offer = [fixtures.line(price=prior)]
+            seller.observations = [{"turn": 8, "total": 650}, {"turn": 9, "total": 700}]
+            seller.bid_history = list(seller.observations)
+            with patch.object(seller, "_belief", return_value=belief):
+                action = self.respond(seller, fixtures.msg([fixtures.line(price=850)], 10, text))
+            self.assertEqual(action["type"], expected)
+            if expected == "offer":
+                self.assertEqual(action["items"], [fixtures.line(price=950)])
+                receipt = seller.receipts[-1]
+                self.assertIsNone(receipt["accepted_items"])
+                self.assertTrue(receipt["projection_emitted"])
+                self.assertEqual(seller.probes, 2)
+                choice = receipt["forecast"]["choice"]
+                self.assertAlmostEqual(choice["expected_score"], .95 * 350 / 400 - .05 * .25)
+                self.assertGreater(choice["expected_score"], receipt["forecast"]["certain_value"])
+                self.assertEqual(choice["price"], 950)
+
+
 if __name__ == "__main__":
     unittest.main()

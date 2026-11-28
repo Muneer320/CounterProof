@@ -29,6 +29,7 @@ class Seller(ProtocolSeller):
         self.probes = 0
         self.last_clean_bid = None
         self.plateau_previous = None
+        self.deferred_concessions = 0
 
     def respond(self, message):
         self.quantity_signal = False
@@ -39,6 +40,46 @@ class Seller(ProtocolSeller):
         return ProtocolSeller._text_conflict(message, items) or bool(CONDITIONS.search(message.get("text", "")))
 
     def _decide(self, message):
+        previous_prices = dict(self.prices)
+        previous_scope = dict(self.scope or {})
+        action, reason, eligible, emitted = self._transaction_decision(message)
+        if (action["type"] != "offer"
+                or reason not in {"reference_counter", "scope_unchanged_counter"}
+                or previous_scope != self.scope):
+            self.deferred_concessions = 0
+            return action, reason, eligible, emitted
+        items, recent = message.get("items"), self.observations[-4:]
+        comparable = (message.get("type") in {"request", "counter"}
+                      and self._scope_matches(items, self.scope)
+                      and all(is_number(i.get("unit_price")) and i["unit_price"] > 0 for i in items)
+                      and not self.pending_scope_change and not self._text_conflict(message, items)
+                      and len(recent) >= 2 and recent[-1]["turn"] == self.turn
+                      and recent[-2]["turn"] == self.turn - 1
+                      and not any(point.get("weak") for point in recent))
+        urgent = self._is_firm(message.get("text", ""))
+        deltas = [b["total"] - a["total"] for a, b in zip(recent, recent[1:])]
+        accelerating = (len(recent) == 4
+                        and [p["turn"] for p in recent] == list(range(self.turn - 3, self.turn + 1))
+                        and 0 < deltas[0] < deltas[1] < deltas[2])
+        minimum = sum(self.floors[sku] * qty for sku, qty in self.scope.items())
+        if comparable and not urgent and accelerating and recent[-1]["total"] < minimum:
+            # Defer the concession; do not discard it if progress later stalls.
+            self.prices = previous_prices
+            self.deferred_concessions += 1
+            reason = "accelerating_bid_hold"
+        elif self.deferred_concessions and (urgent or comparable and recent[-1]["total"] <= recent[-2]["total"]):
+            for _ in range(self.deferred_concessions):
+                self.prices = self._next_prices()
+            self.deferred_concessions = 0
+            reason = "deferred_concession_catchup"
+        else:
+            return action, reason, eligible, emitted
+        offer = [{"sku": sku, "qty": qty, "unit_price": self.prices[sku]}
+                 for sku, qty in self.scope.items()]
+        self.last_offer = deepcopy(offer)
+        return {"type": "offer", "items": offer, "text": offer_text(offer)}, reason, eligible, emitted
+
+    def _transaction_decision(self, message):
         if isinstance(message, dict) and self.scope:
             if (message.get("type") == "message" and isinstance(message.get("text"), str)
                     and CHANGE_CUE.search(message["text"])):
@@ -125,7 +166,48 @@ class Seller(ProtocolSeller):
                 offer = [{"sku": s, "qty": q, "unit_price": prices[s]} for s, q in self.scope.items()]
                 self.last_offer = deepcopy(offer)
                 return {"type": "offer", "items": offer, "text": offer_text(offer)}, "larger_bounded_profit_probe" if increased else "bounded_profit_probe"
+        offer = self._supported_final_counter(message, items)
+        if offer is not None:
+            return {"type": "offer", "items": offer, "text": offer_text(offer)}, "supported_final_counter"
         return {"type": "accept", "text": ACCEPT_TEXT}, "valid_current_bid"
+
+    def _supported_final_counter(self, message, items):
+        """Compare a capped forecast quote with the certain profit from accepting."""
+        text = message.get("text", "")
+        if (self.turn != self.policy["max_rounds"] or self.pending_scope_change
+                or self._is_firm(text)
+                or re.search(r"\b(?:budget|cap|ceiling|limit|maximum|only|up\s+to|no\s+more|"
+                             r"all\s+I\s+can\s+(?:pay|offer)|(?:cannot|can't)\s+afford\s+more|"
+                             r"best\s+I\s+can\s+do|will\s+not\s+increase)\b", text, re.I)):
+            return None
+        recent = self.observations[-3:]
+        if (len(recent) != 3 or any(p.get("weak") for p in recent)
+                or [p["turn"] for p in recent] != list(range(self.turn - 2, self.turn + 1))
+                or not recent[0]["total"] < recent[1]["total"] < recent[2]["total"]):
+            return None
+        eligible, details = self._final_projection()
+        if not eligible:
+            return None
+        # Keep every line at or below its preceding ask and retain the forecast reserve.
+        offer = [dict(i, unit_price=min(i["unit_price"], self.prices[i["sku"]]))
+                 for i in self.selected_final_offer]
+        quoted = sum(i["qty"] * i["unit_price"] for i in offer)
+        current = sum(decimal(i["unit_price"]) * i["qty"] for i in items)
+        _, _, cost, potential = self._totals()
+        belief = details["belief"]
+        q = support(belief, quoted, stale=False, weak=False)
+        expected = q * (quoted - cost) / potential - (1 - q) * .25
+        certain = float(current - decimal(cost)) / potential
+        if quoted <= current or expected <= certain + 1e-12:
+            return None
+        choice = dict(details["choice"], price=quoted, modeled_support=q, expected_score=expected,
+                      actual_price_reduction=details["choice"]["unshaded_price"] - quoted,
+                      capped_by_previous_ask=True)
+        self.forecast = dict(details, reason="supported_final_counter", choice=choice, certain_value=certain)
+        self.prices = {i["sku"]: i["unit_price"] for i in offer}
+        self.last_offer = deepcopy(offer)
+        self.projection_eligible = self.projection_emitted = True
+        return offer
 
     def _revised_scope_prices(self, message):
         items = message.get("items")
