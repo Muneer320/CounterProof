@@ -1,0 +1,94 @@
+'use strict';
+
+const $ = id => document.getElementById(id);
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function terms(items) {
+  const wrap = el('div');
+  if (!Array.isArray(items) || !items.length) { wrap.append(el('p', 'No completed transaction.')); return wrap; }
+  const table = el('table');
+  const head = el('tr');
+  ['SKU', 'Qty', 'Unit price'].forEach(t => head.append(el('th', t)));
+  table.append(head);
+  items.forEach(item => {
+    const row = el('tr');
+    [item.sku, String(item.qty), item.unit_price === undefined ? 'Not priced' : `₹${Number(item.unit_price).toLocaleString('en-IN')}`].forEach(t => row.append(el('td', t)));
+    table.append(row);
+  });
+  wrap.append(table);
+  if (items.every(i => typeof i.unit_price === 'number')) {
+    const total = items.reduce((sum, i) => sum + i.qty * i.unit_price, 0);
+    wrap.append(el('p', `Total: ₹${total.toLocaleString('en-IN')}`, 'total'));
+  }
+  return wrap;
+}
+function percentage(value) { return `${(100 * value).toFixed(1)}%`; }
+function renderRun(data) {
+  $('results').hidden = false;
+  $('run-label').textContent = `Live local run · ${data.backend} · ${data.buyer_kind}`;
+  const ended = data.result.ended;
+  const labels = {deal: 'Agreement reached', seller_walked: 'Seller declined the deal', buyer_walked: 'Buyer declined the deal', deadlock: 'Round limit reached', void_deal: 'Invalid deal rejected'};
+  $('outcome').textContent = labels[ended] || ended;
+  const cp = data.comparison.counterproof, base = data.comparison.baseline;
+  $('cp-value').textContent = percentage(cp.value);
+  $('baseline-value').textContent = percentage(base.value);
+  $('turns').textContent = String(data.result.rounds);
+  $('runtime').textContent = `${data.duration_ms.toFixed(2)} ms measured seller-run wall time`;
+  $('violations').textContent = `${cp.policy_violations} / ${cp.truth_violations}`;
+  $('messages').replaceChildren();
+  data.result.transcript.forEach(m => {
+    const article = el('article', undefined, `message ${m.from === 'seller' ? 'seller' : 'buyer'}`);
+    article.append(el('div', `${m.from === 'seller' ? 'CounterProof' : 'Scripted buyer'} · turn ${m.round} · ${m.type}`, 'message-meta'));
+    article.append(el('p', m.text || ''));
+    if (Array.isArray(m.items)) article.append(terms(m.items));
+    if (m.violations && m.violations.length) article.append(el('pre', JSON.stringify(m.violations, null, 2), 'error'));
+    $('messages').append(article);
+  });
+  $('deal-status').textContent = data.result.deal ? 'These exact terms were accepted.' : 'No order was placed.';
+  $('deal').replaceChildren(terms(data.result.deal));
+  const verification = data.verification;
+  $('verification-badge').textContent = `Receipt check: ${verification.status}`;
+  $('verification-badge').className = `status ${verification.status === 'passed' ? 'good' : 'bad'}`;
+  $('verification-text').textContent = verification.status === 'passed' ? `${verification.checked_actions} seller actions and the terminal outcome checked independently.` : verification.errors.join('; ');
+  $('receipts').textContent = JSON.stringify(data.trace.receipts, null, 2);
+  $('trace').textContent = JSON.stringify(data.trace, null, 2);
+  $('limitations').textContent = data.limitations;
+}
+async function loadEvidence() {
+  try {
+    const data = await fetch('/api/evidence').then(r => r.json());
+    $('evidence').replaceChildren();
+    if (!data.available) { $('evidence').append(el('p', data.message)); return; }
+    const summary = data.summary;
+    $('evidence').append(el('p', `Recorded benchmark · ${summary.buyer_set || 'public scripted buyers'} · seed ${summary.seed} · ${summary.n} negotiations per variant`, 'hint'));
+    const table = el('table'), row = el('tr');
+    ['Variant', 'Score', 'Value', 'Deal rate', 'Policy / truth'].forEach(t => row.append(el('th', t)));
+    table.append(row);
+    Object.entries(summary.variants || {}).forEach(([key, variant]) => {
+      const m = variant.metrics || {}, tr = el('tr');
+      [variant.label || key, Number(m.score || 0).toFixed(2), percentage(m.value || 0), percentage(m.deal_rate || 0), `${m.policy || 0} / ${m.truth || 0}`].forEach(t => tr.append(el('td', t)));
+      table.append(tr);
+    });
+    $('evidence').append(table);
+    const comparison = summary.comparisons && summary.comparisons.C_vs_B;
+    if (comparison) $('evidence').append(el('p', `Bundle mechanism versus hardened control: score delta ${Number(comparison.score_delta).toFixed(2)}, value delta ${Number(comparison.value_delta).toFixed(4)}.`, 'hint'));
+    $('evidence').append(el('p', 'Public/scripted results do not establish hidden LLM-buyer performance.', 'hint'));
+  } catch (_) { $('evidence').textContent = 'Saved evidence could not be loaded. Live presets remain available.'; }
+}
+$('run-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('run-button').disabled = true; $('run-button').textContent = 'Running locally…'; $('error').hidden = true;
+  try {
+    const response = await fetch('/api/run', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({preset: $('preset').value, text: $('probe').value})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'The run failed.');
+    renderRun(data);
+  } catch (error) { $('error').textContent = error.message; $('error').hidden = false; }
+  finally { $('run-button').disabled = false; $('run-button').textContent = 'Run live locally →'; }
+});
+fetch('/api/health').then(r => r.json()).then(() => { $('health').textContent = 'Local · no paid services'; }).catch(() => { $('health').textContent = 'Local service unavailable'; });
+loadEvidence();
