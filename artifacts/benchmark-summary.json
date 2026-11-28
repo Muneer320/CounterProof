@@ -1,32 +1,32 @@
 {
   "buyer_set": "fresh public scripted panel (five new seeds)",
-  "seed": "1031, 1423, 2053, 2741, 3469",
+  "seed": "6203, 7309, 8713, 9049, 9923",
   "n": 1050,
   "variants": {
     "A": {
       "label": "Organizer baseline",
-      "profit_total": 1043959,
+      "profit_total": 1084909,
       "metrics": {
-        "score": 45.550900226628826,
-        "value": 0.4833661451234311,
-        "deal_rate": 0.7219047619047619,
+        "score": 45.634863049507736,
+        "value": 0.48372958287602974,
+        "deal_rate": 0.72,
         "policy": 0,
         "truth": 0,
-        "deadlocks": 117,
-        "deals": 758
+        "deadlocks": 115,
+        "deals": 756
       }
     },
     "C": {
-      "label": "CounterProof conservative",
-      "profit_total": 1120887,
+      "label": "CounterProof",
+      "profit_total": 1166527,
       "metrics": {
-        "score": 51.87818916435217,
-        "value": 0.5187818916435217,
-        "deal_rate": 0.7361904761904762,
+        "score": 52.11412756040789,
+        "value": 0.5211412756040789,
+        "deal_rate": 0.7257142857142858,
         "policy": 0,
         "truth": 0,
         "deadlocks": 0,
-        "deals": 773
+        "deals": 762
       }
     }
   }
