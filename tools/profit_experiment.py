@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from tools import benchmark, economic_buyers, generalization_buyers
 
 
-CHOICES = {"margin": "D1", "probe": "D2", "followup": "D3"}
+CHOICES = {"margin": "D1", "probe": "D2", "followup": "D3", "evidence": "D4"}
 FINAL_PUBLIC = (29, 43, 71, 101, 167)
 
 
@@ -51,9 +51,9 @@ def configurations(final):
 
 
 def private_audit(name, buyer_cls, scenario, store, record):
-    """Recreate the buyer in isolation. No oracle answer ever goes to a seller."""
+    """Replay the buyer using its own authorization rules outside the negotiation."""
     if name == "public":
-        return {"status": "not_assessed", "invalid_actions": 0, "errors": []}
+        return {"status": "not_assessed", "invalid_actions": None, "errors": []}
     buyer = buyer_cls(deepcopy(scenario), store, random.Random(scenario["seed"]))
     errors, invalid, previous, decision_round = [], 0, None, 0
 
@@ -117,13 +117,14 @@ def run_panel(name, seed, classes, scenarios, sellers, store, policy, directory)
         rows[label], variants[label] = benchmark.one_variant(
             seller_cls, label, deepcopy(scenarios), classes, store, policy)
         audit_status = Counter()
-        invalid = 0
+        invalid = None
         with (directory / f"{label}.jsonl").open("w", encoding="utf-8") as out:
             for record, sc in zip(rows[label], scenarios, strict=True):
                 audit = private_audit(name, classes[sc["buyer"]], sc, store, record)
                 record["buyer_utility_audit"] = audit
                 audit_status[audit["status"]] += 1
-                invalid += audit["invalid_actions"]
+                if audit["invalid_actions"] is not None:
+                    invalid = (invalid or 0) + audit["invalid_actions"]
                 out.write(json.dumps(record, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n")
         variants[label].update(buyer_audit_counts=dict(audit_status), invalid_buyer_actions=invalid)
         by_buyer = {}
@@ -135,7 +136,7 @@ def run_panel(name, seed, classes, scenarios, sellers, store, policy, directory)
         variants[label]["by_buyer"] = by_buyer
     pairs = [(label, "A") for label in sellers if label != "A"]
     if "C" in sellers:
-        pairs.extend([("D1", "C"), ("D2", "D1"), ("D3", "D2")])
+        pairs.extend([("D1", "C"), ("D2", "D1"), ("D3", "D2"), ("D4", "D3"), ("D4", "C")])
     comparisons = {f"{l}_vs_{r}": compare(rows[l], rows[r]) for l, r in pairs}
     result = {"panel": name, "seed": seed, "n": len(scenarios),
               "variants": variants, "comparisons": comparisons}
@@ -173,12 +174,35 @@ def final_gate(panels, label, pooled):
                                                       == s["seller_exceptions"] == 0 for s in candidate)}
 
 
+def integrity_gate(panels, label):
+    """Require complete candidate trace and assessed buyer checks across all panels."""
+    criteria = {}
+    trace_counts = Counter()
+    for panel in panels:
+        result = panel["variants"][label]
+        trace_counts.update(result["verification_counts"])
+        expected = panel["n"]
+        public = panel["panel"] == "public"
+        criteria[f"{panel['panel']}-seed{panel['seed']}"] = {
+            "all_episodes_scored": result["metrics"]["n"] == expected,
+            "zero_policy_truth_and_crashes": result["metrics"]["policy"] == result["metrics"]["truth"]
+                                             == result["seller_exceptions"] == 0,
+            "all_seller_traces_passed": result["verification_counts"] == {"passed": expected},
+            "buyer_audit_coverage_as_declared": result["buyer_audit_counts"]
+                                                == {("not_assessed" if public else "passed"): expected},
+            "buyer_action_count_as_declared": result["invalid_buyer_actions"] == (None if public else 0),
+        }
+    return {"passed": all(all(checks.values()) for checks in criteria.values()),
+            "trace_verification_counts": dict(trace_counts), "failed_trace_count": trace_counts["failed"],
+            "by_panel": criteria}
+
+
 def run(output, final=None):
     from counterproof.seller import Seller as PreviousSeller
-    from counterproof.strategies import MarginSeller, ProbeSeller, FollowupSeller
+    from counterproof.strategies import MarginSeller, ProbeSeller, FollowupSeller, EvidenceSeller
 
     sources = manifest()
-    strategies = {"D1": MarginSeller, "D2": ProbeSeller, "D3": FollowupSeller}
+    strategies = {"D1": MarginSeller, "D2": ProbeSeller, "D3": FollowupSeller, "D4": EvidenceSeller}
     sellers = {"A": benchmark.load_original()}
     if final:
         label = CHOICES[final]
@@ -214,9 +238,11 @@ def run(output, final=None):
             raise RuntimeError("Source manifest changed during measurement. The run is incomplete.")
     pooled = {label: pooled_public(panels, label) for label in sellers if label != "A"}
     summary = {"mode": freeze["mode"], "chosen": final, "panels": panels, "public_pooled": pooled,
+               "integrity_gates": {label: integrity_gate(panels, label) for label in sellers if label != "A"},
                "source_stable": True, "claims": "Local scripted evidence. Family definitions are source-visible; "
                "their final outcomes were reserved. No hidden-agent claim. Custom utility diagnostics leave raw "
-               "organizer scores intact. Scalar feasibility can overstate executable deals."}
+               "organizer scores intact. They replay the buyer and reuse its own authorization rules. "
+               "Public buyer utility is unassessed. Scalar feasibility can overstate executable deals."}
     if final:
         gate = final_gate(panels, CHOICES[final], pooled[CHOICES[final]])
         summary["public_gate"] = {"passed": all(gate.values()), "criteria": gate}

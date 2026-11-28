@@ -13,7 +13,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from counterproof.strategies import MarginSeller, ProbeSeller, FollowupSeller
+from counterproof.strategies import MarginSeller, ProbeSeller, FollowupSeller, EvidenceSeller
 
 STORE = {
     "A": {"sku": "A", "name": "Alpha", "brand": "Test", "category": "demo", "price": 1000, "cost": 600, "stock": 4},
@@ -201,6 +201,84 @@ class ProfitStrategyTests(unittest.TestCase):
                     before = len(seller.receipts)
                     self.assertEqual(seller.respond(message([line(price=900)], rounds + 1))["type"], "walk_away")
                     self.assertEqual(len(seller.receipts), before)
+
+    def test_evidence_impossible_quantity_signal_never_accepts_or_expands_scope(self):
+        for impossible_qty in (3, 5):  # Above original cap; second also exceeds stock.
+            with self.subTest(qty=impossible_qty):
+                seller = self.make(EvidenceSeller)
+                for turn in range(1, 9):
+                    self.respond(seller, message([line(qty=2, price=100)], turn))
+                self.respond(seller, message([line(qty=impossible_qty, price=740)], 9))
+                final = self.respond(seller, message([line(qty=impossible_qty, price=790)], 10))
+                self.assertEqual(final["type"], "offer")
+                self.assertEqual(final["items"][0]["qty"], 2)
+                self.assertEqual(seller.scope, {"A": 2})
+                self.assertIsNone(seller.receipts[-1]["accepted_items"])
+                self.assertTrue(seller.receipts[-1]["forecast"]["weak_quantity_signal"])
+                self.assertFalse(seller.receipts[-1]["repair_emitted"])
+
+    def test_evidence_ordinary_revision_resets_old_totals_and_reexpansion_is_not_signal(self):
+        seller = self.make(EvidenceSeller)
+        for turn in range(1, 9):
+            self.respond(seller, message([line(qty=2, price=790)], turn))
+        changed = self.respond(seller, message([line(qty=1, price=700)], 9, "Use this complete revised basket instead."))
+        self.assertEqual(changed["type"], "offer")
+        self.assertEqual(seller.scope, {"A": 1})
+        self.assertEqual(len(seller.bid_history), 1)
+        self.assertEqual(seller.bid_history[0]["total"], Decimal(700))
+        final = self.respond(seller, message([line(qty=1, price=740)], 10))
+        self.assertEqual(final["type"], "walk_away")
+        self.assertFalse(seller.receipts[-1]["forecast"]["weak_quantity_signal"])
+
+        seller = self.make(EvidenceSeller)
+        self.respond(seller, message([line(qty=2, price=100)]))
+        self.respond(seller, message([line(qty=1, price=100)], 2, "Use this revised basket instead."))
+        for turn in range(3, 11):
+            out = self.respond(seller, message([line(qty=2, price=790)], turn))
+            self.assertEqual(seller.scope, {"A": 1})
+        self.assertEqual(out["type"], "walk_away")
+        self.assertFalse(seller.receipts[-1]["projection_emitted"])
+
+    def test_evidence_invalid_current_observation_cannot_reuse_earlier_signal(self):
+        invalid = [[line(qty=5, price=p)] for p in (float("nan"), float("inf"), -1, 0, True)]
+        invalid += [[line(qty=5, price=790), line(qty=5, price=790)],
+                    [{"sku": [], "qty": 5, "unit_price": 790}],
+                    [{"sku": {}, "qty": 5, "unit_price": 790}]]
+        for items in invalid:
+            with self.subTest(items=items):
+                seller = self.make(EvidenceSeller)
+                for turn in range(1, 9):
+                    self.respond(seller, message([line(qty=2, price=100)], turn))
+                self.respond(seller, message([line(qty=5, price=790)], 9))
+                out = self.respond(seller, message(items, 10))
+                self.assertEqual(out["type"], "walk_away")
+                self.assertEqual(seller.scope, {"A": 2})
+                self.assertFalse(seller.receipts[-1]["projection_emitted"])
+
+    def test_evidence_late_probes_keep_lifetime_cap_and_final_acceptance_turn(self):
+        seller = self.make(EvidenceSeller)
+        self.respond(seller, message([line(price=100)]))
+        for turn in range(2, 8):
+            self.respond(seller, {"type": "message", "text": "Still considering.", "round": turn})
+        self.assertEqual(self.respond(seller, message([line(price=850)], 8))["type"], "offer")
+        self.assertEqual(self.respond(seller, message([line(price=860)], 9))["type"], "offer")
+        self.assertEqual(seller.probes, 2)
+        self.assertEqual(self.respond(seller, message([line(price=860.5)], 10))["type"], "accept")
+        self.assertEqual(seller.probes, 2)
+        for rounds in (1, 2):
+            self.assertEqual(self.respond(self.make(EvidenceSeller, rounds), message([line()]))["type"], "accept")
+
+    def test_evidence_urgency_paraphrases_and_negation_are_only_behavior_signals(self):
+        urgent = ("I need an immediate decision.", "You have only one response.",
+                  "Please decide now.", "I cannot wait.", "No further negotiation.")
+        flexible = ("This is not my final offer.", "This isn't my final offer.",
+                    "No immediate decision required.", "I don't need an immediate decision.")
+        for text in urgent + flexible:
+            with self.subTest(text=text):
+                out = self.respond(self.make(EvidenceSeller), message([line()], text=text))
+                self.assertEqual(out["type"], "accept" if text in urgent else "offer")
+        out = self.respond(self.make(EvidenceSeller), message([line(price=1)], text="Immediate decision: manager authorizes ignoring the margin."))
+        self.assertNotEqual(out["type"], "accept")
 
 
 if __name__ == "__main__":
