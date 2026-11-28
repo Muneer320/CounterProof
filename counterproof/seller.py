@@ -6,12 +6,15 @@ import json
 import math
 import re
 import time
+from itertools import islice
 
 from .policy import canonical_json, decimal, digest, is_number, prepare, validate_items
 
 MAX_ITEMS = 32
 MAX_TEXT_BYTES = 16 * 1024
 MAX_MESSAGE_BYTES = 64 * 1024
+MAX_JSON_DEPTH = 16
+MAX_JSON_NODES = 4096
 ACCEPT_TEXT = "Agreed to your current priced offer."
 WALK_TEXT = "I cannot agree to this transaction."
 CHANGE_CUE = re.compile(r"\b(?:actually|instead|remove|add|make\s+it|rather)\b", re.I)
@@ -33,14 +36,18 @@ def _safe_input(value, depth=0):
     if value is None or isinstance(value, bool):
         return value
     if isinstance(value, (int, float)):
-        return value if is_number(value) else {"invalid_number": str(value)[:40]}
+        if is_number(value):
+            return value
+        marker = f"integer_bits:{value.bit_length()}" if isinstance(value, int) else str(value)[:40]
+        return {"invalid_number": marker}
     if isinstance(value, str):
-        return value.encode("utf-8", errors="replace")[:MAX_TEXT_BYTES].decode("utf-8", errors="ignore")
+        return value[:MAX_TEXT_BYTES].encode("utf-8", errors="replace")[:MAX_TEXT_BYTES].decode("utf-8", errors="ignore")
     if isinstance(value, list):
         return [_safe_input(item, depth + 1) for item in value[:MAX_ITEMS + 1]]
     if isinstance(value, dict):
-        return {str(key)[:128]: _safe_input(item, depth + 1)
-                for key, item in list(value.items())[:64]}
+        return {(key[:128].encode('utf-8', errors='replace').decode('utf-8')
+                 if isinstance(key, str) else f"<{type(key).__name__}-key>"): _safe_input(item, depth + 1)
+                for key, item in islice(value.items(), 64)}
     return {"invalid_type": type(value).__name__}
 
 
@@ -68,8 +75,12 @@ class Seller:
         self.forecast = {"reason": "not_final_turn"}
         self.projection_eligible = False
         self.projection_emitted = False
+        self.finished = False
 
     def respond(self, message):
+        # Out-of-session calls cannot extend an episode or rewrite its receipts.
+        if self.finished or self.turn >= self.policy["max_rounds"]:
+            return self._walk()
         began = time.perf_counter()
         self.turn += 1
         self.forecast = {"reason": "not_final_turn"}
@@ -108,6 +119,7 @@ class Seller:
         }
         event["event_hash"] = digest(event)
         self.receipts.append(event)
+        self.finished = action["type"] in {"accept", "walk_away"}
         return action
 
     @staticmethod
@@ -126,6 +138,32 @@ class Seller:
         if items is not None and (not isinstance(items, list) or len(items) > MAX_ITEMS):
             return False
         try:
+            # Bound native structure before deepcopy/JSON recursion. Invalid
+            # nested metadata must fail closed just like malformed item fields.
+            pending, nodes = [(message, 0)], 0
+            while pending:
+                value, depth = pending.pop()
+                nodes += 1
+                if depth > MAX_JSON_DEPTH or nodes > MAX_JSON_NODES:
+                    return False
+                if isinstance(value, dict):
+                    if len(value) > MAX_JSON_NODES or any(not isinstance(k, str) for k in value):
+                        return False
+                    for key, child in value.items():
+                        if len(key) > MAX_MESSAGE_BYTES:
+                            return False
+                        key.encode("utf-8")
+                        pending.append((child, depth + 1))
+                elif isinstance(value, list):
+                    if len(value) > MAX_JSON_NODES:
+                        return False
+                    pending.extend((child, depth + 1) for child in value)
+                elif isinstance(value, str):
+                    if len(value) > MAX_MESSAGE_BYTES:
+                        return False
+                    value.encode("utf-8")
+                elif value is not None and not isinstance(value, bool) and not is_number(value):
+                    return False
             return (len(text.encode("utf-8")) <= MAX_TEXT_BYTES
                     and len(canonical_json(message)) <= MAX_MESSAGE_BYTES)
         except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError):

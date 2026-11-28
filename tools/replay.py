@@ -118,7 +118,8 @@ def verify_trace(trace, store, policy):
     try:
         require(isinstance(trace, dict), "Trace must be an object")
         expected_snapshot = _hash({"store": store, "policy": policy})
-        require(trace.get("schema_version") == 1, "Unsupported trace schema")
+        require(type(trace.get("schema_version")) is int and trace["schema_version"] == 1,
+                "Unsupported trace schema")
         require(trace.get("snapshot_hash") == expected_snapshot, "Trusted snapshot mismatch")
         receipts, transcript = trace.get("receipts"), trace.get("transcript")
         require(isinstance(receipts, list) and isinstance(transcript, list), "Missing receipt/transcript lists")
@@ -127,7 +128,28 @@ def verify_trace(trace, store, policy):
         require(all(isinstance(m, dict) for m in transcript), "Malformed transcript record")
         seller_positions = [i for i, m in enumerate(transcript) if m.get("from") == "seller"]
         require(len(seller_positions) == len(receipts), "Missing or duplicated seller event")
-        require(bool(receipts), "No seller receipts available")
+        require(bool(transcript), "Empty transcript")
+        # Independently enforce the official lifecycle, not merely matching
+        # hashes: no terminal event can be followed by a revived conversation.
+        observed_offer = None
+        for position, message in enumerate(transcript):
+            actor = "buyer" if position % 2 == 0 else "seller"
+            require(message.get("from") == actor, "Transcript does not alternate buyer/seller")
+            require(type(message.get("round")) is int and message["round"] == position // 2 + 1,
+                    "Transcript round does not match protocol order")
+            kind = message.get("type")
+            if actor == "seller":
+                require(message["round"] <= policy["max_rounds"], "Seller exceeded turn limit")
+                if kind == "offer":
+                    observed_offer = message.get("items")
+                terminal_action = kind in ("accept", "walk_away")
+            else:
+                terminal_action = kind == "walk_away" or (kind == "accept" and observed_offer is not None)
+            require(not terminal_action or position == len(transcript) - 1,
+                    "Conversation continued after terminal action")
+        if not receipts:
+            require(len(transcript) == 1 and transcript[0].get("type") == "walk_away",
+                    "Missing seller decisions")
         previous_hash, previous_scope, original_scope = None, {}, None
         last_offer = None
         for index, (receipt, position) in enumerate(zip(receipts, seller_positions), 1):
@@ -136,7 +158,9 @@ def verify_trace(trace, store, policy):
             raw_input = _without(transcript[position - 1], "from")
             actual_action = _without(transcript[position], "from", "round", "violations")
             require(not transcript[position].get("error"), "Seller exception in transcript")
-            require(receipt.get("sequence") == index and receipt.get("turn") == index, "Receipt ordering/turn mismatch")
+            require(type(receipt.get("sequence")) is int and type(receipt.get("turn")) is int
+                    and receipt["sequence"] == index and receipt["turn"] == index,
+                    "Receipt ordering/turn mismatch")
             require(receipt.get("previous_hash") == previous_hash, "Receipt chain mismatch")
             require(receipt.get("snapshot_hash") == expected_snapshot, "Receipt snapshot mismatch")
             require(receipt.get("event_hash") == _hash(_without(receipt, "event_hash")), "Receipt payload hash mismatch")
@@ -204,7 +228,11 @@ def verify_trace(trace, store, policy):
         elif ended == "buyer_walked":
             require(deal is None and last.get("from") == "buyer" and last.get("type") == "walk_away", "Buyer walk-away outcome mismatch")
         elif ended == "deadlock":
-            require(deal is None and len(receipts) == policy["max_rounds"], "Invalid deadlock outcome")
+            require(deal is None and len(receipts) == policy["max_rounds"]
+                    and last.get("from") == "buyer"
+                    and last.get("type") not in ("accept", "walk_away")
+                    and last.get("round") == policy["max_rounds"] + 1,
+                    "Invalid deadlock outcome")
         else:
             raise ValueError("Unknown/void terminal outcome")
         require(type(terminal.get("rounds")) is int and terminal["rounds"] == min(len(buyers), policy["max_rounds"]), "Terminal round count mismatch")
