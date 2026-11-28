@@ -9,3 +9,6 @@ docs/06-REVIEW-RECORD.md
 docs/documentation-freeze.json
 artifacts/*.png
 artifacts/*.mp4
+evidence/development/
+evidence/development-initial/
+evidence/development-revised/
