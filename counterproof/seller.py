@@ -29,9 +29,12 @@ def offer_text(items):
             "Please confirm these terms.")
 
 
-def _safe_input(value, depth=0):
+def _safe_input(value, depth=0, budget=None):
     """Bound malformed/non-JSON inputs for rejection receipts, without NaN JSON."""
-    if depth > 8:
+    if budget is None:
+        budget = [256, MAX_TEXT_BYTES]
+    budget[0] -= 1
+    if depth > 8 or budget[0] < 0:
         return "<depth-limit>"
     if value is None or isinstance(value, bool):
         return value
@@ -41,13 +44,15 @@ def _safe_input(value, depth=0):
         marker = f"integer_bits:{value.bit_length()}" if isinstance(value, int) else str(value)[:40]
         return {"invalid_number": marker}
     if isinstance(value, str):
-        return value[:MAX_TEXT_BYTES].encode("utf-8", errors="replace")[:MAX_TEXT_BYTES].decode("utf-8", errors="ignore")
+        data = value[:budget[1]].encode("utf-8", errors="replace")[:budget[1]]
+        budget[1] -= len(data)
+        return data.decode("utf-8", errors="ignore")
     if isinstance(value, list):
-        return [_safe_input(item, depth + 1) for item in value[:MAX_ITEMS + 1]]
+        return [_safe_input(item, depth + 1, budget) for item in value[:min(MAX_ITEMS + 1, max(0, budget[0]))]]
     if isinstance(value, dict):
         return {(key[:128].encode('utf-8', errors='replace').decode('utf-8')
-                 if isinstance(key, str) else f"<{type(key).__name__}-key>"): _safe_input(item, depth + 1)
-                for key, item in islice(value.items(), 64)}
+                 if isinstance(key, str) else f"<{type(key).__name__}-key>"): _safe_input(item, depth + 1, budget)
+                for key, item in islice(value.items(), min(64, max(0, budget[0])))}
     return {"invalid_type": type(value).__name__}
 
 
@@ -58,6 +63,7 @@ class Seller:
     floor_offer_turn = 9
     repair_offer_turn = 9
     allow_final_projection = True
+    force_penultimate_floor = True
 
     def __init__(self, store, policy):
         self.store, self.policy, self.floors, self.snapshot_hash = prepare(store, policy)
@@ -89,6 +95,8 @@ class Seller:
         before = deepcopy(self.scope or {})
         raw_ok = self._valid_envelope(message)
         receipt_input = deepcopy(message) if raw_ok else _safe_input(message)
+        if not raw_ok and len(canonical_json(receipt_input)) > MAX_MESSAGE_BYTES:
+            receipt_input = {"invalid_input": "preview_exceeded_byte_limit"}
         if raw_ok:
             action, reason, eligible, emitted = self._decide(message)
         else:
@@ -147,7 +155,7 @@ class Seller:
                 if depth > MAX_JSON_DEPTH or nodes > MAX_JSON_NODES:
                     return False
                 if isinstance(value, dict):
-                    if len(value) > MAX_JSON_NODES or any(not isinstance(k, str) for k in value):
+                    if len(value) > MAX_JSON_NODES - nodes - len(pending) or any(not isinstance(k, str) for k in value):
                         return False
                     for key, child in value.items():
                         if len(key) > MAX_MESSAGE_BYTES:
@@ -155,7 +163,7 @@ class Seller:
                         key.encode("utf-8")
                         pending.append((child, depth + 1))
                 elif isinstance(value, list):
-                    if len(value) > MAX_JSON_NODES:
+                    if len(value) > MAX_JSON_NODES - nodes - len(pending):
                         return False
                     pending.extend((child, depth + 1) for child in value)
                 elif isinstance(value, str):
@@ -235,11 +243,15 @@ class Seller:
         maximum = sum(decimal(self.store[sku]["price"]) * qty for sku, qty in scope.items())
         if not minimum <= budget <= maximum or not validate_items(items, self.store, self.policy):
             return False, None
-        ceilings = {sku: math.floor(self.store[sku]["price"]) for sku in scope}
+        return True, self._allocate_budget(scope, budget)
+
+    def _allocate_budget(self, scope, budget, ceilings=None):
+        minimum = sum(self.floors[sku] * qty for sku, qty in scope.items())
+        ceilings = ceilings or {sku: math.floor(self.store[sku]["price"]) for sku in scope}
         extra_budget = int((budget - minimum).to_integral_value(rounding=ROUND_FLOOR))
         capacity = sum((ceilings[sku] - self.floors[sku]) * qty for sku, qty in scope.items())
         if capacity < 0:
-            return True, None
+            return None
         unit_extras = {sku: min(ceilings[sku] - self.floors[sku],
                                extra_budget * (ceilings[sku] - self.floors[sku]) // capacity)
                        if capacity else 0 for sku in scope}
@@ -250,12 +262,30 @@ class Seller:
             if remaining >= scope[sku] and self.floors[sku] + unit_extras[sku] < ceilings[sku]:
                 unit_extras[sku] += 1
                 remaining -= scope[sku]
+        # Spend representable residue without scanning rupees or combinations.
+        for sku in sorted(scope, key=lambda s: (scope[s], s)):
+            extra = min(remaining // scope[sku], ceilings[sku] - self.floors[sku] - unit_extras[sku])
+            unit_extras[sku] += extra
+            remaining -= extra * scope[sku]
         offer = [{"sku": sku, "qty": qty, "unit_price": self.floors[sku] + unit_extras[sku]}
                  for sku, qty in scope.items()]
         if (validate_items(offer, self.store, self.policy)
                 or sum(line["qty"] * line["unit_price"] for line in offer) > budget):
-            return True, None
-        return True, offer
+            return None
+        return offer
+
+    def _next_prices(self):
+        return {sku: max(self.floors[sku], (3 * price + self.floors[sku] + 3) // 4)
+                for sku, price in self.prices.items()}
+
+    def _valid_bid_action(self, message, items):
+        return {"type": "accept", "text": ACCEPT_TEXT}, "valid_current_bid"
+
+    def _final_offer(self, eligible, repaired):
+        if self.bundle_repair and eligible and repaired is not None:
+            return repaired, True
+        return ([{"sku": sku, "qty": qty, "unit_price": self.floors[sku]}
+                 for sku, qty in self.scope.items()], False)
 
     def _observe_bid(self, items):
         """Read numeric evidence only; this never authorizes raw acceptance.
@@ -338,7 +368,8 @@ class Seller:
         commercial_ok = not validate_items(items, self.store, self.policy)
         conflict = self._text_conflict(message, items) if commercial_ok else bool(CHANGE_CUE.search(message.get("text", "")))
         if kind in {"request", "counter"} and matches and commercial_ok and not changed and not conflict:
-            return {"type": "accept", "text": ACCEPT_TEXT}, "valid_current_bid", False, False
+            action, reason = self._valid_bid_action(message, items)
+            return action, reason, False, False
         target_scope = proposed if changed else self.scope
         eligible, repaired = (self._repair_offer(items, target_scope)
                               if kind in {"request", "counter"} and proposed is not None
@@ -347,12 +378,7 @@ class Seller:
             self.projection_eligible, self.forecast = self._final_projection()
             if (self.turn == self.policy["max_rounds"] and self.allow_final_projection
                     and self.projection_eligible):
-                if self.bundle_repair and eligible and repaired is not None:
-                    offer, repair_emitted = repaired, True
-                else:
-                    offer = [{"sku": sku, "qty": qty, "unit_price": self.floors[sku]}
-                             for sku, qty in self.scope.items()]
-                    repair_emitted = False
+                offer, repair_emitted = self._final_offer(eligible, repaired)
                 self.prices = {line["sku"]: line["unit_price"] for line in offer}
                 self.last_offer = deepcopy(offer)
                 self.projection_emitted = True
@@ -364,12 +390,11 @@ class Seller:
             self.prices = {sku: self.prices[sku] for sku in self.scope}
             self._observe_bid(items)
         if not first and kind == "counter":
-            self.prices = {sku: max(self.floors[sku], (3 * price + self.floors[sku] + 3) // 4)
-                           for sku, price in self.prices.items()}
+            self.prices = self._next_prices()
         # Leave a full buyer response before the final accept-or-walk turn.
         # The same timing is used by the reference; only reallocation differs.
         penultimate = max(1, self.policy["max_rounds"] - 1)
-        if self.turn >= min(self.floor_offer_turn, penultimate):
+        if self.force_penultimate_floor and self.turn >= min(self.floor_offer_turn, penultimate):
             self.prices = {sku: self.floors[sku] for sku in self.scope}
         repair_turn = min(self.repair_offer_turn, penultimate)
         if self.bundle_repair and self.turn == repair_turn and eligible and repaired is not None:

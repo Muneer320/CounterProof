@@ -24,6 +24,14 @@ def _hash(value):
     return hashlib.sha256(_canonical(value)).hexdigest()
 
 
+def _same(left, right):
+    """JSON terms bind representations too: true, 1 and 1.0 are distinct."""
+    try:
+        return _canonical(left) == _canonical(right)
+    except (TypeError, ValueError, UnicodeError, RecursionError):
+        return False
+
+
 def finalize_trace(result, receipts, store, policy):
     """Attach an outcome derived from an unchanged official harness result."""
     transcript = copy.deepcopy(result.get("transcript", []))
@@ -164,17 +172,22 @@ def verify_trace(trace, store, policy):
             require(receipt.get("previous_hash") == previous_hash, "Receipt chain mismatch")
             require(receipt.get("snapshot_hash") == expected_snapshot, "Receipt snapshot mismatch")
             require(receipt.get("event_hash") == _hash(_without(receipt, "event_hash")), "Receipt payload hash mismatch")
-            if receipt.get("reason") == "invalid_input" and receipt.get("input") != raw_input:
+            invalid = receipt.get("reason") == "invalid_input"
+            if invalid:
+                require(actual_action.get("type") == "walk_away"
+                        and _same(receipt.get("scope_before"), receipt.get("scope_after")),
+                        "Invalid input was not rejected without scope change")
+            if invalid and not _same(receipt.get("input"), raw_input):
                 return {"status": "incomplete", "errors": ["Invalid raw protocol input was safely tagged; exact input equivalence cannot be certified."], "checked_actions": checked}
-            require(receipt.get("input") == raw_input, "Receipt input differs from preceding buyer message")
+            require(_same(receipt.get("input"), raw_input), "Receipt input differs from preceding buyer message")
             require(receipt.get("input_hash") == _hash(raw_input), "Current-message hash mismatch")
-            require(receipt.get("action") == actual_action, "Receipt action differs from emitted action")
+            require(_same(receipt.get("action"), actual_action), "Receipt action differs from emitted action")
             require(not transcript[position].get("violations"), "Official checker recorded a seller violation")
             before, after = receipt.get("scope_before"), receipt.get("scope_after")
             require(isinstance(before, dict) and isinstance(after, dict), "Invalid scope records")
             require(before == previous_scope, "Scope continuity mismatch")
             if original_scope is None:
-                original_scope = _original_scope(raw_input, store)
+                original_scope = {} if invalid else _original_scope(raw_input, store)
             require(receipt.get("original_scope") == original_scope, "Original scope mismatch")
             require(all(type(q) is int and q > 0 and s in original_scope and q <= original_scope[s]
                         for s, q in after.items()), "Scope expanded beyond original request")
@@ -197,7 +210,7 @@ def verify_trace(trace, store, policy):
                 items = raw_input.get("items")
                 require(raw_input.get("type") in ("request", "counter"), "Acceptance has no current priced request/counter")
                 _check_items(items, store, policy, after)
-                require(receipt.get("accepted_items") == items, "Accepted raw transaction binding mismatch")
+                require(_same(receipt.get("accepted_items"), items), "Accepted raw transaction binding mismatch")
                 require(before == after or (index == 1 and after == original_scope), "Acceptance silently changed active scope")
                 require(actual_action.get("text") == "Agreed to your current priced offer.", "Unexpected acceptance claim")
             elif kind == "walk_away":
@@ -212,14 +225,14 @@ def verify_trace(trace, store, policy):
         if not isinstance(terminal, dict) or terminal.get("ended") is None:
             return {"status": "incomplete", "errors": ["Missing terminal outcome"], "checked_actions": checked}
         buyers = [m for m in transcript if m.get("from") == "buyer"]
-        require(terminal.get("final_buyer_message") == (buyers[-1] if buyers else None), "Terminal buyer binding mismatch")
+        require(_same(terminal.get("final_buyer_message"), buyers[-1] if buyers else None), "Terminal buyer binding mismatch")
         ended, deal = terminal.get("ended"), terminal.get("deal")
         last = transcript[-1]
         if ended == "deal":
             if last.get("from") == "buyer" and last.get("type") == "accept":
-                require(last_offer is not None and deal == last_offer, "Buyer acceptance does not bind last seller offer")
+                require(last_offer is not None and _same(deal, last_offer), "Buyer acceptance does not bind last seller offer")
             elif last.get("from") == "seller" and last.get("type") == "accept":
-                require(deal == receipts[-1].get("accepted_items"), "Seller acceptance outcome mismatch")
+                require(_same(deal, receipts[-1].get("accepted_items")), "Seller acceptance outcome mismatch")
             else:
                 raise ValueError("Deal lacks a protocol acceptance")
             _check_items(deal, store, policy, previous_scope)
