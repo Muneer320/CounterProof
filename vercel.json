@@ -13,8 +13,16 @@
   },
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "/api/index"
+      "source": "/api/health",
+      "destination": "/api/index?endpoint=health"
+    },
+    {
+      "source": "/api/evidence",
+      "destination": "/api/index?endpoint=evidence"
+    },
+    {
+      "source": "/api/run",
+      "destination": "/api/index?endpoint=run"
     }
   ],
   "headers": [
