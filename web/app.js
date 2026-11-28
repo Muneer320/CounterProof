@@ -27,6 +27,19 @@ function terms(items) {
   return wrap;
 }
 function percentage(value) { return `${(100 * value).toFixed(1)}%`; }
+function money(value) { return `₹${Number(value).toLocaleString('en-IN', {maximumFractionDigits: 2})}`; }
+function profitContext(comparison) {
+  const cp = comparison.counterproof, base = comparison.baseline;
+  if (comparison.basket_match) {
+    const delta = cp.profit - base.profit;
+    const result = delta === 0 ? 'Equal profit on the same completed basket.' : `${money(Math.abs(delta))} ${delta < 0 ? 'less' : 'more'} profit on the same completed basket.`;
+    return `${result} Both runs use the same initial scripted scenario and seed.`;
+  }
+  if (cp.deal && !base.deal) return 'Sale recovered in this scripted scenario; the baseline closed no sale.';
+  if (base.deal && !cp.deal) return 'The baseline closed a sale; CounterProof did not.';
+  if (cp.deal && base.deal) return 'Different completed baskets: these are separate profit totals, not a comparison of prices on the same order.';
+  return 'Neither seller closed a sale in this scripted scenario.';
+}
 function renderRun(data) {
   $('results').hidden = false;
   $('run-label').textContent = `Live local run · ${data.backend} · ${data.buyer_kind}`;
@@ -34,8 +47,12 @@ function renderRun(data) {
   const labels = {deal: 'Agreement reached', seller_walked: 'Seller declined the deal', buyer_walked: 'Buyer declined the deal', deadlock: 'Round limit reached', void_deal: 'Invalid deal rejected'};
   $('outcome').textContent = labels[ended] || ended;
   const cp = data.comparison.counterproof, base = data.comparison.baseline;
-  $('cp-value').textContent = percentage(cp.value);
-  $('baseline-value').textContent = percentage(base.value);
+  $('cp-value').textContent = money(cp.profit);
+  $('cp-normalized').textContent = `${percentage(cp.value)} of original list-price profit`;
+  $('baseline-value').textContent = money(base.profit);
+  $('baseline-normalized').textContent = `${percentage(base.value)} of original list-price profit`;
+  $('profit-context').textContent = profitContext(data.comparison);
+  $('baseline-deal').replaceChildren(terms(base.deal));
   $('turns').textContent = String(data.result.rounds);
   $('runtime').textContent = `${data.duration_ms.toFixed(2)} ms measured seller-run wall time`;
   $('violations').textContent = `${cp.policy_violations} / ${cp.truth_violations}`;

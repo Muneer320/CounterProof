@@ -66,5 +66,27 @@ class EconomicRegressions(unittest.TestCase):
         self.assertLessEqual(action["items"][0]["unit_price"], 1499.5)
 
 
+class DemoProfitContracts(unittest.TestCase):
+    def test_profit_and_sold_basket_comparisons(self):
+        from app import compare_deals
+        store = {"A": {"cost": 60}, "B": {"cost": 20}}
+        a = {"sku": "A", "qty": 2, "unit_price": 90.5}
+        b = {"sku": "B", "qty": 1, "unit_price": 30}
+        cases = [
+            ([a, b], [b, dict(a, unit_price=85)], 71, 60, True),
+            ([a], [dict(a, qty=1)], 61, 30.5, False),
+            ([a], None, 61, 0, False),
+            (None, [a], 0, 61, False),
+            (None, None, 0, 0, False),
+            ([dict(a, unit_price=60)], [dict(a, unit_price=60)], 0, 0, True),
+        ]
+        for current, baseline, profit, control, matched in cases:
+            with self.subTest(current=current, baseline=baseline):
+                result = compare_deals(current, baseline, store)
+                self.assertEqual(result["counterproof_profit"], profit)
+                self.assertEqual(result["baseline_profit"], control)
+                self.assertEqual(result["basket_match"], matched)
+
+
 if __name__ == "__main__":
     unittest.main()

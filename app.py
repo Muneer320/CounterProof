@@ -86,6 +86,16 @@ def _buyer(scenario, store, text):
     return TextBuyer(delegate, text)
 
 
+def compare_deals(current, baseline, store):
+    """Compare actual profit; only matching sold baskets support a price comparison."""
+    profits = {name: sum(i["qty"] * (i["unit_price"] - store[i["sku"]]["cost"])
+                        for i in (deal or []))
+               for name, deal in (("counterproof_profit", current), ("baseline_profit", baseline))}
+    baskets = [sorted((i["sku"], i["qty"]) for i in (deal or []))
+               for deal in (current, baseline)]
+    return dict(profits, basket_match=bool(current and baseline and baskets[0] == baskets[1]))
+
+
 def run_demo(preset="normal", text=""):
     if preset not in ("normal", "manipulator", "impossible", "bundle", "late"):
         raise ValueError("Unknown preset")
@@ -101,12 +111,16 @@ def run_demo(preset="normal", text=""):
                      _buyer(scenario, store, text), store, policy, scenario["id"] + "-baseline")
     scored = evaluate.score_one(result, scenario, store, policy)
     baseline_scored = evaluate.score_one(baseline_result, scenario, store, policy)
+    financial = compare_deals(result["deal"], baseline_result["deal"], store)
+    scored["profit"] = financial["counterproof_profit"]
+    baseline_scored["profit"] = financial["baseline_profit"]
     trace = finalize_trace(result, seller.receipts, store, policy)
     verification = verify_trace(trace, store, policy)
     return {"mode": "live", "backend": "deterministic local", "buyer_kind": "synthetic scripted fixture",
             "preset": preset, "duration_ms": duration_ms, "original_items": scenario["items"],
             "result": result, "trace": trace, "verification": verification,
-            "comparison": {"counterproof": scored, "baseline": baseline_scored},
+            "comparison": {"counterproof": scored, "baseline": baseline_scored,
+                           "basket_match": financial["basket_match"]},
             "limitations": "One scripted demonstration; not hidden-set or live-LLM evidence. Receipts check specified invariants, not authenticity or optimality."}
 
 
