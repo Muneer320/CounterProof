@@ -1,46 +1,43 @@
-# Local environments, credentials, editor/agent state and caches.
+# Generated files and local configuration
 __pycache__/
 *.py[cod]
 .venv/
 .env
 .env.*
 *.local.*
-participant-status*
+*.zip
 .DS_Store
 Thumbs.db
 /.vscode/
 /.idea/
 /.agents/
 /.codex/
-/AGENTS.md
 /.pytest_cache/
 /.ruff_cache/
+/AGENTS.md
 
-# Internal plans, working notes and agent instructions remain local.
+# Local research, experiments and presentation assets
+/local/
 /prompts/
-/research/AGENTX-RULES-CHECK.md
+/research/
+/evaluation/
+/video-work/
+/submission/
+/participant-status*
 /docs/*
-!/docs/08-ARCHITECTURE-NOTE.md
-!/docs/14-FRONTIER-RESULTS.md
-!/docs/15-SUBMISSION-ABSTRACT.md
-!/docs/17-ADAPTIVE-RESULTS.md
-
-# Only evaluator-facing measurements are versioned. Full original manifests
-# remain local; clearly filtered public projections accompany shipped code.
+!/docs/ARCHITECTURE.md
+!/docs/ABSTRACT.md
 /evidence/*
-!/evidence/frontier-final/
-!/evidence/adaptive-final/
-!/evidence/default-run.jsonl
 !/evidence/default-run.txt
-/evidence/frontier-final/source-manifest.json
-
+!/evidence/default-run.jsonl
 /artifacts/*
 !/artifacts/benchmark-summary.json
-!/artifacts/ablation-summary.json
-!/artifacts/adaptive-ablation-summary.json
-!/artifacts/verification-public.json
-
-# Video/build scratch is delivered separately from source control.
-/video-work/
-/submission/*.mp4
-*.zip
+/tools/*
+!/tools/evaluate.py
+!/tools/replay.py
+/counterproof/*
+!/counterproof/__init__.py
+!/counterproof/negotiation.py
+!/counterproof/protocol.py
+!/counterproof/policy.py
+!/counterproof/opponent.py

@@ -1,0 +1,11 @@
+# CounterProof architecture
+
+I built CounterProof as the store-side seller for AgentX Challenge 2, *Selling to Machines*. The organizer loads `seller.py:Seller`. My Python 3.10+ implementation uses only the standard library and resets its state for every negotiation.
+
+**Transaction handling.** I separate message handling in `counterproof/protocol.py` from pricing in `counterproof/negotiation.py`. I check every offer and acceptance against stock, list price, maximum discount and category margin. My minimum whole-rupee quote is the ceiling of the greater of `cost / (1 - minimum margin)` and `list price × (1 - maximum discount)`. I bind an acceptance to the exact current structured bid. I quote a revised basket explicitly before it can be accepted.
+
+**Profit retention.** I accept a firm legal offer immediately. Otherwise, I can counter an executable bid at most twice when it leaves room below my preceding ask. I scale an initial rounded price increase by four and cap it at that ask. When two adjacent, unconditional bids repeat a feasible basket total with illegal line prices, I reuse my allocator to quote a legal distribution across the same units. I require a new buyer acceptance; I never silently repair an accepted bid.
+
+**Deadline pricing.** I forecast the next response from up to ten comparable observed bids. I suppress growth when bids stall and compare legal quotes using modeled acceptance support, profit and the organizer's rejection penalty. I reduce the chosen total by the larger of INR 2 per unit and 0.5% of basket list price, while preserving legal floors. I walk when modeled value is insufficient. My seller can quote on turn ten, so a buyer that rejects that final quote can still cause a deadlock.
+
+**Verification and cost.** I use `tools/replay.py` to check receipt chains, exact agreement terms and terminal outcomes independently of the seller's policy helpers. On 1,050 matched public scenarios from five fresh seeds, I measured 7.369% more profit than the organizer baseline and a 6.327-point score gain. Zero deadlocks were observed across 1,530 public and custom scenarios; I do not claim guaranteed closure or hidden-set performance. On an existing computer, the demonstrated 210-negotiation run incurs INR 0 in external inference, API and hosting fees, excluding hardware, electricity and development time.

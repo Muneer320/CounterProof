@@ -1,5 +1,4 @@
-"""CounterProof: local seller strategy and transaction checks."""
+"""CounterProof: a local seller for AgentX Challenge 2."""
+from .negotiation import Seller
 
-from .seller import ReferenceSeller, Seller
-
-__all__ = ["Seller", "ReferenceSeller"]
+__all__ = ["Seller"]

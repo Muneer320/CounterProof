@@ -1,6 +1,4 @@
-"""Relative-path adapter for the unchanged organizer evaluator."""
+"""AgentX entry point: Seller(store, policy), start(id), respond(message)."""
+from counterproof.negotiation import Seller
 
-from counterproof.seller import ReferenceSeller
-from counterproof.probe_search import QuadProbeSeller as Seller
-
-__all__ = ["Seller", "ReferenceSeller"]
+__all__ = ["Seller"]
