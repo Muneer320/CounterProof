@@ -1,5 +1,6 @@
 **
 !app.py
+!manual.py
 !seller.py
 !counterproof/
 !counterproof/*.py

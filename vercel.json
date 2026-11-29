@@ -8,7 +8,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 10,
-      "includeFiles": "{app.py,seller.py,counterproof/**,vendor/official/**,tools/replay.py,artifacts/benchmark-summary.json,web/**}"
+      "includeFiles": "{app.py,manual.py,seller.py,counterproof/**,vendor/official/**,tools/replay.py,artifacts/benchmark-summary.json,web/**}"
     }
   },
   "rewrites": [
@@ -23,6 +23,14 @@
     {
       "source": "/api/run",
       "destination": "/api/index?endpoint=run"
+    },
+    {
+      "source": "/api/catalog",
+      "destination": "/api/index?endpoint=catalog"
+    },
+    {
+      "source": "/api/turn",
+      "destination": "/api/index?endpoint=turn"
     }
   ],
   "headers": [

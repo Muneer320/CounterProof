@@ -16,7 +16,7 @@ class handler(Handler):
             return False
         # Vercel passes the rewritten path; I restore the shared API route.
         endpoint = parse_qs(urlsplit(self.path).query).get("endpoint", [""])[0]
-        if endpoint in ("health", "evidence", "run"):
+        if endpoint in ("health", "evidence", "catalog", "run", "turn"):
             self.path = "/api/" + endpoint
         return True
 

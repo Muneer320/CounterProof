@@ -18,6 +18,7 @@ import evaluate
 import example_seller
 from seller import Seller
 from tools.replay import finalize_trace, verify_trace
+from manual import catalog, explain_result, run_manual
 
 
 class TextBuyer:
@@ -121,6 +122,7 @@ def run_demo(preset="normal", text=""):
             "result": result, "trace": trace, "verification": verification,
             "comparison": {"counterproof": scored, "baseline": baseline_scored,
                            "basket_match": financial["basket_match"]},
+            "explanations": explain_result(result, seller.receipts, store),
             "limitations": "One scripted demonstration; not hidden-set or live-LLM evidence. Receipts check specified invariants, not authenticity or optimality."}
 
 
@@ -154,6 +156,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send({"error": "Local host required"}, 403)
         if self.path == "/api/health":
             return self._send({"status": "ok", "mode": self.server_mode, "backend": "deterministic", "paid_services": False})
+        if self.path == "/api/catalog":
+            return self._send(catalog())
         if self.path == "/api/evidence":
             summary = ROOT / "artifacts" / "benchmark-summary.json"
             if not summary.exists():
@@ -175,7 +179,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send({"error": "Local host required"}, 403)
         if not self._valid_origin():
             return self._send({"error": "Cross-origin requests are not permitted"}, 403)
-        if self.path != "/api/run":
+        if self.path not in ("/api/run", "/api/turn"):
             return self._send({"error": "Not found"}, 404)
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip() != "application/json":
             return self._send({"error": "application/json required"}, 415)
@@ -184,12 +188,17 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 65536:
                 raise ValueError("Request body must be between 1 and 65536 bytes")
             body = json.loads(self.rfile.read(length))
-            if not isinstance(body, dict) or set(body) - {"preset", "text"}:
-                raise ValueError("Expected only preset and optional text")
-            result = run_demo(body.get("preset", "normal"), body.get("text", ""))
+            if self.path == "/api/turn":
+                if not isinstance(body, dict) or set(body) != {"history"}:
+                    raise ValueError("Expected only a history array")
+                result = run_manual(body["history"])
+            else:
+                if not isinstance(body, dict) or set(body) - {"preset", "text"}:
+                    raise ValueError("Expected only preset and optional text")
+                result = run_demo(body.get("preset", "normal"), body.get("text", ""))
             result["backend"] = f"deterministic {self.server_mode}"
             return self._send(result)
-        except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        except (ValueError, TypeError, RecursionError) as exc:
             return self._send({"error": str(exc)}, 400)
         except Exception as exc:
             return self._send({"error": f"Local run failed: {type(exc).__name__}"}, 500)
