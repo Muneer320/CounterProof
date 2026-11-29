@@ -6,13 +6,15 @@ I built CounterProof for **AgentX Challenge 2: Selling to Machines**. My seller 
 
 ## Run
 
-I show five scripted negotiations in the **[live demo](https://counterproof.muneer320.tech)**.
+I host the interactive demo at **[counterproof.muneer320.tech](https://counterproof.muneer320.tech)**.
 
 ```sh
 python app.py --port 8765
 ```
 
-Open http://127.0.0.1:8765 to try five scripted negotiations. I show the actual profit, baseline settlement and whether both sellers completed the same basket, alongside exact agreed terms and independent receipt checks. The store is fictional; no real orders occur.
+Open http://127.0.0.1:8765 to negotiate manually or try five scripted buyers. I show exact agreements, post-run profit and decision explanations, and independent receipt checks. Scripted scenarios compare both sellers; manual outcomes are standalone. The store is fictional; no real orders occur.
+
+I expose the same stateless buyer interface at GET /api/catalog and POST /api/turn. Send a bounded history of buyer messages; the server recreates seller turns. The demo includes a request example and supported actions. Basket reductions are supported during a negotiation; adding products or quantities requires a restart.
 
 For evaluation, load **`seller.py:Seller`**:
 
