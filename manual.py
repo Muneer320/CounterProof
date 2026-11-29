@@ -101,6 +101,7 @@ def explain_result(result, receipts, store):
         "reciprocal_profit_probe": ("Matched the pace of your offer", "The second price probe limited each increase to half the buyer's preceding per-unit increase, without undercutting the current bid or raising the preceding ask."),
         "accelerating_bid_hold": ("Held the quote", "Recent bid increases were accelerating below the legal floor, so the seller deferred a concession."),
         "deferred_concession_catchup": ("Released deferred concessions", "The seller applied earlier deferred concessions after progress stalled or urgency appeared."),
+        "stated_limit_bundle_quote": ("Quoted within the stated spending limit", "The current basket total reached an explicit spending ceiling. The seller reallocated prices within store policy and returned a new quote requiring acceptance."),
         "repeated_total_bundle_quote": ("Rebalanced the bundle", "Repeated totals supported a legal redistribution across the same basket. This was a new quote requiring acceptance."),
         "basket_counter": ("Quoted the revised basket", "The basket changed, so the seller quoted its new exact items and quantities instead of accepting implicitly."),
         "reference_counter": ("Quoted the requested basket", "The seller returned explicit prices for the displayed basket, constrained by store policy."),

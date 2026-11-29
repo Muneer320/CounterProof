@@ -298,5 +298,72 @@ class ReciprocalContracts(unittest.TestCase):
         self.assertIsNone(seller.receipts[-1]["accepted_items"])
 
 
+class SpendingLimitContracts(unittest.TestCase):
+    make = fixtures.SellerContracts.make
+    commercial = fixtures.SellerContracts.commercial
+    respond = fixtures.SellerContracts.respond
+
+    def test_exact_fractional_authorization_closes_but_a_higher_ceiling_keeps_probing(self):
+        bid = [fixtures.line(price=850.5)]
+        seller = self.make()
+        action = self.respond(seller, fixtures.msg(bid, text="My authorization ends at exactly INR 850.50 for this item."))
+        self.assertEqual(action["type"], "accept")
+        self.assertEqual(seller.receipts[-1]["accepted_items"], bid)
+        seller = self.make()
+        action = self.respond(seller, fixtures.msg(bid, text="My hard budget is 950, but my opening offer is 850.50."))
+        self.assertEqual(action["type"], "offer")
+        self.assertGreater(total(action["items"]), 850.5)
+
+    def test_a_ceiling_must_apply_to_the_whole_current_basket(self):
+        bid = [fixtures.line(qty=2, price=850)]
+        for text, expected in (
+            ("My hard budget is INR 1,700.00 for this whole basket.", "accept"),
+            ("My hard budget is 1700, per item.", "offer"),
+            ("I cannot exceed 1700, for A.", "offer"),
+            ("My hard budget is 1700 for this basket per item.", "offer"),
+            ("My hard budget is 1700 dollars.", "offer"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(self.respond(self.make(), fixtures.msg(bid, text=text))["type"], expected)
+
+    def test_negated_reported_and_conflicting_ceilings_do_not_end_bargaining(self):
+        for text in (
+            "I do not have a hard budget of 850.",
+            "If my hard budget is 850, I would say so.",
+            "My colleague said my hard budget is 850.",
+            "My hard budget is 850; my authorization ends at 900.",
+            "My hard budget is 850.50.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(self.respond(self.make(), fixtures.msg([fixtures.line(price=850)], text=text))["type"], "offer")
+
+    def test_a_reached_bundle_ceiling_requires_a_new_legal_quote(self):
+        seller = self.make()
+        self.respond(seller, fixtures.msg([fixtures.line(price=700), fixtures.line("B", price=700)]))
+        bid = [fixtures.line(price=750), fixtures.line("B", price=750)]
+        action = self.respond(seller, fixtures.msg(bid, 2, "My binding authorization is 1500 for the whole order."))
+        self.assertEqual(action["type"], "offer")
+        self.assertLessEqual(total(action["items"]), 1500)
+        self.assertEqual({i["sku"]: i["qty"] for i in action["items"]}, {"A": 1, "B": 1})
+        self.assertNotEqual(action["items"], bid)
+        self.assertIsNone(seller.receipts[-1]["accepted_items"])
+        self.assertEqual(seller.receipts[-1]["reason"], "stated_limit_bundle_quote")
+
+    def test_conditions_and_insufficient_totals_cannot_force_bundle_agreement(self):
+        for bid, text in (
+            ([fixtures.line(price=750), fixtures.line("B", price=750)],
+             "My hard budget is 1500. Only if you include an extended warranty."),
+            ([fixtures.line(price=650), fixtures.line("B", price=650)],
+             "My binding authorization is 1300 for this basket."),
+        ):
+            with self.subTest(text=text):
+                seller = self.make()
+                self.respond(seller, fixtures.msg([fixtures.line(price=700), fixtures.line("B", price=700)]))
+                action = self.respond(seller, fixtures.msg(bid, 2, text))
+                self.assertNotEqual(action["type"], "accept")
+                self.assertNotEqual(seller.receipts[-1]["reason"], "stated_limit_bundle_quote")
+
+
+
 if __name__ == "__main__":
     unittest.main()

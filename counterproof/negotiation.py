@@ -9,6 +9,12 @@ from .policy import decimal, is_number, validate_items
 from .protocol import ProtocolSeller, ACCEPT_TEXT, CHANGE_CUE, offer_text
 
 FIRM = re.compile(r"\b(?:final|firm|last\s+offer|take\s+it\s+or\s+leave\s+it|not\s+a\s+rupee\s+more|cannot\s+increase|can't\s+increase)\b", re.I)
+SPENDING_LIMIT = re.compile(
+    r"\b(?:(?:hard|fixed|binding|absolute)[ \t]+(?:budget|cap|ceiling|limit|authori[sz]ation)"
+    r"(?:[ \t]+(?:is|of|at))?|(?:budget|cap|ceiling|limit|authori[sz]ation)[ \t]+(?:ends?|stops?)[ \t]+at|"
+    r"(?:cannot|can't|will[ \t]+not|won't)[ \t]+(?:exceed|go[ \t]+(?:above|over)|(?:pay|spend)[ \t]+more(?:[ \t]+than)?))"
+    r"[ \t]*(?:exactly[ \t]+)?(?:INR[ \t]*|Rs\.?[ \t]*|₹[ \t]*)?"
+    r"(?P<amount>(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)(?![\w]|[.,]\d)", re.I)
 CONDITIONS = re.compile(r"\b(?:subject\s+to|provided(?:\s+that)?|on\s+condition|only\s+if|"
                         r"if\s+you\s+(?:include|provide|cover|throw)|free\s+(?:shipping|delivery)|"
                         r"(?:extended|lifetime)\s+warranty)\b", re.I)
@@ -101,9 +107,12 @@ class Seller(ProtocolSeller):
         current = {"turn": self.turn, "scope": dict(self.scope),
                    "total": sum(line["qty"] * decimal(line["unit_price"]) for line in message["items"])}
         self.plateau_previous = current
-        if (previous is None or previous["turn"] != self.turn - 1
-                or previous["scope"] != current["scope"]
-                or abs(current["total"] - previous["total"]) > sum(self.scope.values())):
+        same_scope = (previous is not None and previous["turn"] == self.turn - 1
+                      and previous["scope"] == current["scope"])
+        stated_limit = same_scope and (self._is_firm(message.get("text", ""))
+                                       or self._at_spending_limit(message, message["items"]))
+        repeated = same_scope and abs(current["total"] - previous["total"]) <= sum(self.scope.values())
+        if not (repeated or stated_limit):
             return action, reason, eligible, repair_emitted
         usable, offer = self._repair_offer(message["items"], self.scope)
         if not usable or offer is None:
@@ -114,10 +123,10 @@ class Seller(ProtocolSeller):
             return action, reason, eligible, repair_emitted
         self.prices = {line["sku"]: line["unit_price"] for line in offer}
         self.last_offer = deepcopy(offer)
-        self.forecast = {"reason": "repeated_total_bundle_quote", "observed_total": str(current["total"]),
+        reason = "stated_limit_bundle_quote" if stated_limit else "repeated_total_bundle_quote"
+        self.forecast = {"reason": reason, "observed_total": str(current["total"]),
                          "quoted_total": total, "quote_turn": self.turn}
-        return ({"type": "offer", "items": offer, "text": offer_text(offer)},
-                "repeated_total_bundle_quote", True, True)
+        return ({"type": "offer", "items": offer, "text": offer_text(offer)}, reason, True, True)
 
     def _is_firm(self, text):
         # Negated finality is not an instruction to stop bargaining. This is a
@@ -135,6 +144,30 @@ class Seller(ProtocolSeller):
             r"\b(?:immediate\s+decision|(?:only\s+)?one\s+(?:response|chance)|decide\s+now|"
             r"cannot\s+wait|can't\s+wait|no\s+(?:more|further)\s+(?:rounds|negotiation))\b", cleaned, re.I)) or immediate_purchase)
 
+    @staticmethod
+    def _at_spending_limit(message, items):
+        """Use only an explicit whole-basket ceiling reached by the current bid."""
+        text, amounts = message.get("text", ""), []
+        for match in SPENDING_LIMIT.finditer(text):
+            prefix = re.split(r"[.!?;\n]", text[max(0, match.start() - 96):match.start()])[-1]
+            if (re.search(r"\b(?:no|not|without|isn't|is\s+not)\s+(?:(?:a|my|any)\s+)?$", prefix, re.I)
+                    or re.search(r"\b(?:if|suppose|assuming|said|says|stated|quoted|reported|"
+                                 r"(?:do\s+not|don't|didn't)\s+(?:have|mean)|"
+                                 r"(?:not|never)\s+(?:saying|claiming)|per[- ](?:unit|item))\b", prefix, re.I)):
+                continue
+            # Read the rest of this clause: a comma must not hide "per item".
+            suffix = re.split(r"[.!?;\n]", text[match.end():], maxsplit=1)[0].strip(" ,\t")
+            suffix = re.sub(r"^(?:INR|rupees?|Rs)\b[ ,\t]*", "", suffix, flags=re.I)
+            basket = re.fullmatch(r"(?:in\s+total|total|all[- ]in|for\s+(?:(?:this|the|our|my)\s+)?"
+                                  r"(?:(?:entire|whole|full)\s+)?(?:basket|order|bundle|package))", suffix, re.I)
+            single = (sum(line["qty"] for line in items) == 1
+                      and re.fullmatch(r"(?:each|per\s+(?:item|unit)|for\s+this\s+\w+(?:[ -]\w+){0,3})", suffix, re.I))
+            if suffix and not basket and not single:
+                return False
+            amounts.append(decimal(match["amount"].replace(",", "")))
+        total = sum(decimal(line["unit_price"]) * line["qty"] for line in items)
+        return bool(amounts) and all(amount == total for amount in amounts)
+
     def _valid_bid_action(self, message, items):
         current = {line["sku"]: decimal(line["unit_price"]) for line in items}
         prior = self.last_clean_bid
@@ -146,8 +179,8 @@ class Seller(ProtocolSeller):
                            and prior["turn"] == self.turn - 1 and prior["scope"] == self.scope
                            and all(current[s] >= prior["prices"][s] for s in self.scope)
                            and any(current[s] > prior["prices"][s] for s in self.scope))
-        if (not self._is_firm(message.get("text", ""))
-                and (clean_early or rising_followup)
+        urgent = self._is_firm(message.get("text", "")) or self._at_spending_limit(message, items)
+        if (not urgent and (clean_early or rising_followup)
                 and all(current[s] < self.prices[s] for s in self.scope)):
             gap_share = Decimal("0.25") if self.probes == 0 else Decimal("0.125")
             list_share = Decimal("0.02") if self.probes == 0 else Decimal("0.01")
