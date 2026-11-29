@@ -127,6 +127,59 @@ document
     button.addEventListener("click", () => showView(button.dataset.view)),
   );
 
+document.querySelectorAll("[data-open-view]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const name = button.dataset.openView;
+    showView(name);
+    const heading = {
+      manual: "manual-heading",
+      scenarios: "run-title",
+      evidence: "evidence-heading",
+    }[name];
+    $(heading).focus({ preventScroll: false });
+  });
+});
+
+function renderBenchmarkHighlights(summary) {
+  const baseline = summary.variants.A,
+    current = summary.variants.C;
+  const delta = current.profit_total - baseline.profit_total;
+  const gain = (100 * delta) / baseline.profit_total;
+  $("benchmark-title").textContent =
+    `${gain >= 0 ? "+" : ""}${gain.toFixed(2)}% store profit`;
+  $("benchmark-context").textContent =
+    `${money(Math.abs(delta))} ${delta >= 0 ? "more" : "less"} than baseline · ${summary.n.toLocaleString()} negotiations per seller.`;
+  const metrics = [
+    [
+      "Store profit",
+      money(current.profit_total),
+      `Baseline ${money(baseline.profit_total)}`,
+    ],
+    [
+      "Organizer score",
+      current.metrics.score.toFixed(2),
+      `Baseline ${baseline.metrics.score.toFixed(2)} / 100`,
+    ],
+    [
+      "Completed deals",
+      current.metrics.deals.toLocaleString(),
+      `${baseline.metrics.deals.toLocaleString()} baseline · ${current.metrics.deals - baseline.metrics.deals} additional orders`,
+    ],
+    [
+      "Deadlocks",
+      String(current.metrics.deadlocks),
+      `${baseline.metrics.deadlocks} in the baseline`,
+    ],
+  ];
+  $("benchmark-metrics").replaceChildren();
+  metrics.forEach(([label, value, detail]) => {
+    const metric = el("div");
+    metric.append(el("span", label), el("strong", value), el("small", detail));
+    $("benchmark-metrics").append(metric);
+  });
+  $("benchmark-metrics").setAttribute("aria-busy", "false");
+}
+
 function updateDraftTotal() {
   $("draft-total").textContent = money(total(draft));
 }
@@ -506,12 +559,15 @@ async function loadEvidence() {
     $("evidence").replaceChildren();
     if (!data.available) {
       $("evidence").append(el("p", data.message));
+      $("benchmark-context").textContent = data.message;
+      $("benchmark-metrics").setAttribute("aria-busy", "false");
       return;
     }
     const summary = data.summary,
       wrap = el("div", undefined, "table-wrap"),
       table = el("table"),
       head = el("tr");
+    renderBenchmarkHighlights(summary);
     $("evidence").append(
       el(
         "p",
@@ -564,6 +620,9 @@ async function loadEvidence() {
   } catch (_) {
     $("evidence").textContent =
       "Saved evidence could not be loaded. You can still run negotiations.";
+    $("benchmark-context").textContent =
+      "Recorded figures are unavailable. You can still run the live examples.";
+    $("benchmark-metrics").setAttribute("aria-busy", "false");
   }
 }
 async function initialize() {

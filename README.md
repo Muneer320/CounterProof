@@ -76,4 +76,4 @@ I include a short [architecture note](docs/ARCHITECTURE.md) and [abstract](docs/
 
 I developed CounterProof with AI assistance and retain the [Techfest / AgentX starter kit](vendor/official/README.md) unchanged.
 
-Muneer Alam · [AgentX competition](https://techfest.org/competitions/agentx)
+[Muneer Alam](https://muneer320.tech) · [AgentX competition](https://techfest.org/competitions/agentx)

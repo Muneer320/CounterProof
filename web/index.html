@@ -32,12 +32,33 @@
           Fictional store · No real purchases · No external AI calls
         </p>
       </div>
+      <section class="benchmark-hero" aria-labelledby="benchmark-title">
+        <div class="benchmark-heading">
+          <div>
+            <p class="label">Recorded public benchmark</p>
+            <h1 id="benchmark-title">Measured results</h1>
+            <p id="benchmark-context">Loading the recorded comparison…</p>
+          </div>
+          <button type="button" class="quiet" data-open-view="evidence">
+            See full comparison →
+          </button>
+        </div>
+        <div
+          class="benchmark-metrics"
+          id="benchmark-metrics"
+          aria-busy="true"
+        ></div>
+        <p class="hint">
+          Public scripted buyers, not hidden LLM-buyer results. These recorded
+          figures are separate from the live examples below.
+        </p>
+      </section>
       <nav class="mode-nav" aria-label="Demo views">
-        <button type="button" data-view="manual" aria-pressed="true">
-          Negotiate yourself
-        </button>
-        <button type="button" data-view="scenarios" aria-pressed="false">
+        <button type="button" data-view="scenarios" aria-pressed="true">
           Watch a scenario
+        </button>
+        <button type="button" data-view="manual" aria-pressed="false">
+          Negotiate yourself
         </button>
         <button type="button" data-view="evidence" aria-pressed="false">
           Results &amp; API
@@ -45,10 +66,12 @@
       </nav>
 
       <div id="workspace">
-        <section id="view-manual" aria-labelledby="manual-heading">
+        <section id="view-manual" aria-labelledby="manual-heading" hidden>
           <div class="section-heading">
             <div>
-              <h1 id="manual-heading" tabindex="-1">Make your first offer</h1>
+              <h2 id="manual-heading" class="view-title" tabindex="-1">
+                Make your first offer
+              </h2>
               <p id="manual-next">
                 Choose a basket and enter your price. CounterProof will respond.
               </p>
@@ -224,10 +247,12 @@
           </section>
         </section>
 
-        <section id="view-scenarios" aria-labelledby="run-title" hidden>
+        <section id="view-scenarios" aria-labelledby="run-title">
           <div class="section-heading">
             <div>
-              <h1 id="run-title">Watch a scripted negotiation</h1>
+              <h2 id="run-title" class="view-title" tabindex="-1">
+                Watch a scripted negotiation
+              </h2>
               <p>
                 Run both sellers from the same scenario and seed, then compare
                 what they actually agreed.
@@ -269,6 +294,12 @@
               </details>
             </form>
           </section>
+          <div class="scenario-invite">
+            <p>Want to try yourself?</p>
+            <button type="button" class="secondary" data-open-view="manual">
+              Negotiate yourself →
+            </button>
+          </div>
           <p id="error" class="error" role="alert" hidden></p>
           <p
             class="sr-only"
@@ -356,7 +387,9 @@
         <section id="view-evidence" aria-labelledby="evidence-heading" hidden>
           <div class="section-heading">
             <div>
-              <h1 id="evidence-heading">Results &amp; the buyer API</h1>
+              <h2 id="evidence-heading" class="view-title" tabindex="-1">
+                Results &amp; the buyer API
+              </h2>
               <p>
                 Recorded benchmark evidence is separate from the negotiations
                 you run here.
@@ -426,7 +459,12 @@ curl https://counterproof.muneer320.tech/api/turn \
         </section>
       </div>
       <footer>
-        <span>CounterProof · Muneer Alam · AgentX Challenge 2</span
+        <span
+          >CounterProof ·
+          <a href="https://muneer320.tech" target="_blank" rel="noopener"
+            >Muneer Alam</a
+          >
+          · AgentX Challenge 2</span
         ><a
           href="https://github.com/Muneer320/CounterProof"
           target="_blank"
