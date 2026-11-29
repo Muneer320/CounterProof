@@ -1,7 +1,6 @@
-"""Small original concession-model ensemble, inspired by bibliography AAB2013.
+"""Forecast buyer bids with a small ensemble of concession curves.
 
-Its weights are modeling assumptions, not calibrated acceptance probabilities.
-No private buyer attributes, dataset records, external model or dependencies.
+Model weights are heuristic, not calibrated acceptance probabilities.
 """
 import math
 

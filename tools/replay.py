@@ -3,7 +3,6 @@
 This module deliberately does not import the seller's policy or receipt helpers.
 Hashes identify a supplied snapshot; they are not signatures or proof of authenticity.
 """
-from __future__ import annotations
 
 import argparse
 import copy

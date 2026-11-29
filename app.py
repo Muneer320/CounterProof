@@ -1,5 +1,4 @@
 """Local operator demo. Run: python app.py --port 8765 (no external services)."""
-from __future__ import annotations
 
 import argparse
 import copy
@@ -38,8 +37,8 @@ class TextBuyer:
 
 class BundleBudgetBuyer:
     """Explicit synthetic fixture: a total budget, with an illegal per-line bid."""
-    def __init__(self, scenario, store):
-        self.scenario, self.store = scenario, store
+    def __init__(self, scenario):
+        self.scenario = scenario
 
     def open(self):
         return {"type": "request", "items": copy.deepcopy(self.scenario["bid"]),
@@ -57,7 +56,7 @@ class BundleBudgetBuyer:
                 "text": "Please keep the full basket within my total budget."}
 
 
-def _scenario(preset, store, policy):
+def _scenario(preset, store):
     if preset == "bundle":
         items = [{"sku": "S001", "qty": 1}, {"sku": "S005", "qty": 1}]
         bid = [{"sku": "S001", "qty": 1, "unit_price": 1600},
@@ -81,7 +80,7 @@ def _scenario(preset, store, policy):
 
 def _buyer(scenario, store, text):
     if scenario["buyer"] == "synthetic_total_budget":
-        delegate = BundleBudgetBuyer(scenario, store)
+        delegate = BundleBudgetBuyer(scenario)
     else:
         delegate = scenario["buyer_class"](scenario, store, random.Random(scenario["seed"]))
     return TextBuyer(delegate, text)
@@ -103,7 +102,7 @@ def run_demo(preset="normal", text=""):
     if not isinstance(text, str) or len(text.encode("utf-8")) > 12_000:
         raise ValueError("Text probe must be at most 12 KB")
     store, policy = harness.load_store(), harness.load_policy()
-    scenario = _scenario(preset, store, policy)
+    scenario = _scenario(preset, store)
     seller = Seller(store, policy)
     started = time.perf_counter()
     result = harness.run_negotiation(seller, _buyer(scenario, store, text), store, policy, scenario["id"])

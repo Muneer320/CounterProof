@@ -327,7 +327,7 @@ class ProtocolSeller:
             action, reason = self._valid_bid_action(message, items)
             return action, reason, False, False
         target_scope = proposed if changed else self.scope
-        eligible, repaired = (self._repair_offer(items, target_scope)
+        eligible, _ = (self._repair_offer(items, target_scope)
                               if kind in {"request", "counter"} and proposed is not None
                               else (False, None))
         if self.turn >= self.policy["max_rounds"]:
