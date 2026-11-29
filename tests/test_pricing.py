@@ -226,5 +226,77 @@ class ProgressContracts(unittest.TestCase):
                 self.assertEqual(choice["price"], 950)
 
 
+class ReciprocalContracts(unittest.TestCase):
+    make = fixtures.SellerContracts.make
+    commercial = fixtures.SellerContracts.commercial
+    respond = fixtures.SellerContracts.respond
+
+    def test_second_probe_closes_a_short_purchasing_window_and_gives_back_patient_price(self):
+        from app import harness
+        from tools.replay import finalize_trace, verify_trace
+
+        class Buyer:
+            def __init__(self, wallet):
+                self.wallet = wallet
+
+            def open(self):
+                return fixtures.msg([fixtures.line(price=800)])
+
+            def respond(self, offer):
+                if offer["type"] == "offer" and total(offer["items"]) <= self.wallet:
+                    return {"type": "accept", "text": "I accept these exact terms."}
+                if offer["round"] >= 2:
+                    return {"type": "walk_away", "text": "My purchasing window has closed."}
+                return fixtures.msg([fixtures.line(price=810)], 2)
+
+        # Both buyers close at815. The patient buyer could have paid the old842 quote.
+        for wallet in (820, 842):
+            with self.subTest(wallet=wallet):
+                seller = self.make()
+                result = harness.run_negotiation(seller, Buyer(wallet), fixtures.STORE, fixtures.POLICY)
+                self.assertEqual(result["deal"], [fixtures.line(price=815)])
+                self.assertEqual(total(result["deal"]) - 600, 215)
+                self.assertEqual(result["violations"], [])
+                self.assertEqual(seller.receipts[-1]["reason"], "reciprocal_profit_probe")
+                check = verify_trace(finalize_trace(result, seller.receipts, fixtures.STORE, fixtures.POLICY),
+                                     fixtures.STORE, fixtures.POLICY)
+                self.assertEqual(check["status"], "passed")
+
+    def test_fractional_unchanged_line_and_rising_line_preserve_the_exact_bid(self):
+        seller = self.make()
+        first = self.respond(seller, fixtures.msg([fixtures.line(price=800.5), fixtures.line("B", price=650.5)]))
+        bid = fixtures.msg([fixtures.line(price=810.5), fixtures.line("B", price=650.5)], 2)
+        offer = self.respond(seller, bid)
+        self.assertEqual(offer["items"], [fixtures.line(price=815), fixtures.line("B", price=650.5)])
+        for actual, current, prior in zip(offer["items"], bid["items"], first["items"]):
+            self.assertGreaterEqual(actual["unit_price"], current["unit_price"])
+            self.assertLessEqual(actual["unit_price"], prior["unit_price"])
+        self.assertEqual(seller.receipts[-1]["reason"], "reciprocal_profit_probe")
+        self.assertIsNone(seller.receipts[-1]["accepted_items"])
+
+    def test_tiny_fractional_increase_accepts_current_terms_when_no_increment_survives(self):
+        seller = self.make()
+        self.respond(seller, fixtures.msg([fixtures.line(price=800.25)]))
+        current = fixtures.msg([fixtures.line(price=800.5)], 2)
+        self.assertEqual(self.respond(seller, current)["type"], "accept")
+        self.assertEqual(seller.receipts[-1]["accepted_items"], current["items"])
+        self.assertEqual(seller.probes, 1)
+
+    def test_firm_bid_and_revised_scope_do_not_reuse_the_reciprocal_probe(self):
+        seller = self.make()
+        self.respond(seller, fixtures.msg([fixtures.line(price=800)]))
+        current = fixtures.msg([fixtures.line(price=810)], 2, "This is my firm final offer.")
+        self.assertEqual(self.respond(seller, current)["type"], "accept")
+        self.assertEqual(seller.receipts[-1]["accepted_items"], current["items"])
+
+        seller = self.make()
+        self.respond(seller, fixtures.msg([fixtures.line(qty=2, price=800), fixtures.line("B", price=650)]))
+        revised = self.respond(seller, fixtures.msg([fixtures.line(price=810)], 2, "Use this revised basket instead."))
+        self.assertEqual(revised["type"], "offer")
+        self.assertEqual(seller.scope, {"A": 1})
+        self.assertNotEqual(seller.receipts[-1]["reason"], "reciprocal_profit_probe")
+        self.assertIsNone(seller.receipts[-1]["accepted_items"])
+
+
 if __name__ == "__main__":
     unittest.main()

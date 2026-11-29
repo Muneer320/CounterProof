@@ -18,7 +18,7 @@ import evaluate
 import example_seller
 from seller import Seller
 from tools.replay import finalize_trace, verify_trace
-from manual import catalog, explain_result, run_manual
+from manual import MAX_BODY_BYTES, catalog, explain_result, run_manual
 
 
 class TextBuyer:
@@ -175,6 +175,14 @@ class Handler(BaseHTTPRequestHandler):
         return self._send({"error": "Not found"}, 404)
 
     def do_POST(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= MAX_BODY_BYTES:
+                raise ValueError("Request body must be between 1 and 65536 bytes")
+            # Consume bounded bodies before a header rejection so Windows can deliver the response.
+            raw = self.rfile.read(length)
+        except ValueError as exc:
+            return self._send({"error": str(exc)}, 400)
         if not self._valid_host():
             return self._send({"error": "Local host required"}, 403)
         if not self._valid_origin():
@@ -184,10 +192,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip() != "application/json":
             return self._send({"error": "application/json required"}, 415)
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 65536:
-                raise ValueError("Request body must be between 1 and 65536 bytes")
-            body = json.loads(self.rfile.read(length))
+            body = json.loads(raw)
             if self.path == "/api/turn":
                 if not isinstance(body, dict) or set(body) != {"history"}:
                     raise ValueError("Expected only a history array")

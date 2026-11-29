@@ -160,12 +160,22 @@ class Seller(ProtocolSeller):
                 base_prices = prices
                 prices = {s: min(self.prices[s], math.floor(current[s] + self.probe_multiplier *
                           (base_prices[s] - current[s]))) for s in self.scope}
+                reciprocal = self.probes == 1
+                if reciprocal:
+                    # Keep the second requested concession proportional to the buyer's last move.
+                    caps = {s: math.floor(current[s] + (current[s] - prior["prices"][s]) / 2)
+                            for s in self.scope}
+                    prices = {line["sku"]: max(line["unit_price"], min(prices[line["sku"]], caps[line["sku"]]))
+                              for line in items}
+                    if not any(decimal(prices[s]) > current[s] for s in self.scope):
+                        return {"type": "accept", "text": ACCEPT_TEXT}, "valid_current_bid"
                 increased = any(prices[s] > base_prices[s] for s in self.scope)
                 self.probes += 1
                 self.prices = prices
                 offer = [{"sku": s, "qty": q, "unit_price": prices[s]} for s, q in self.scope.items()]
                 self.last_offer = deepcopy(offer)
-                return {"type": "offer", "items": offer, "text": offer_text(offer)}, "larger_bounded_profit_probe" if increased else "bounded_profit_probe"
+                reason = "reciprocal_profit_probe" if reciprocal else "larger_bounded_profit_probe" if increased else "bounded_profit_probe"
+                return {"type": "offer", "items": offer, "text": offer_text(offer)}, reason
         offer = self._supported_final_counter(message, items)
         if offer is not None:
             return {"type": "offer", "items": offer, "text": offer_text(offer)}, "supported_final_counter"
