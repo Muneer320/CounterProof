@@ -262,6 +262,35 @@ class ForecastContracts(unittest.TestCase):
             self.assertLessEqual(prediction["total"], listed)
         return result
 
+    def reserve_quote(self, values, weak=False, stale=False):
+        seller = Seller(STORE, POLICY)
+        seller.scope = seller.original_scope = {"A": 1}
+        seller.prices, seller.turn = {"A": 1000}, 10
+        stop = 9 if stale else 10
+        seller.observations = points(values, stop - len(values) + 1)
+        if weak:
+            seller.observations[0]["weak"] = True
+        seller.bid_history = seller.observations[-2:]
+        belief = {"reason": "test_band", "latest_turn": stop, "latest_total": values[-1], "predictions": [
+            {"model": "band", "total": 960, "uncertainty": 5, "weight": 1.0}]}
+        return seller._choose_final(belief)
+
+    def test_coarse_bid_spacing_keeps_cushion_despite_a_shared_price_offset(self):
+        reserves = [self.reserve_quote(values)[1]["requested_reserve"]
+                    for values in ([900, 920, 940], [899, 919, 939])]
+        self.assertEqual(reserves, [5, 5])
+        offer, details = self.reserve_quote([901, 910, 932])
+        self.assertEqual(details["requested_reserve"], 1.25)
+        self.assertGreaterEqual(offer[0]["unit_price"], 800)
+        self.assertLessEqual(offer[0]["unit_price"], 1000)
+
+    def test_unreliable_bid_history_keeps_the_full_forecast_cushion(self):
+        for values, options in (([899, 919, 939], {"weak": True}),
+                                ([919, 939], {}), ([899, 919, 939], {"stale": True}),
+                                ([899.5, 919.5, 939.5], {}), ([900, 900, 900], {})):
+            with self.subTest(values=values, options=options):
+                self.assertEqual(self.reserve_quote(values, **options)[1]["requested_reserve"], 5)
+
     def test_no_history_and_sparse_history_have_explicit_fallback(self):
         self.assertEqual(self.checked([], 10)["predictions"], [])
         self.assertEqual(self.checked(points([500]), 2)["predictions"], [])

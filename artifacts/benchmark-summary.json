@@ -1,5 +1,5 @@
 {
-  "source_version": "submission-round1-v9",
+  "source_version": "submission-round1-v10",
   "buyer_set": "public scripted reproduction panel (five seeds)",
   "seed": "6203, 7309, 8713, 9049, 9923",
   "n": 1050,
@@ -27,15 +27,15 @@
     },
     "C": {
       "label": "CounterProof",
-      "profit_total": 1163907,
+      "profit_total": 1166942,
       "metrics": {
         "n": 1050,
         "deals": 762,
         "deal_rate": 0.7257142857142858,
         "feasible": 762,
         "feasible_deal_rate": 1.0,
-        "margin_kept": 0.716293440818334,
-        "value": 0.5198243827653053,
+        "margin_kept": 0.7177560907893242,
+        "value": 0.5208858487442525,
         "policy": 0,
         "truth": 0,
         "kinds": {},
@@ -43,7 +43,7 @@
         "seller_walked": 271,
         "buyer_walked": 17,
         "rounds": 6.947619047619048,
-        "score": 51.98243827653053
+        "score": 52.088584874425244
       }
     }
   }

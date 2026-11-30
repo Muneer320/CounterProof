@@ -402,6 +402,15 @@ class Seller(ProtocolSeller):
         old_price = sum(line["qty"] * line["unit_price"] for line in offer)
         reserve = max(Decimal(2) * sum(self.scope.values()),
                       Decimal("0.005") * decimal(maximum))
+        # The observed bid grid is an estimate, not an acceptance guarantee.
+        totals = [point["total"] for point in self.observations]
+        moves = [abs(b - a) for a, b in zip(totals, totals[1:])]
+        if (len(totals) >= 3 and any(moves) and self.observations[-1]["turn"] == self.turn
+                and not any(point.get("weak") for point in self.observations)
+                and all(total == int(total) for total in totals)):
+            resolution = Decimal(math.gcd(*(int(move) for move in moves))) / 2
+            reserve = min(reserve, max(Decimal(sum(self.scope.values())),
+                                       Decimal("0.00125") * decimal(maximum), resolution))
         budget = max(decimal(minimum), decimal(old_price) - reserve)
         shaded = self._allocate_budget(self.scope, budget)
         if shaded is None:
