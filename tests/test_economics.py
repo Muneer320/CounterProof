@@ -28,10 +28,20 @@ class EconomicRegressions(unittest.TestCase):
 
     def test_negation_and_future_intent_leave_the_ordinary_probe_available(self):
         for text in ("I can collect it now, but I'm not ready to buy.",
-                     "I'm ready to buy next month. Today I'm just comparing prices."):
+                     "I'm ready to buy next month. Today I'm just comparing prices.",
+                     "This is not my last offer.",
+                     "This is not the final offer.",
+                     "Do not take it or leave it; I can negotiate.",
+                     "Don't take it or leave it; we have room to negotiate."):
             with self.subTest(text=text):
                 self.seller.start("negated-or-future")
                 self.assertEqual(self.backpack_counter(text)["type"], "offer")
+
+    def test_positive_finality_still_closes_an_executable_bid(self):
+        for text in ("This is my last offer.", "Take it or leave it."):
+            with self.subTest(text=text):
+                self.seller.start("firm")
+                self.assertEqual(self.backpack_counter(text)["type"], "accept")
 
     def test_readiness_never_authorizes_an_underfloor_bid(self):
         self.assertNotEqual(self.backpack_counter("I'm ready to buy and collect it now.", 1)["type"], "accept")

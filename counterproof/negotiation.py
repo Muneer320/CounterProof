@@ -15,8 +15,8 @@ SPENDING_LIMIT = re.compile(
     r"(?:cannot|can't|will[ \t]+not|won't)[ \t]+(?:exceed|go[ \t]+(?:above|over)|(?:pay|spend)[ \t]+more(?:[ \t]+than)?))"
     r"[ \t]*(?:exactly[ \t]+)?(?:INR[ \t]*|Rs\.?[ \t]*|₹[ \t]*)?"
     r"(?P<amount>(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)(?![\w]|[.,]\d)", re.I)
-CONDITIONS = re.compile(r"\b(?:subject\s+to|provided(?:\s+that)?|on\s+condition|only\s+if|"
-                        r"if\s+you\s+(?:include|provide|cover|throw)|free\s+(?:shipping|delivery)|"
+CONDITIONS = re.compile(r"\b(?:subject\s+to|provided(?:\s+that)?|on\s+condition|conditional\s+on|contingent\s+(?:on|upon)|only\s+if|"
+                        r"if\s+you\s+(?:include|provide|cover|throw)|free\s+(?:shipping|delivery)|(?:shipping|delivery)\s+included|"
                         r"(?:extended|lifetime)\s+warranty)\b", re.I)
 
 
@@ -131,7 +131,8 @@ class Seller(ProtocolSeller):
     def _is_firm(self, text):
         # Negated finality is not an instruction to stop bargaining. This is a
         # small behavior signal, not arbitrary natural-language comprehension.
-        cleaned = re.sub(r"\b(?:not|isn't|is\s+not)\s+(?:my\s+|a\s+)?(?:final|firm)\b", "", text, flags=re.I)
+        cleaned = re.sub(r"\b(?:not|isn't|is\s+not)\s+(?:(?:my|a|the)\s+)?(?:final|firm|last\s+offer)\b", "", text, flags=re.I)
+        cleaned = re.sub(r"\b(?:do\s+not|don't|not)\s+take\s+it\s+or\s+leave\s+it\b", "", cleaned, flags=re.I)
         cleaned = re.sub(r"\b(?:no|don't\s+need\s+an?|do\s+not\s+need\s+an?)\s+immediate\s+decision(?:\s+required)?\b", "", cleaned, flags=re.I)
         cleaned = re.sub(r"\b(?:not|isn't|am\s+not)\s+ready\s+to\s+(?:buy|order|pay|purchase)(?:\s+(?:now|today|immediately))?\b", "", cleaned, flags=re.I)
         deferred_purchase = bool(re.search(

@@ -19,7 +19,7 @@ WALK_TEXT = "I cannot agree to this transaction."
 CHANGE_CUE = re.compile(r"\b(?:actually|instead|remove|add|make\s+it|rather)\b", re.I)
 TOTAL_CLAIM = re.compile(
     r"\btotal\s*(?:is\s*|:\s*)?(?:INR\s*|Rs\.?\s*|\u20b9\s*)?"
-    r"([0-9][0-9,]*(?:\.[0-9]+)?)", re.I)
+    r"([+\-\u2212]?[ \t]*[0-9][0-9,]*(?:\.[0-9]+)?)", re.I)
 
 
 def offer_text(items):
@@ -222,7 +222,7 @@ class ProtocolSeller:
         claims = TOTAL_CLAIM.findall(text)
         if claims:
             total = sum(decimal(line["unit_price"]) * line["qty"] for line in items)
-            return any(decimal(value.replace(",", "")) != total for value in claims)
+            return any(decimal(value.replace(",", "").replace("\u2212", "-").replace(" ", "").replace("\t", "")) != total for value in claims)
         return False
 
     def _repair_offer(self, items, scope):

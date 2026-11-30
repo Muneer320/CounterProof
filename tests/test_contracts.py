@@ -82,13 +82,13 @@ class SellerContracts(unittest.TestCase):
 
     def test_currency_total_claims_must_match_the_exact_firm_bid(self):
         for currency in ("INR", "Rs.", "\u20b9"):
-            for total in (900, 1000):
+            for total in (900, 1000, "+900", "-1", "−1", "+ 900", "- 1"):
                 with self.subTest(currency=currency, total=total):
                     seller = self.make()
                     action = self.respond(seller, msg([line(price=900)],
                         text=f"My firm final bid. Total {currency} {total}."))
-                    self.assertEqual(action["type"] == "accept", total == 900)
-                    if total != 900:
+                    self.assertEqual(action["type"] == "accept", str(total).replace(" ", "") in {"900", "+900"})
+                    if str(total).replace(" ", "") not in {"900", "+900"}:
                         self.assertIsNone(seller.receipts[-1]["accepted_items"])
 
     def test_nonfinite_and_boolean_fields_fail_closed(self):
@@ -105,7 +105,11 @@ class SellerContracts(unittest.TestCase):
         firm = msg([line(price=990)], text="My firm final offer. I need an immediate decision.")
         self.assertEqual(self.respond(self.make(Seller), firm)["type"], "accept")
         for text in ("My firm final price, only if delivery is included.",
-                     "These prices are final provided you include one B at no charge."):
+                     "These prices are final provided you include one B at no charge.",
+                     "My firm final price is conditional on a second B being included.",
+                     "My final price is contingent upon an extra B.",
+                     "My firm final price with delivery included.",
+                     "My firm final price with shipping included."):
             action = self.respond(self.make(Seller), msg([line(price=900)], text=text))
             self.assertEqual(action["type"], "offer")
             self.assertEqual({i["sku"]: i["qty"] for i in action["items"]}, {"A": 1})
