@@ -48,8 +48,6 @@ python tools/evaluate.py --seed 6203 --n 210
 python -m unittest discover -s tests -v
 ```
 
-My submitted video records the earlier `submission-round1-v5` snapshot; the results above describe current code.
-
 ## Design and limits
 
 I separate [transaction handling](counterproof/protocol.py), [pricing](counterproof/negotiation.py), [policy checks](counterproof/policy.py) and [bid forecasting](counterproof/opponent.py). I accept only an exact current legal bid. Revised baskets and reallocated prices require explicit agreement. I recover unambiguous noisy bids through fresh quotes without an extra price concession. I use at most two ordinary price probes, limit the second to the buyer's preceding progress, and reallocate feasible bundle budgets within policy. An explicit spending ceiling stops probing only when the current basket bid reaches it.
