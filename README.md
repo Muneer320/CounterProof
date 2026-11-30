@@ -40,7 +40,7 @@ I compare both sellers on the same public seeds: `6203, 7309, 8713, 9049, 9923`.
 
 I retained every baseline sale and closed six additional orders. Manipulator profit rose from INR 314,033 to **INR 344,609** on the same 350 cases. These are scripted public results; hidden LLM-buyer performance remains unknown.
 
-My required seed-0 output contains **210 negotiations, 162 deals, INR 221,907 profit and score 55.276**: [console output](evidence/default-run.txt) and [transcripts](evidence/default-run.jsonl). My separate 1,470-case development panel scored **53.903**. Seed 0 and the development panel informed development; these scores describe different scenario sets.
+My required seed-0 output contains **210 negotiations, 162 deals, INR 221,907 profit and score 55.276**: [console output](evidence/default-run.txt) and [transcripts](evidence/default-run.jsonl). My separate 1,470-case development panel scored **53.904**. Seed 0 and the development panel informed development; these scores describe different scenario sets.
 
 ```sh
 python tools/evaluate.py --seed 0 --n 210
@@ -52,9 +52,9 @@ My submitted video records the earlier `submission-round1-v5` snapshot; the resu
 
 ## Design and limits
 
-I separate [transaction handling](counterproof/protocol.py), [pricing](counterproof/negotiation.py), [policy checks](counterproof/policy.py) and [bid forecasting](counterproof/opponent.py). I accept only an exact current legal bid. Revised baskets and reallocated prices require explicit agreement. I use at most two ordinary price probes, limit the second to the buyer's preceding progress, and reallocate feasible bundle budgets within policy. An explicit spending ceiling stops probing only when the current basket bid reaches it.
+I separate [transaction handling](counterproof/protocol.py), [pricing](counterproof/negotiation.py), [policy checks](counterproof/policy.py) and [bid forecasting](counterproof/opponent.py). I accept only an exact current legal bid. Revised baskets and reallocated prices require explicit agreement. I recover unambiguous noisy bids through fresh quotes without an extra price concession. I use at most two ordinary price probes, limit the second to the buyer's preceding progress, and reallocate feasible bundle budgets within policy. An explicit spending ceiling stops probing only when the current basket bid reaches it.
 
-My [independent replay checker](tools/replay.py) validates agreements and receipt chains. All **3,380 scripted traces and 12 model-driven diagnostic traces** passed, with zero observed violations or deadlocks. These finite tests do not guarantee hidden performance. Forecast support is heuristic, and a rejected final quote can still deadlock. Receipt hashes identify the supplied snapshot; they do not authenticate it.
+My [independent replay checker](tools/replay.py) validates agreements and receipt chains. All **6,240 scripted traces and 12 model-driven diagnostic traces** passed, with zero observed violations or deadlocks. These finite tests do not guarantee hidden performance. Forecast support is heuristic, and a rejected final quote can still deadlock. Receipt hashes identify the supplied snapshot; they do not authenticate it.
 
 I include the required [abstract](docs/ABSTRACT.md) and [architecture note](docs/ARCHITECTURE.md). My demonstrated run on an existing computer costs **INR 0 in external inference, API and hosting fees**, excluding hardware, electricity and development.
 

@@ -15,7 +15,8 @@ SPENDING_LIMIT = re.compile(
     r"(?:cannot|can't|will[ \t]+not|won't)[ \t]+(?:exceed|go[ \t]+(?:above|over)|(?:pay|spend)[ \t]+more(?:[ \t]+than)?))"
     r"[ \t]*(?:exactly[ \t]+)?(?:INR[ \t]*|Rs\.?[ \t]*|₹[ \t]*)?"
     r"(?P<amount>(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)(?![\w]|[.,]\d)", re.I)
-CONDITIONS = re.compile(r"\b(?:subject\s+to|provided(?:\s+that)?|on\s+condition|conditional\s+on|contingent\s+(?:on|upon)|only\s+if|"
+CONDITIONS = re.compile(r"\b(?:subject\s+to|provided(?:\s+that)?|on\s+condition|conditional\s+on|"
+                        r"contingent\s+(?:on|upon)|only\s+if|"
                         r"if\s+you\s+(?:include|provide|cover|throw)|free\s+(?:shipping|delivery)|(?:shipping|delivery)\s+included|"
                         r"(?:extended|lifetime)\s+warranty)\b", re.I)
 
@@ -96,7 +97,11 @@ class Seller(ProtocolSeller):
         # A repeated budget can justify a new allocation, never an acceptance.
         previous = self.plateau_previous
         self.plateau_previous = None
+        previous_prices = dict(self.prices)
         action, reason, eligible, repair_emitted = super()._decide(message)
+        recovered = self._clean_active_quote(message, action, reason, previous_prices)
+        if recovered is not None:
+            return recovered, "clean_active_basket_quote", eligible, repair_emitted
         if (self.turn >= self.policy["max_rounds"] or action["type"] != "offer"
                 or reason not in {"reference_counter", "scope_unchanged_counter"}
                 or self.pending_scope_change or not eligible
@@ -127,6 +132,49 @@ class Seller(ProtocolSeller):
         self.forecast = {"reason": reason, "observed_total": str(current["total"]),
                          "quoted_total": total, "quote_turn": self.turn}
         return ({"type": "offer", "items": offer, "text": offer_text(offer)}, reason, True, True)
+
+    def _clean_active_quote(self, message, action, reason, previous_prices):
+        """Repair noisy structured bids only by offering explicit current terms."""
+        if (self.turn >= self.policy["max_rounds"] or self.pending_scope_change
+                or action["type"] != "offer"
+                or reason not in {"reference_counter", "scope_unchanged_counter"}
+                or message.get("type") not in {"request", "counter"}):
+            return None
+        items = message.get("items")
+        if not isinstance(items, list):
+            return None
+        active, seen, noisy = [], set(), False
+        for item in items:
+            if not isinstance(item, dict) or not isinstance(item.get("sku"), str):
+                return None
+            sku = item["sku"]
+            if sku not in self.scope:
+                noisy = True
+                continue
+            if sku in seen or type(item.get("qty")) is not int or item["qty"] != self.scope[sku]:
+                return None
+            seen.add(sku)
+            price = item.get("unit_price")
+            if isinstance(price, str):
+                # Only unambiguous INR notation; never infer a locale or exponent.
+                match = re.fullmatch(r"\s*(?:INR\s*|Rs\.?\s*|₹\s*)?([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.([0-9]{1,2}))?\s*", price, re.I)
+                if match is None:
+                    return None
+                price = float(match[1].replace(",", "") + ("." + match[2] if match[2] else ""))
+                noisy = True
+            if not is_number(price):
+                return None
+            active.append({"sku": sku, "qty": item["qty"], "unit_price": price})
+        if (not noisy or seen != set(self.scope) or validate_items(active, self.store, self.policy)
+                or self._text_conflict(message, active)):
+            return None
+        # A fresh quote excludes junk; only the buyer's next agreement can bind it.
+        offer = [dict(i, unit_price=min(max(i["unit_price"], self.prices[i["sku"]]),
+                                       previous_prices.get(i["sku"], self.prices[i["sku"]])))
+                 for i in active]
+        self.prices = {i["sku"]: i["unit_price"] for i in offer}
+        self.last_offer = deepcopy(offer)
+        return {"type": "offer", "items": offer, "text": offer_text(offer)}
 
     def _is_firm(self, text):
         # Negated finality is not an instruction to stop bargaining. This is a

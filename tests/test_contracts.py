@@ -114,6 +114,43 @@ class SellerContracts(unittest.TestCase):
             self.assertEqual(action["type"], "offer")
             self.assertEqual({i["sku"]: i["qty"] for i in action["items"]}, {"A": 1})
 
+    def test_noisy_bids_preserve_price_and_need_fresh_agreement(self):
+        for price, extra in (("INR 930.25", []), ("Rs. 930.25", []), ("₹930.25", []),
+                             (930.25, [line("UNKNOWN", price=0)]),
+                             (930.25, [line("B", price=1)])):
+            with self.subTest(price=price, extra=extra):
+                seller = self.make()
+                self.respond(seller, msg([line(price=1)]))
+                preceding = self.respond(seller, msg([line(price=1)], 2))
+                action = self.respond(seller, msg([line(price=price), *extra], 3))
+                self.assertEqual(action["type"], "offer")
+                self.assertEqual(action["items"], [line(price=930.25)])
+                self.assertLessEqual(action["items"][0]["unit_price"], preceding["items"][0]["unit_price"])
+                self.assertIsNone(seller.receipts[-1]["accepted_items"])
+                self.assertEqual(seller.receipts[-1]["reason"], "clean_active_basket_quote")
+
+    def test_junk_cannot_obtain_an_extra_concession(self):
+        clean, noisy = self.make(), self.make()
+        ordinary = self.respond(clean, msg([line(price=1)]))
+        action = self.respond(noisy, msg([line(price=800), line("UNKNOWN", price=0)]))
+        self.assertEqual(action["items"], ordinary["items"])
+
+    def test_ambiguous_price_or_basket_cannot_trigger_cleanup(self):
+        baskets = [[line(price=p)] for p in ("USD 930", "9,30", "9e2", "-930", "NaN", "930.001")]
+        baskets += [[line(price="930"), line(price=930)], [line(qty=2, price="930")]]
+        for items in baskets:
+            with self.subTest(items=items):
+                seller = self.make()
+                self.respond(seller, msg([line(price=1)]))
+                action = self.respond(seller, msg(items, 2))
+                self.assertNotEqual(action["type"], "accept")
+                self.assertNotEqual(seller.receipts[-1]["reason"], "clean_active_basket_quote")
+        for text in ("My firm final price is conditional on B.", "Total is -1."):
+            seller = self.make()
+            self.respond(seller, msg([line(price=1)]))
+            self.respond(seller, msg([line(price="930")], 2, text))
+            self.assertNotEqual(seller.receipts[-1]["reason"], "clean_active_basket_quote")
+
     def test_duplicate_current_bid_may_only_support_explicit_prior_evidence_quote(self):
         seller = self.make(Seller)
         for turn in range(1, 10):
