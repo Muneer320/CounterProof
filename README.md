@@ -41,7 +41,15 @@ I compare both sellers on the same public seeds: `6203, 7309, 8713, 9049, 9923`.
 
 I retained every baseline sale and closed six additional orders. Manipulator profit rose from INR 314,033 to **INR 345,508** on the same 350 cases. These are scripted public results; hidden LLM-buyer performance remains unknown.
 
-My required seed-0 output contains **210 negotiations, 162 deals, INR 222,373 profit and score 55.378**: [console output](evidence/default-run.txt) and [transcripts](evidence/default-run.jsonl). My separate 1,470-case development panel scored **54.015**. Seed 0 and the development panel informed development; these scores describe different scenario sets.
+I report the organizer scoring formula separately for each scenario set:
+
+| Scenario set | Negotiations | CounterProof organizer score |
+|---|---:|---:|
+| Five public seeds above | 1,050 | **52.089** |
+| Required default run (seed 0) | 210 | **55.378** |
+| Development panel (seven seeds) | 1,470 | **54.015** |
+
+My required seed-0 output contains **162 deals and INR 222,373 profit**: [console output](evidence/default-run.txt) and [transcripts](evidence/default-run.jsonl). Seed 0 and the development panel informed development; these scores describe different scenario sets, not different seller versions.
 
 ```sh
 python tools/evaluate.py --seed 0 --n 210
